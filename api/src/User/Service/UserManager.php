@@ -1269,7 +1269,14 @@ class UserManager
      */
     public function updateUserPassword(User $data)
     {
-        $user = $this->userRepository->findOneBy(['pwdToken' => $data->getPwdToken()]);
+        $pwdToken = $data->getPwdToken();
+        if (!is_string($pwdToken) || '' === $pwdToken) {
+            return new JsonResponse();
+        }
+        $user = $this->userRepository->findOneBy(['pwdToken' => $pwdToken]);
+        if (!is_null($user) && (is_null($user->getPwdTokenDate()) || (time() - (int) $user->getPwdTokenDate()->getTimestamp()) > $this->passwordTokenValidity)) {
+            return new JsonResponse();
+        }
         if (!is_null($user)) {
             $user->setPassword($this->encoder->encodePassword($user, $data->getPassword()));
             // we reset tokens
