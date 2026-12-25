@@ -25,6 +25,7 @@ The health check is `GET /healthz` on the website host.
 | --- | --- |
 | `SITE_HOST`, `API_HOST`, `DATA_HOST` | Host names of the website, the API and the uploaded files |
 | `API_URI`, `DATA_URI` | Addresses of the API (`https://<API_HOST>/`) and of the uploads (`https://<DATA_HOST>/upload/`) |
+| `API_INTERNAL_URI` | Optional: address the website uses to reach the API, such as `http://api.internal:8080/` with `api.internal` resolved to `127.0.0.1`. `API_URI` by default |
 | `DATABASE_URL`, `APP_SECRET`, `API_USERNAME`, `API_PASSWORD`, `MAILER_URL`… | See `api/.env` and `client/.env` |
 
 | Mounted path | Content |
@@ -34,6 +35,15 @@ The health check is `GET /healthz` on the website host.
 | `/app/mobicoop-platform/api/var/documents` | Private documents, kept |
 
 The scheduled tasks to declare are those of the crontab of the instance, each run with `console`.
+
+The system can be read-only: only `/tmp`, `/app/var`, `/app/mobicoop-platform/api/var`, `/app/mobicoop-platform/api/export`
+and the uploads are written.
+
+## Logs
+
+The website, the API and the web server write to the output of the container, in JSON for the first two. Nothing
+is kept in the container. Some lines hold the e-mail address of a user: restrict who reads them and how long they
+are kept.
 
 ## What it refuses
 

@@ -4,6 +4,7 @@
 # Put parameters here that don't need to change on each machine where the app is deployed
 # https://symfony.com/doc/current/best_practices/configuration.html#application-related-configuration
 parameters:
+  mobicoop_api_uri: "%env(resolve:API_URI)%"
   locale: "fr"
 
 services:
@@ -111,7 +112,7 @@ services:
   # DataProvider
   Mobicoop\Bundle\MobicoopBundle\Api\Service\DataProvider:
     arguments:
-      $uri: "%env(resolve:API_URI)%"
+      $uri: "%env(default:mobicoop_api_uri:API_INTERNAL_URI)%"
       $username: "%env(resolve:API_USERNAME)%"
       $emailToken: ~
       $passwordToken: ~

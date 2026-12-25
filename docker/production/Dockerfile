@@ -60,6 +60,8 @@ WORKDIR /app
 COPY --from=vendor /app .
 COPY --from=assets /app/public/build public/build
 RUN set -eux; \
+  cp mobicoop-platform/docker/production/monolog.yaml config/packages/prod/monolog.yaml; \
+  cp mobicoop-platform/docker/production/monolog.yaml mobicoop-platform/api/config/packages/prod/monolog.yaml; \
   mobicoop-platform/docker/production/prepare.sh; \
   chmod 755 /usr/local/bin/entrypoint /usr/local/bin/request-dispatcher
 ENV APP_ENV=prod APP_DEBUG=0 XDG_CACHE_HOME=/tmp/cache

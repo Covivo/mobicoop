@@ -1,0 +1,40 @@
+# Logs of the website and of the API in the image: everything goes to the output of the container.
+monolog:
+  channels:
+    - bank_transfer
+    - carpool
+    - carpool_dynamic
+    - carpool_proof
+    - communication
+    - community
+    - consumptionFeedback
+    - csvMaker
+    - faker
+    - gamification
+    - geography
+    - geomatcher
+    - georouter
+    - gratuity
+    - hitchhicker_incomplete_registration_relauncher
+    - incentive_subscription
+    - maintenance
+    - mass
+    - matcherV3
+    - notification
+    - payment
+    - solidary
+    - user_auto_delete
+  # The address of a request can hold a token: requests are not logged unless they fail.
+  handlers:
+    main:
+      type: stream
+      path: php://stderr
+      level: info
+      formatter: monolog.formatter.json
+      channels: ["!event", "!doctrine", "!php", "!request", "!deprecation"]
+    errors:
+      type: stream
+      path: php://stderr
+      level: error
+      formatter: monolog.formatter.json
+      channels: ["php", "request"]
