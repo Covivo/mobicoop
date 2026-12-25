@@ -59,5 +59,7 @@ class OpenSslDecryptStringCommand extends Command
         unset($crypted_token, $cipher_method, $enc_iv);
 
         echo $token;
+
+        return 0;
     }
 }

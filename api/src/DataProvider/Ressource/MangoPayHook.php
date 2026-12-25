@@ -85,4 +85,14 @@ class MangoPayHook extends Hook
     const VALIDATION_SUCCEEDED = "KYC_SUCCEEDED";
     const VALIDATION_FAILED = "KYC_FAILED";
     const VALIDATION_OUTDATED = "KYC_OUTDATED";
+
+    /**
+     * @ApiProperty(identifier=true)
+     */
+    private $id;
+
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
 }

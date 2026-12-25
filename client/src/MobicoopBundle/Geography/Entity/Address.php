@@ -36,6 +36,8 @@ use Symfony\Component\Validator\Constraints as Assert;
  */
 class Address implements ResourceInterface, \JsonSerializable
 {
+    protected $userAddresses;
+
     /**
      * @var int the id of this address
      * @Groups({"post","put"})
@@ -527,6 +529,7 @@ class Address implements ResourceInterface, \JsonSerializable
     }
 
     // If you want more info from user you just have to add it to the jsonSerialize function
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         return

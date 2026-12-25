@@ -72,6 +72,7 @@ class RdexCost implements \JsonSerializable
         $this->variable = $variable;
     }
     
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         return

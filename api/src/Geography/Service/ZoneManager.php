@@ -88,7 +88,7 @@ class ZoneManager
     {
         $zones = [];
         foreach ($addresses as $address) {
-            $zones = array_merge($zones, $this->getZonesForAddress($address, $precision, $deep));
+            $zones = array_merge($zones, $this->getZonesForAddress($address, $precision, $deep) ?? []);
         }
         return array_unique($zones, SORT_REGULAR);
     }
@@ -109,7 +109,7 @@ class ZoneManager
         }
             
         $nearbyZones = $this->getNear($address, $precision, $deep);
-        $zones = array_unique(array_merge($zones, $nearbyZones), SORT_REGULAR);
+        $zones = array_unique(array_merge($zones, $nearbyZones ?? []), SORT_REGULAR);
         sort($zones);
         return $zones;
     }
@@ -188,6 +188,6 @@ class ZoneManager
         $nearX7 = $this->getZonesForAddress($x7, $precision, $deep-1);
         $nearX8 = $this->getZonesForAddress($x8, $precision, $deep-1);
         
-        return array_merge($nearX1, $nearX2, $nearX3, $nearX4, $nearX5, $nearX6, $nearX7, $nearX8);
+        return array_merge($nearX1 ?? [], $nearX2 ?? [], $nearX3 ?? [], $nearX4 ?? [], $nearX5 ?? [], $nearX6 ?? [], $nearX7 ?? [], $nearX8 ?? []);
     }
 }

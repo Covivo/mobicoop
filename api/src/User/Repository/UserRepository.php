@@ -273,9 +273,9 @@ class UserRepository
             WHERE regul.id IS NULL"
         );
 
-        $stmt->execute();
+        $stmtResult = $stmt->executeQuery();
 
-        return $stmt->fetchAll();
+        return $stmtResult->fetchAllAssociative();
     }
 
     public function findByLastActivityDate(\DateTime $lastActivityDate): ?array
@@ -558,9 +558,9 @@ class UserRepository
 
         $stmt = $this->entityManager->getConnection()->prepare($query);
 
-        $stmt->execute();
+        $stmtResult = $stmt->executeQuery();
 
-        return $stmt->fetchAll();
+        return $stmtResult->fetchAllAssociative();
     }
 
     public function findUsersCeeSubscribed()
@@ -658,11 +658,11 @@ class UserRepository
             GROUP BY u.id';
 
         $stmt = $this->entityManager->getConnection()->prepare($query);
-        $stmt->execute();
+        $stmtResult = $stmt->executeQuery();
 
         return $this->findUsersByIds(array_map(function ($value) {
             return $value['user_id'];
-        }, $stmt->fetchAll()));
+        }, $stmtResult->fetchAllAssociative()));
     }
 
     public function getUsersWithLDRecoverableJourneys(): array
@@ -701,11 +701,11 @@ class UserRepository
             GROUP BY u.id;';
 
         $stmt = $this->entityManager->getConnection()->prepare($query);
-        $stmt->execute();
+        $stmtResult = $stmt->executeQuery();
 
         return $this->findUsersByIds(array_map(function ($value) {
             return $value['user_id'];
-        }, $stmt->fetchAll()));
+        }, $stmtResult->fetchAllAssociative()));
     }
 
     /**

@@ -44,6 +44,8 @@ class SubscriptionCommitCommand extends EecCommand
             : $this->_commitSDSubscription();
 
         $output->writeln('The incentive has been updated');
+
+        return 0;
     }
 
     private function _commitLDSubscription()

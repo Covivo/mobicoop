@@ -36,6 +36,8 @@ class ExternalJourneyVoter extends Voter
 {
     const EXTERNAL_JOURNEY_LIST = 'external_journey_list';
 
+    protected $authManager;
+
     private $security;
     private $permissionManager;
 

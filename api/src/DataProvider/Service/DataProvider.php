@@ -133,7 +133,7 @@ class DataProvider
         }
 
         try {
-            $results = Promise\unwrap($promises);
+            $results = Promise\Utils::unwrap($promises);
             $bodies = [];
             foreach ($results as $key => $result) {
                 $bodies[$key] = $result->getBody();

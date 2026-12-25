@@ -32,6 +32,7 @@ use Mobicoop\Bundle\MobicoopBundle\I18n\Entity\Language;
 use Mobicoop\Bundle\MobicoopBundle\Image\Entity\Image;
 use Mobicoop\Bundle\MobicoopBundle\Match\Entity\Mass;
 use Symfony\Component\Security\Core\User\EquatableInterface;
+use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Serializer\Annotation\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
@@ -39,7 +40,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 /**
  * A user.
  */
-class User extends GamificationEntity implements ResourceInterface, UserInterface, EquatableInterface, \JsonSerializable
+class User extends GamificationEntity implements ResourceInterface, UserInterface, PasswordAuthenticatedUserInterface, EquatableInterface, \JsonSerializable
 {
     public const MAX_DEVIATION_TIME = 600;
     public const MAX_DEVIATION_DISTANCE = 10000;
@@ -1166,6 +1167,11 @@ class User extends GamificationEntity implements ResourceInterface, UserInterfac
         return null;
     }
 
+    public function getUserIdentifier(): string
+    {
+        return (string) $this->email;
+    }
+
     public function getUsername()
     {
         return $this->email;
@@ -1864,6 +1870,7 @@ class User extends GamificationEntity implements ResourceInterface, UserInterfac
     }
 
     // If you want more info from user you just have to add it to the jsonSerialize function
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         $userSerialized = [

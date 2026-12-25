@@ -97,7 +97,7 @@ class Indicator
     private $value;
 
     /**
-     * @var boolean True if this Indicator is used on Home Page
+     * @var bool True if this Indicator is used on Home Page
      */
     private $home;
 

@@ -40,5 +40,7 @@ class PushNotifyToCertifiedJourneyCommand extends Command
     protected function execute(InputInterface $input, OutputInterface $output)
     {
         $this->_pushManager->execute(is_null($input->getOption('interval')) ? $this->_interval : $input->getOption('interval'));
+
+        return 0;
     }
 }

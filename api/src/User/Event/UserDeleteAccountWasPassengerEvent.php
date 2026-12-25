@@ -33,6 +33,8 @@ class UserDeleteAccountWasPassengerEvent extends Event
 {
     public const NAME = 'user_deleted_with_pending_drivers';
 
+    protected $deleterId;
+
     protected $ask;
 
     public function __construct(Ask $ask, Int $deleterId)

@@ -46,6 +46,9 @@ use Symfony\Component\Security\Core\Security;
  */
 class JourneyManager
 {
+    protected $security;
+    protected $user;
+
     private $adManager;
     private $userManager;
     private $geoTools;
@@ -84,7 +87,7 @@ class JourneyManager
      * Check if a RDEX+ Journey is valid
      *
      * @param Journey $journey
-     * @return boolean
+     * @return bool
      */
     public function checkJourney(Journey $journey): bool
     {
@@ -218,7 +221,7 @@ class JourneyManager
     
             // TO DO : treat waypoints
             if ($journey->getNumberOfWaypoints()>0) {
-                for ($i = (count($journey->getWaypoints())) ; $i>0 ; $i--) {
+                for ($i = (count($journey->getWaypoints() ?? [])) ; $i>0 ; $i--) {
                     $returnWaypoints[] = $this->buildAddressFromWaypoint($journey->getWaypoints()[$i-1]);
                 }
             }
@@ -415,7 +418,7 @@ class JourneyManager
      *
      * @param array $schedules  The current Ad schedule
      * @param string $day       The given day to check
-     * @return integer          Return the array index or -1 if the day is not defined
+     * @return int          Return the array index or -1 if the day is not defined
      */
     private function checkSubScheduleDayExists(array $schedules, string $day): int
     {

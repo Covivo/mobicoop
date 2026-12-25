@@ -54,6 +54,8 @@ class GeoSearcher
     public const ICON_EVENT = 4;
     public const ICON_VENUE = 23;
 
+    protected $translator;
+
     private $geocoder;
     private $geoTools;
     private $userRepository;

@@ -223,7 +223,7 @@ class ActionManager
 
             // Dispatch a LogEvent
             $event = new LogEvent($log);
-            $this->eventDispatcher->dispatch(LogEvent::NAME, $event);
+            $this->eventDispatcher->dispatch($event, LogEvent::NAME);
         }
     }
 

@@ -60,7 +60,7 @@ class TourinsoftProvider implements EventProviderInterface
     /**
      * Get tourinsoft events
      *
-     * @return Array array of events
+     * @return array array of events
      */
     public function getEvents()
     {
@@ -86,8 +86,8 @@ class TourinsoftProvider implements EventProviderInterface
     /**
      * Create Event Object from Tourinsoft Event
      *
-     * @param Array $tourinsoftEvents array of Tourinsoft Events
-     * @return Array array of events
+     * @param array $tourinsoftEvents array of Tourinsoft Events
+     * @return array array of events
      */
     public function createEvents($tourinsoftEvents)
     {

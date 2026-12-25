@@ -64,8 +64,8 @@ class SolidaryUserStructureRepository
     /**
      * Get a SolidaryUserStructure by its StructureId and its SolidaryUserId
      *
-     * @param integer $structureId      The id of the Structure
-     * @param integer $solidaryUserId   The id of the SolidaryUser
+     * @param int $structureId      The id of the Structure
+     * @param int $solidaryUserId   The id of the SolidaryUser
      * @return SolidaryUserStructure|null     The SolidaryUserStructure found, or null if not found
      */
     public function findByStructureAndSolidaryUser(int $structureId, int $solidaryUserId)

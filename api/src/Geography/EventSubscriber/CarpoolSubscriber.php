@@ -24,7 +24,7 @@
 namespace App\Geography\EventSubscriber;
 
 use App\Carpool\Event\MatchingNewEvent;
-use Symfony\Component\Debug\Exception\ClassNotFoundException;
+use Symfony\Component\ErrorHandler\Error\ClassNotFoundError;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Psr\Log\LoggerInterface;
 
@@ -53,7 +53,7 @@ class CarpoolSubscriber implements EventSubscriberInterface
      *
      * @param MatchingNewEvent $event
      * @return void
-     * @throws ClassNotFoundException
+     * @throws ClassNotFoundError
      */
     public function onNewMatching(MatchingNewEvent $event)
     {

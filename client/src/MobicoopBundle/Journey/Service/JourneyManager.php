@@ -150,9 +150,9 @@ class JourneyManager
      *
      * @param string $origin        The origin
      * @param string $destination   The destination
-     * @param integer $frequency    The default frequency to display
-     * @param integer $page         The page of results to display for the given frequency
-     * @param integer $perPage      The number of results per page to dislay
+     * @param int $frequency    The default frequency to display
+     * @param int $page         The page of results to display for the given frequency
+     * @param int $perPage      The number of results per page to dislay
      * @return void
      */
     public function getFromTo(string $origin, string $destination, int $frequency=1, int $page=1, int $perPage=30)
@@ -222,7 +222,7 @@ class JourneyManager
     /**
      * Create a search Ad from a Proposal and get it's Id
      *
-     * @param integer $proposalId   The base Proposal
+     * @param int $proposalId   The base Proposal
      * @return Journey|null The Journey with the ad's id created
      */
     public function createSearchFromProposal(int $proposalId): ?Journey
@@ -262,8 +262,8 @@ class JourneyManager
     /**
      * Sanitizes a name (remove special chars, replace spaces...).
      * @param string $string
-     * @param boolean $force_lowercase
-     * @param boolean $anal
+     * @param bool $force_lowercase
+     * @param bool $anal
      * @return string
      */
     private function sanitize(string $string, bool $force_lowercase = true, bool $anal = false)

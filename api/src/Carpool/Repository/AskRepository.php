@@ -412,8 +412,8 @@ class AskRepository
         $stmt = $this->entityManager->getConnection()->prepare('
         select a.user_id, a.user_related_id from ask a where a.user_id = '.$user->getId().' or  a.user_related_id ='.$user->getId().'
         ;');
-        $stmt->execute();
-        $results = $stmt->fetchAll();
+        $stmtResult = $stmt->executeQuery();
+        $results = $stmtResult->fetchAllAssociative();
 
         $scammerVictimsIds = [];
         foreach ($results as $result) {

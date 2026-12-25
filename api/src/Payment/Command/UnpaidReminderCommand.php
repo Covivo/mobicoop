@@ -32,6 +32,8 @@ class UnpaidReminderCommand extends Command
 
     protected function execute(InputInterface $input, OutputInterface $output)
     {
-        return $this->_unpaidReminderManager->SendReminderEmails();
+        $this->_unpaidReminderManager->SendReminderEmails();
+
+        return 0;
     }
 }

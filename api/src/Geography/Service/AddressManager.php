@@ -246,7 +246,7 @@ class AddressManager
             $user = $address->getUser();
             if (!is_null($user)) {
                 $event = new UserHomeAddressUpdateEvent($user);
-                $this->eventDispatcher->dispatch(UserHomeAddressUpdateEvent::NAME, $event);
+                $this->eventDispatcher->dispatch($event, UserHomeAddressUpdateEvent::NAME);
             }
         }
 

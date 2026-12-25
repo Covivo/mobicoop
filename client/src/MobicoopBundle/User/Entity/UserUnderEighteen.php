@@ -174,6 +174,7 @@ class UserUnderEighteen implements ResourceInterface, \JsonSerializable
         return $this;
     }
 
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         return [

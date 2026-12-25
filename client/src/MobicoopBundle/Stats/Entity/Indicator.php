@@ -55,7 +55,7 @@ class Indicator implements ResourceInterface, \JsonSerializable
     private $value;
 
     /**
-     * @var boolean True if this Indicator is used on Home Page
+     * @var bool True if this Indicator is used on Home Page
      */
     private $home;
     
@@ -125,6 +125,7 @@ class Indicator implements ResourceInterface, \JsonSerializable
         return $this;
     }
 
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         return

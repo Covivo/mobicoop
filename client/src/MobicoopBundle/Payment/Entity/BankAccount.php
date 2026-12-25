@@ -56,6 +56,8 @@ class BankAccount implements ResourceInterface, \JsonSerializable
     public const DOCUMENT_INCOMPLETE = 9;
     public const SPECIFIC_CASE = 10;
 
+    protected $images;
+
     /**
      * @var string The id of this bank account
      */
@@ -299,6 +301,7 @@ class BankAccount implements ResourceInterface, \JsonSerializable
         $this->createdDate = $createdDate;
     }
 
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         return

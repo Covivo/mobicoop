@@ -53,6 +53,11 @@ class ApidaeProvider implements EventProviderInterface
     const NUMBER_OF_EVENTS = 20;
     const WEB_URL = "Site web (URL)";
 
+    protected $apiKey;
+    protected $projectId;
+    protected $selectionIds;
+    protected $serverUrl;
+
     
 
     public function __construct(string $apiKey, string $projectId, string $selectionIds)
@@ -66,7 +71,7 @@ class ApidaeProvider implements EventProviderInterface
     /**
      * Get apidae events
      *
-     * @return Array array of events
+     * @return array array of events
      */
     public function getEvents()
     {
@@ -116,8 +121,8 @@ class ApidaeProvider implements EventProviderInterface
     /**
      * Create Event Object from Apidae Event
      *
-     * @param Array $apidaeEvents array of Apidea Events
-     * @return Array array of events
+     * @param array $apidaeEvents array of Apidea Events
+     * @return array array of events
      */
     public function createEvents($apidaeEvents)
     {

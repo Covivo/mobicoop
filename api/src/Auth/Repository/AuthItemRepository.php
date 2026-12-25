@@ -53,7 +53,7 @@ class AuthItemRepository
     /**
      * Find Auth Item by its id
      *
-     * @param integer $id
+     * @param int $id
      * @return AuthItem|null
      */
     public function find(int $id): ?AuthItem
@@ -75,7 +75,7 @@ class AuthItemRepository
     /**
      * Find Auth Item by criteria
      *
-     * @param Array $criteria
+     * @param array $criteria
      * @return AuthItem
      */
     public function findBy(array $criteria, array $orderBy = null, $limit = null, $offset = null): ?array
@@ -86,7 +86,7 @@ class AuthItemRepository
     /**
      * Find Auth Item by Many Id (use in Auth manager for find many roles)
      *
-     * @param Array $ids Array of ids roles
+     * @param array $ids Array of ids roles
      * @return AuthItem
      */
     public function findByIds(array $ids): ?array

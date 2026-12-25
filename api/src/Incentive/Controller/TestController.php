@@ -55,7 +55,7 @@ class TestController extends AbstractController
     public function test(CarpoolProof $carpoolProof)
     {
         $event = new CarpoolProofValidatedEvent($carpoolProof);
-        $this->_eventDispatcher->dispatch(CarpoolProofValidatedEvent::NAME, $event);
+        $this->_eventDispatcher->dispatch($event, CarpoolProofValidatedEvent::NAME);
 
         return new Response('Ok');
     }

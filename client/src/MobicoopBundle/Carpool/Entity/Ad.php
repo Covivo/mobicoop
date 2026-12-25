@@ -1140,6 +1140,7 @@ class Ad extends GamificationEntity implements ResourceInterface, \JsonSerializa
         return $this;
     }
 
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         return

@@ -36,8 +36,8 @@ class FileManager
     /**
      * Sanitizes a name (remove special chars, replace spaces...).
      * @param string $string
-     * @param boolean $force_lowercase
-     * @param boolean $anal
+     * @param bool $force_lowercase
+     * @param bool $anal
      * @param string $replace The replacement char for forbidden chars
      * @return string
      */

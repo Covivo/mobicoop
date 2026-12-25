@@ -56,6 +56,8 @@ class CarpoolProofCheckStatusCommand extends Command
 
     protected function execute(InputInterface $input, OutputInterface $output)
     {
-        return $this->proofManager->checkProofs();
+        $this->proofManager->checkProofs();
+
+        return 0;
     }
 }

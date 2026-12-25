@@ -97,14 +97,14 @@ class Proposal extends GamificationEntity implements ResourceInterface, \JsonSer
     private $comment;
 
     /**
-     * @var boolean Private proposal.
+     * @var bool Private proposal.
      * A private proposal can't be the found in the result of a search.
      * @Groups({"post","put"})
      */
     private $private;
 
     /**
-     * @var boolean Paused proposal.
+     * @var bool Paused proposal.
      * A paused proposal can't be the found in the result of a search, and can be unpaused at any moment.
      * @Groups({"post","put"})
      */
@@ -172,7 +172,7 @@ class Proposal extends GamificationEntity implements ResourceInterface, \JsonSer
     private $askLinked;
 
     /**
-     * @var boolean Create a formal ask after posting the proposal.
+     * @var bool Create a formal ask after posting the proposal.
      * @Groups({"post","put"})
      */
     private $formalAsk;
@@ -580,6 +580,7 @@ class Proposal extends GamificationEntity implements ResourceInterface, \JsonSer
         return $this;
     }
     // If you want more info from user you just have to add it to the jsonSerialize function
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         return

@@ -72,6 +72,7 @@ class RdexDayTime implements \JsonSerializable
         $this->maxtime = $maxtime;
     }
     
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         return

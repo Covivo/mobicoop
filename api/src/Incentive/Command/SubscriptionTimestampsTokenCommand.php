@@ -82,6 +82,8 @@ class SubscriptionTimestampsTokenCommand extends Command
         $this->writeFile($tokens);
 
         $output->writeln('The file has been created');
+
+        return 0;
     }
 
     private function writeFile(string $fileContent)

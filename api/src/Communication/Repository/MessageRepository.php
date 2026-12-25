@@ -175,8 +175,8 @@ class MessageRepository
                         INNER JOIN message m2 on m2.message_id = m1.id AND m2.user_id != m1.user_id) replied_messages ON replied_messages.id = mi.id
             WHERE mi.message_id IS NULL AND replied_messages.id IS NULL AND DATE(mi.created_date) = '".$createdDate."';"
         );
-        $stmt->execute();
+        $stmtResult = $stmt->executeQuery();
 
-        return $stmt->fetchAll();
+        return $stmtResult->fetchAllAssociative();
     }
 }

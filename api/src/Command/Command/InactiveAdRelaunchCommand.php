@@ -61,7 +61,7 @@ class InactiveAdRelaunchCommand extends Command
         if (count($proposals) > 0) {
             foreach ($proposals as $proposal) {
                 $event = new InactiveAdRelaunchEvent($proposal);
-                $this->eventDispatcher->dispatch(InactiveAdRelaunchEvent::NAME, $event);
+                $this->eventDispatcher->dispatch($event, InactiveAdRelaunchEvent::NAME);
             }
         }
 

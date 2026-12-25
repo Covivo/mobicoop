@@ -172,7 +172,7 @@ class GamificationManager
 
                 // Dispatch an event who says that a ValidationStep has been evaluated
                 $validationStepEvent = new ValidationStepEvent($validationStep);
-                $this->eventDispatcher->dispatch(ValidationStepEvent::NAME, $validationStepEvent);
+                $this->eventDispatcher->dispatch($validationStepEvent, ValidationStepEvent::NAME);
             }
         }
     }
@@ -183,7 +183,7 @@ class GamificationManager
      * @param Action $action    The action to count
      * @param User $user        The User we count for
      * @param int $minCount     The min count to be valid
-     * @return boolean  True for valid
+     * @return bool  True for valid
      */
     private function checkMinCount(Action $action, User $user, int $minCount): bool
     {
@@ -203,9 +203,9 @@ class GamificationManager
      * @param User $user                The User who made the action
      * @param DateTime $startDate       The start date to be valid
      * @param DateTime $endDate         The end date to be valid
-     * @param integer $minCount         The min count to be valid
-     * @param integer $minUniqueCount   not implemented The unique min count to be vali_d
-     * @return boolean  True for valid
+     * @param int $minCount         The min count to be valid
+     * @param int $minUniqueCount   not implemented The unique min count to be vali_d
+     * @return bool  True for valid
      */
     private function checkInDateRange(Action $action, User $user, $startDate, $endDate, $minCount=0, $minUniqueCount = 0): bool
     {
@@ -273,7 +273,7 @@ class GamificationManager
 
                             // Dispatch the event
                             $rewardStepEarnedEvent = new RewardStepEarnedEvent($rewardStep);
-                            $this->eventDispatcher->dispatch(RewardStepEarnedEvent::NAME, $rewardStepEarnedEvent);
+                            $this->eventDispatcher->dispatch($rewardStepEarnedEvent, RewardStepEarnedEvent::NAME);
                         }
                     }
                     // We store the status of the current SequenceItem. If all validated, maybe the user earned a Badge
@@ -292,7 +292,7 @@ class GamificationManager
 
                         // Dispatch the event
                         $badgeEarnedEvent = new BadgeEarnedEvent($reward);
-                        $this->eventDispatcher->dispatch(BadgeEarnedEvent::NAME, $badgeEarnedEvent);
+                        $this->eventDispatcher->dispatch($badgeEarnedEvent, BadgeEarnedEvent::NAME);
                     }
                 }
             }

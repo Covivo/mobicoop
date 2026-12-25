@@ -121,9 +121,9 @@ class TerritoryRepository
         WHERE ST_INTERSECTS(t.geo_json_detail,ST_GEOMFROMTEXT('POINT({$longitude} {$latitude})'))=1
         ";
         $stmt = $conn->prepare($sql);
-        $stmt->execute();
+        $stmtResult = $stmt->executeQuery();
 
-        return $stmt->fetchAll();
+        return $stmtResult->fetchAllAssociative();
     }
 
     /**
@@ -153,9 +153,9 @@ class TerritoryRepository
         $sql = 'SELECT u.given_name, u.family_name, u.email FROM user u INNER JOIN user_auth_assignment uaa ON u.id = uaa.user_id AND uaa.territory_id = '.$territoryId.' AND uaa.auth_item_id = '.AuthItem::ROLE_ADMIN;
 
         $stmt = $conn->prepare($sql);
-        $stmt->execute();
+        $stmtResult = $stmt->executeQuery();
 
-        return $stmt->fetchAll();
+        return $stmtResult->fetchAllAssociative();
     }
 
     /**
@@ -179,8 +179,8 @@ class TerritoryRepository
         ";
 
         $stmt = $conn->prepare($sql);
-        $stmt->execute(['today' => $today]);
-        $results = $stmt->fetchAll();
+        $stmtResult = $stmt->executeQuery(['today' => $today]);
+        $results = $stmtResult->fetchAllAssociative();
 
         $territoryIds = array_column($results, 'id');
 

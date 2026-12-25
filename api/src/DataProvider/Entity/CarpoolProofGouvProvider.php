@@ -54,7 +54,7 @@ class CarpoolProofGouvProvider implements ProviderInterface
     protected $logger;
     protected $testMode;
 
-    public function __construct(Tools $tools, string $uri, ?string $prefix = null, LoggerInterface $logger, bool $testMode = false)
+    public function __construct(Tools $tools, string $uri, ?string $prefix, LoggerInterface $logger, bool $testMode = false)
     {
         $this->_tools = $tools;
 

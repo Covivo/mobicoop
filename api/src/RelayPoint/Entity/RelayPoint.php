@@ -912,7 +912,7 @@ class RelayPoint
 
     public function getCreatorAvatar(): ?string
     {
-        if (count($this->getUser()->getAvatars()) > 0) {
+        if (count($this->getUser()->getAvatars() ?? []) > 0) {
             return $this->getUser()->getAvatars()[0];
         }
 

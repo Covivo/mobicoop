@@ -57,6 +57,9 @@ class CampaignManager
         self::MODE_PROD,
     ];
 
+    protected $mailTemplate;
+    protected $mailerClientName;
+
     private $templating;
     private $translator;
     private $entityManager;

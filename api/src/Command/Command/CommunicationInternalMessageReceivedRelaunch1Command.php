@@ -63,7 +63,7 @@ class CommunicationInternalMessageReceivedRelaunch1Command extends Command
                 $message = $this->messageRepository->find(intval($messageId['id']));
                 foreach ($message->getRecipients() as $recipient) {
                     $event = new InternalMessageReceivedRelaunch1Event($recipient);
-                    $this->eventDispatcher->dispatch(InternalMessageReceivedRelaunch1Event::NAME, $event);
+                    $this->eventDispatcher->dispatch($event, InternalMessageReceivedRelaunch1Event::NAME);
                 }
             }
         }

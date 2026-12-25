@@ -38,6 +38,8 @@ class BankAccountVoter extends Voter
     const BANK_ACCOUNT_LIST = 'bank_account_list';
     const BANK_ACCOUNT_DISABLE = 'bank_account_disable';
 
+    protected $authManager;
+
     private $security;
     private $permissionManager;
 

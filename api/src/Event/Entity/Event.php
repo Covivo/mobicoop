@@ -794,7 +794,7 @@ class Event
         if (!$this->getUser()) {
             return null;
         }
-        if (count($this->getUser()->getAvatars()) > 0) {
+        if (count($this->getUser()->getAvatars() ?? []) > 0) {
             return $this->getUser()->getAvatars()[0];
         }
 

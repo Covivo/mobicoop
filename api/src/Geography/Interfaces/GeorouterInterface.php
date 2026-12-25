@@ -70,7 +70,7 @@ interface GeorouterInterface
      * Each array of addresses represents a variant of a direction, it is useful to check the best direction between a set of points.
      *
      * @param array $multiPoints    The array of array of addresses
-     * @param integer $mode         The sync mode to use
+     * @param int $mode         The sync mode to use
      * @return array    The found directions indexed by owner
      */
     public function getMultipleDirections(array $multiPoints, int $mode);
@@ -87,7 +87,7 @@ interface GeorouterInterface
      * ]
      *
      * @param array $points     The array of addresses
-     * @param integer $mode     The sync mode to use
+     * @param int $mode     The sync mode to use
      * @return array    The found directions
      */
     public function getDirections(array $points, int $mode);
@@ -95,7 +95,7 @@ interface GeorouterInterface
     /**
      * Avoid motorway
      *
-     * @param boolean $avoidMotorway    Avoid motorway
+     * @param bool $avoidMotorway    Avoid motorway
      * @return void
      */
     public function setAvoidMotorway(bool $avoidMotorway);
@@ -103,7 +103,7 @@ interface GeorouterInterface
     /**
      * Avoid toll
      *
-     * @param boolean $avoidToll    Avoid toll
+     * @param bool $avoidToll    Avoid toll
      * @return void
      */
     public function setAvoidToll(bool $avoidToll);
@@ -111,7 +111,7 @@ interface GeorouterInterface
     /**
      * Set if the georouter returns detailed durations.
      *
-     * @param boolean $detailDuration   Detailed duration
+     * @param bool $detailDuration   Detailed duration
      * @return void
      */
     public function setDetailDuration(bool $detailDuration);
@@ -119,7 +119,7 @@ interface GeorouterInterface
     /**
      * Get the points only
      *
-     * @param boolean $pointsOnly   Get the points only
+     * @param bool $pointsOnly   Get the points only
      * @return void
      */
     public function setPointsOnly(bool $pointsOnly);
@@ -127,7 +127,7 @@ interface GeorouterInterface
     /**
      * Set the return type
      *
-     * @param integer $returnType   The return type
+     * @param int $returnType   The return type
      * @return void
      */
     public function setReturnType(int $returnType);

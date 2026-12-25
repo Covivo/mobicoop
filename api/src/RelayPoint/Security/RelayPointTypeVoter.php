@@ -36,6 +36,9 @@ class RelayPointTypeVoter extends Voter
     const RELAY_POINT_TYPE_UPDATE = 'relay_point_type_update';
     const RELAY_POINT_TYPE_DELETE = 'relay_point_type_delete';
     const RELAY_POINT_TYPE_LIST = 'relay_point_type_list';
+
+    protected $authManager;
+
     
     public function __construct(AuthManager $authManager)
     {

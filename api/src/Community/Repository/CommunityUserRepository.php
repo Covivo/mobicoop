@@ -130,7 +130,7 @@ class CommunityUserRepository
      *
      * @return array The members
      */
-    public function findAllCommunityMembers(Community $community, array $context = [], string $operationName): PaginatorInterface
+    public function findAllCommunityMembers(Community $community, array $context, string $operationName): PaginatorInterface
     {
         $query = $this->repository->createQueryBuilder('cu');
         $query->where('cu.community = :community')
@@ -202,9 +202,9 @@ class CommunityUserRepository
 
         $conn = $this->_em->getConnection();
         $stmt = $conn->prepare($query);
-        $stmt->execute(['user' => $user->getId()]);
+        $stmtResult = $stmt->executeQuery(['user' => $user->getId()]);
 
-        return $stmt->fetch();
+        return $stmtResult->fetchAssociative();
     }
 
     /**

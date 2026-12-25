@@ -73,6 +73,8 @@ class CarpoolProofBatchCommand extends Command
             }
             $toDate->setTime(23, 59, 59, 999);
         }
-        return $this->proofManager->sendProofs($fromDate, $toDate);
+        $this->proofManager->sendProofs($fromDate, $toDate);
+
+        return 0;
     }
 }

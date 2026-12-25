@@ -234,7 +234,7 @@ class CarpoolController extends AbstractController
         if ($ad->getPotentialCarpoolers() > 0) {
             $hasPotentialAds = true;
         }
-        if (count($ad->getAsks()) > 0) {
+        if (count($ad->getAsks() ?? []) > 0) {
             $hasAsks = true;
         }
 
@@ -249,7 +249,7 @@ class CarpoolController extends AbstractController
             'ad' => $ad,
             'communityIds' => array_map(function ($community) {
                 return $community['id'];
-            }, $ad->getCommunities()),
+            }, $ad->getCommunities() ?? []),
             'hasAsks' => $hasAsks,
             'hasPotentialAds' => $hasPotentialAds,
             'solidaryExclusive' => $ad->isSolidaryExclusive(),
@@ -282,7 +282,7 @@ class CarpoolController extends AbstractController
         if ($ad->getPotentialCarpoolers() > 0) {
             $hasPotentialAds = true;
         }
-        if (count($ad->getAsks()) > 0) {
+        if (count($ad->getAsks() ?? []) > 0) {
             $hasAsks = true;
         }
 
@@ -369,9 +369,9 @@ class CarpoolController extends AbstractController
 
         $regular = $request->request->get('regular')
             ? json_decode($request->request->get('regular'))
-            : !is_null($request->get('eventId'))
+            : (!is_null($request->get('eventId'))
                 ? false
-                : $this->defaultRegular;
+                : $this->defaultRegular);
 
         // ad for an event ?
         if (!is_null($eventId) && $event = $this->eventManager->getEvent($eventId)) {

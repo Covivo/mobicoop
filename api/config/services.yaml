@@ -21,16 +21,21 @@ services:
       # fetching services directly from the container via $container->get() won't work.
       # The best practice is to be explicit about your dependencies anyway.
 
-  # cache
-  app.simple_cache:
-    class: Symfony\Component\Cache\Simple\Psr6Cache
-    arguments: ["@app.cache.mobicoop"]
-
   # makes classes in src/ available to be used as services
   # this creates a service per class whose id is the fully-qualified class name
   App\:
     resource: "../src/*"
-    exclude: "../src/{DependencyInjection,Entity,Migrations,Tests,Kernel.php}"
+    exclude: "../src/{DataFixtures,DependencyInjection,Entity,Migrations,Tests,Kernel.php}"
+
+  App\DataProvider\ApiPlatform\CollectionDataProviderChain:
+    autoconfigure: false
+    arguments:
+      $dataProviders: !tagged_iterator api_platform.collection_data_provider
+  api_platform.collection_data_provider: '@App\DataProvider\ApiPlatform\CollectionDataProviderChain'
+
+  App\DataProvider\ApiPlatform\ReadListener:
+    decorates: api_platform.listener.request.read.legacy
+    arguments: ["@.inner"]
 
   # controllers are imported separately to make sure services can be injected
   # as action arguments even if you don't extend any base controller class
@@ -353,49 +358,49 @@ services:
       $apiKey: "%env(string:CARPOOL_STANDARD_API_KEY)%"
 
   # Commands
-  App\Command\CarpoolAskPostedRelaunch1Command:
+  App\Command\Command\CarpoolAskPostedRelaunch1Command:
     tags:
       - {
           name: "console.command",
           command: "app:commands:carpool-ask-posted-relaunch1",
         }
-  App\Command\CarpoolAskPostedRelaunch2Command:
+  App\Command\Command\CarpoolAskPostedRelaunch2Command:
     tags:
       - {
           name: "console.command",
           command: "app:commands:carpool-ask-posted-relaunch2",
         }
-  App\Command\CommunicationInternalMessageReceivedRelaunch1Command:
+  App\Command\Command\CommunicationInternalMessageReceivedRelaunch1Command:
     tags:
       - {
           name: "console.command",
           command: "app:commands:communication-internal-message-received-relaunch1",
         }
-  App\Command\CommunicationInternalMessageReceivedRelaunch2Command:
+  App\Command\Command\CommunicationInternalMessageReceivedRelaunch2Command:
     tags:
       - {
           name: "console.command",
           command: "app:commands:communication-internal-message-received-relaunch2",
         }
-  App\Command\InactiveAdRelaunchCommand:
+  App\Command\Command\InactiveAdRelaunchCommand:
     tags:
       - {
           name: "console.command",
           command: "app:commands:inactive-ad-relaunch",
         }
-  App\Command\InciteToPublishFirstAdCommand:
+  App\Command\Command\InciteToPublishFirstAdCommand:
     tags:
       - {
           name: "console.command",
           command: "app:commands:incite-to-publish-first-ad",
         }
-  App\Command\NoActivityRelaunch1Command:
+  App\Command\Command\NoActivityRelaunch1Command:
     tags:
       - {
           name: "console.command",
           command: "app:commands:no-activity-relaunch1",
         }
-  App\Command\NoActivityRelaunch2Command:
+  App\Command\Command\NoActivityRelaunch2Command:
     tags:
       - {
           name: "console.command",
@@ -411,16 +416,16 @@ services:
       - { name: "console.command", command: "app:commands:openssl:decrypt" }
     arguments:
       $secret: "%env(string:APP_SECRET)%"
-  App\Command\ProposalWillExpireCommand:
+  App\Command\Command\ProposalWillExpireCommand:
     tags:
       - {
           name: "console.command",
           command: "app:commands:proposal-will-expire",
         }
-  App\Command\SendBoosterCommand:
+  App\Command\Command\SendBoosterCommand:
     tags:
       - { name: "console.command", command: "app:commands:send-booster" }
-  App\Command\SendWelcomeEmailCommand:
+  App\Command\Command\SendWelcomeEmailCommand:
     tags:
       - { name: "console.command", command: "app:commands:send-welcome-email" }
 
@@ -629,29 +634,6 @@ services:
   App\ExternalJourney\Service\JourneySearcher:
     arguments:
       $providers: "%env(json:file:resolve:RDEX_PROVIDERS)%"
-
-  # Fixtures Basic
-  App\DataFixtures\BasicFixtures:
-    arguments:
-      $fixturesEnabled: "%env(bool:FIXTURES_ENABLED)%"
-      $fixturesClearBase: "%env(bool:FIXTURES_CLEAR_BASE)%"
-      $fixturesBasic: "%env(bool:FIXTURES_BASIC)%"
-
-  # Fixtures Solidary
-  App\DataFixtures\SolidaryFixtures:
-    arguments:
-      $fixturesEnabled: "%env(bool:FIXTURES_ENABLED)%"
-      $fixturesClearBase: "%env(bool:FIXTURES_CLEAR_BASE)%"
-      $fixturesSolidary: "%env(bool:FIXTURES_SOLIDARY)%"
-
-  App\DataFixtures\Service\BasicFixturesManager:
-    arguments:
-      $geocoderFactory: "@geocoder_factory"
-      $fixturesBasic: "%env(bool:FIXTURES_BASIC)%"
-
-  App\DataFixtures\Service\SolidaryFixturesManager:
-    arguments:
-      $fixturesSolidary: "%env(bool:FIXTURES_SOLIDARY)%"
 
   # Gamification
   mobicoop.gamification.badge_load_listener:
@@ -867,7 +849,7 @@ services:
           command: "app:incentive:subscription-verify",
         }
 
-  App\Incentive\Command\ResetSubscriptionCommand:
+  App\Incentive\Command\SubscriptionResetCommand:
     tags:
       - { name: "console.command", command: "app:incentive:subscription-reset" }
 
@@ -885,7 +867,7 @@ services:
           command: "app:incentive:subscription-update",
         }
 
-  App\Incentive\Command\JourneyRecoveryCommand:
+  App\Incentive\Command\JourneysRecoveryCommand:
     tags:
       - { name: "console.command", command: "app:incentive:journeys-recovery" }
 

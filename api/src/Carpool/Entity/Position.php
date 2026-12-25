@@ -26,8 +26,8 @@ namespace App\Carpool\Entity;
 use Doctrine\ORM\Mapping as ORM;
 use App\Geography\Entity\Direction;
 use Symfony\Component\Validator\Constraints as Assert;
-use CrEOF\Spatial\PHP\Types\Geometry\LineString;
-use CrEOF\Spatial\PHP\Types\Geometry\Point;
+use LongitudeOne\Spatial\PHP\Types\Geometry\LineString;
+use LongitudeOne\Spatial\PHP\Types\Geometry\Point;
 
 /**
  * Dynamic carpooling : last position of a dynamic carpooler.

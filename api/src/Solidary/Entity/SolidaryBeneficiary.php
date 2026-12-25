@@ -175,7 +175,7 @@ class SolidaryBeneficiary
     private $birthDate;
 
     /**
-     * @var boolean|null The user accepts to receive news about the platform.
+     * @var bool|null The user accepts to receive news about the platform.
      * @Groups({"aReadItem","readSolidary","writeSolidary"})
      */
     private $newsSubscription;

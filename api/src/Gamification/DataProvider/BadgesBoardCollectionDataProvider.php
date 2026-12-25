@@ -35,6 +35,8 @@ use App\Gamification\Service\BadgesBoardManager;
  */
 final class BadgesBoardCollectionDataProvider implements CollectionDataProviderInterface, RestrictedDataProviderInterface
 {
+    protected $badgesBoardManager;
+
     private $security;
     private $reviewManager;
     

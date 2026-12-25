@@ -177,9 +177,9 @@ class JourneyRepository
                 LIMIT 0,'.$popularJourneyHomeMaxNumber;
 
         $stmt = $conn->prepare($sql);
-        $stmt->execute();
+        $stmtResult = $stmt->executeQuery();
 
-        return $stmt->fetchAll();
+        return $stmtResult->fetchAllAssociative();
     }
 
     public function getJourneysByHaversineDistance(array $parameters): array
@@ -217,9 +217,9 @@ class JourneyRepository
         $sql .= $where.$having.$order;
 
         $stmt = $conn->prepare($sql);
-        $stmt->execute();
+        $stmtResult = $stmt->executeQuery();
 
-        return $stmt->fetchAll();
+        return $stmtResult->fetchAllAssociative();
     }
 
     private function _addRolesParameter(string $currentWhereClause, array $parameters): string

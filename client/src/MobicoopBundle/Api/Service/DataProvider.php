@@ -59,6 +59,9 @@ class DataProvider
 {
     public const SERIALIZER_ENCODER = 'json';
 
+    protected $loginDelegatePath;
+    protected $private;
+
     // possible file properties and associated getter, used for multipart/form-data
     public const FILE_PROPERTIES = [
         'eventFile' => 'getEventFile',
@@ -132,7 +135,7 @@ class DataProvider
      * @param Deserializer     $deserializer      The deserializer
      * @param SessionInterface $session           The session
      */
-    public function __construct(string $uri, string $username, ?string $emailToken = null, ?string $passwordToken = null, string $password, string $authPath, string $loginPath, string $loginDelegatePath, string $refreshPath, string $loginTokenPath, string $loginSsoPath, string $tokenId, Deserializer $deserializer, SessionInterface $session, RequestStack $requestStack)
+    public function __construct(string $uri, string $username, ?string $emailToken, ?string $passwordToken, string $password, string $authPath, string $loginPath, string $loginDelegatePath, string $refreshPath, string $loginTokenPath, string $loginSsoPath, string $tokenId, Deserializer $deserializer, SessionInterface $session, RequestStack $requestStack)
     {
         $this->uri = $uri;
         $this->username = $username;
@@ -700,7 +703,7 @@ class DataProvider
      *
      * @return Response the response of the operation
      */
-    public function postSpecial(ResourceInterface $object, ?array $groups = null, ?string $operation, ?array $params = null, bool $reverseOperationId = false): Response
+    public function postSpecial(ResourceInterface $object, ?array $groups, ?string $operation, ?array $params = null, bool $reverseOperationId = false): Response
     {
         if (is_null($groups)) {
             $groups = ['post'];
@@ -852,7 +855,7 @@ class DataProvider
      *
      * @return Response the response of the operation
      */
-    public function putSpecial(ResourceInterface $object, ?array $groups = null, ?string $operation, ?array $params = null, bool $reverseOperationId = false): Response
+    public function putSpecial(ResourceInterface $object, ?array $groups, ?string $operation, ?array $params = null, bool $reverseOperationId = false): Response
     {
         if (is_null($groups)) {
             $groups = ['put'];

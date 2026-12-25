@@ -55,6 +55,11 @@ class UserProvider implements UserProviderInterface
         $this->carpoolTimezone = $carpoolTimezone;
     }
 
+    public function loadUserByIdentifier(string $identifier): UserInterface
+    {
+        return $this->loadUserByUsername($identifier);
+    }
+
     public function loadUserByUsername($username)
     {
         if (self::USER_LOGIN_ROUTE == $this->request->get('_route') && $this->request->get('email') && $this->request->get('password')) {

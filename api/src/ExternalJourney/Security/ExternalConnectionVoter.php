@@ -36,6 +36,8 @@ class ExternalConnectionVoter extends Voter
 {
     const EXTERNAL_CONNECTION_CREATE = 'external_connection_create';
 
+    protected $authManager;
+
     private $security;
     private $permissionManager;
 

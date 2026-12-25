@@ -429,8 +429,8 @@ class PermissionManager
     //  *
     //  * @param Right $right              The right
     //  * @param array $roles              The array of roles
-    //  * @param integer|null $userId      The user id
-    //  * @param integer|null $id          The related object id
+    //  * @param int|null $userId      The user id
+    //  * @param int|null $id          The related object id
     //  * @param object|null $object       The related object
     //  * @return void
     //  */
@@ -502,8 +502,8 @@ class PermissionManager
      *
      * @param Right $rightToCheck   The right to check
      * @param Right $currentRight   The current right
-     * @param integer|null $userId  The user id
-     * @param integer|null $id      The id of the related object if needed
+     * @param int|null $userId  The user id
+     * @param int|null $id      The id of the related object if needed
      * @return void
      */
     private function rightHasRight(Right $rightToCheck, Right $currentRight, ?int $userId=null, ?int $id=null)
@@ -529,7 +529,7 @@ class PermissionManager
      * We limit to the first level of permissions.
      *
      * @param User $user
-     * @return Array
+     * @return array
      */
     public function getUserPermissions(User $user, $territory=null): array
     {
@@ -551,7 +551,7 @@ class PermissionManager
     }
 
     // get the right of a given role (and the rights of its children)
-    private function getRoleRights(Role $role, Territory $territory=null, array &$permissions)
+    private function getRoleRights(Role $role, ?Territory $territory, array &$permissions)
     {
         foreach ($role->getRights() as $right) {
             if ($territory) {
@@ -569,10 +569,10 @@ class PermissionManager
      * Check if a requester is the owner of an object related to a right
      *
      * @param Right $right              The right
-     * @param integer|null $requesterId The requester
-     * @param integer|null $objectId    The object id
+     * @param int|null $requesterId The requester
+     * @param int|null $objectId    The object id
      * @param object|null $object    The object
-     * @return boolean
+     * @return bool
      */
 
     private function isOwner(Right $right, ?int $requesterId, ?int $objectId, ?object $object)

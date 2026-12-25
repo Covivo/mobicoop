@@ -40,7 +40,7 @@ class CarpoolProofGouvProviderV3 extends CarpoolProofGouvProvider implements Pro
 
     public const POLICIES_CEE_IMPORT_LIMIT = 1000;
 
-    public function __construct(Tools $tools, string $uri, ?string $prefix = null, LoggerInterface $logger, bool $testMode = false)
+    public function __construct(Tools $tools, string $uri, ?string $prefix, LoggerInterface $logger, bool $testMode = false)
     {
         parent::__construct($tools, $uri, $prefix, $logger, $testMode);
     }

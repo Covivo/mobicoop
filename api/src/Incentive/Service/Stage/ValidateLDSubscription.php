@@ -161,7 +161,7 @@ class ValidateLDSubscription extends ValidateSubscription
 
             if (APIAuthenticationValidator::isApiAuthenticationError($exception)) {
                 $event = new InvalidAuthenticationEvent($this->_subscription->getUser());
-                $this->_eventDispatcher->dispatch(InvalidAuthenticationEvent::NAME, $event);
+                $this->_eventDispatcher->dispatch($event, InvalidAuthenticationEvent::NAME);
             }
 
             $this->_em->flush();

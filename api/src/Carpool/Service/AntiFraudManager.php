@@ -224,7 +224,7 @@ class AntiFraudManager
         $adAddressOrigin->setLongitude($ad->getOutwardWaypoints()[0]['longitude']);
 
         $adAddressDestination = new Address();
-        $lastWaypoint = count($ad->getOutwardWaypoints()) - 1;
+        $lastWaypoint = count($ad->getOutwardWaypoints() ?? []) - 1;
         $adAddressDestination->setLatitude($ad->getOutwardWaypoints()[$lastWaypoint]['latitude']);
         $adAddressDestination->setLongitude($ad->getOutwardWaypoints()[$lastWaypoint]['longitude']);
 
@@ -499,7 +499,7 @@ class AntiFraudManager
         $adAddressOrigin->setLatitude($ad->getOutwardWaypoints()[0]['latitude']);
         $adAddressOrigin->setLongitude($ad->getOutwardWaypoints()[0]['longitude']);
         $adAddressDestination = new Address();
-        $lastWaypoint = count($ad->getOutwardWaypoints()) - 1;
+        $lastWaypoint = count($ad->getOutwardWaypoints() ?? []) - 1;
         $adAddressDestination->setLatitude($ad->getOutwardWaypoints()[$lastWaypoint]['latitude']);
         $adAddressDestination->setLongitude($ad->getOutwardWaypoints()[$lastWaypoint]['longitude']);
         $travelDurationBetweenAdOriginAndDestination = $this->_getTravelDurationBetweenTwoAddresses([$adAddressOrigin, $adAddressDestination]);

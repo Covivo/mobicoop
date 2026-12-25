@@ -34,6 +34,9 @@ class Section implements ResourceInterface, \JsonSerializable
 {
     const STATUS_PENDING = 0;
     const STATUS_PUBLISHED = 1;
+
+    protected $iri;
+
     
     /**
      * @var int The id of this section.
@@ -198,6 +201,7 @@ class Section implements ResourceInterface, \JsonSerializable
     }
 
     // If you want more info from user you just have to add it to the jsonSerialize function
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         return

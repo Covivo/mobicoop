@@ -155,7 +155,7 @@ class EventManager
         if (count($this->territoryFilter) > 0) {
             $params['territory'] = $this->territoryFilter;
         }
-        if (count($search) > 0) {
+        if (count($search ?? []) > 0) {
             foreach ($search as $key => $value) {
                 $params[$key] = $value;
             }

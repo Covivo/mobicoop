@@ -54,6 +54,8 @@ class IdentityProofValidationReminderCommand extends Command
 
     protected function execute(InputInterface $input, OutputInterface $output)
     {
-        return $this->identityProofManager->sendReminders();
+        $this->identityProofManager->sendReminders();
+
+        return 0;
     }
 }

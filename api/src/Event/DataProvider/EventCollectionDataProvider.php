@@ -38,6 +38,8 @@ use Symfony\Component\HttpFoundation\RequestStack;
  */
 final class EventCollectionDataProvider implements CollectionDataProviderInterface, RestrictedDataProviderInterface
 {
+    protected $collectionFilters;
+
     private $request;
     private $eventManager;
     private $context;

@@ -76,11 +76,11 @@ class SolidaryUserStructureManager
 
             // dispatch the event
             $event = new SolidaryUserStructureAcceptedEvent($solidaryUserStructure);
-            $this->eventDispatcher->dispatch(SolidaryUserStructureAcceptedEvent::NAME, $event);
+            $this->eventDispatcher->dispatch($event, SolidaryUserStructureAcceptedEvent::NAME);
         } elseif ($solidaryUserStructure->getStatus() == SolidaryUserStructure::STATUS_REFUSED) {
             // just dispatch the event
             $event = new SolidaryUserStructureRefusedEvent($solidaryUserStructure);
-            $this->eventDispatcher->dispatch(SolidaryUserStructureRefusedEvent::NAME, $event);
+            $this->eventDispatcher->dispatch($event, SolidaryUserStructureRefusedEvent::NAME);
         } elseif ($solidaryUserStructure->getStatus() == SolidaryUserStructure::STATUS_PENDING) {
             // TO DO
             // What do we do ?

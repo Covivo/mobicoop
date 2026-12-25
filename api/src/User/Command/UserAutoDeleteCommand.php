@@ -54,6 +54,8 @@ class UserAutoDeleteCommand extends Command
 
     protected function execute(InputInterface $input, OutputInterface $output)
     {
-        return $this->userAutoDeleter->autoDelete();
+        $this->userAutoDeleter->autoDelete();
+
+        return 0;
     }
 }

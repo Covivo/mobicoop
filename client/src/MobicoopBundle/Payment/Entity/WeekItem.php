@@ -37,6 +37,8 @@ class WeekItem implements ResourceInterface, \JsonSerializable
     const STATUS_DIRECT = 2;
     const STATUS_UNPAID = 3;
 
+    protected $id;
+
     /**
      * @var \DateTimeInterface The start of the week item
      *
@@ -142,6 +144,7 @@ class WeekItem implements ResourceInterface, \JsonSerializable
         return $this;
     }
 
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         return

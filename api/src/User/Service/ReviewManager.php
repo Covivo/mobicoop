@@ -66,7 +66,7 @@ class ReviewManager
      * Build a Review (Ressource) from en Review (Entity)
      *
      * @param ReviewEntity $reviewEntity    The review Entity
-     * @param boolean $isLeft               true : the review has already been left
+     * @param bool $isLeft               true : the review has already been left
      * @return Review
      */
     private function buildReviewFromEntity(ReviewEntity $reviewEntity, bool $isLeft = true): Review
@@ -89,7 +89,7 @@ class ReviewManager
      * Build an array of Review (Ressources) from an array of Review (Entities)
      *
      * @param ReviewEntity[] $reviewEntities    The array of Review entities
-     * @param boolean $isLeft                   true : the review has already been left
+     * @param bool $isLeft                   true : the review has already been left
      * @return Review[]
      */
     private function buildReviewsFromEntities(array $reviewEntities, bool $isLeft = true): array
@@ -136,7 +136,7 @@ class ReviewManager
 
         // Event
         $event = new ReviewReceivedEvent($reviewEntity);
-        $this->eventDispatcher->dispatch(ReviewReceivedEvent::NAME, $event);
+        $this->eventDispatcher->dispatch($event, ReviewReceivedEvent::NAME);
 
         return $this->buildReviewFromEntity($reviewEntity);
     }
@@ -144,7 +144,7 @@ class ReviewManager
     /**
      * Get a Review
      *
-     * @param integer $id
+     * @param int $id
      * @return Review|null
      */
     public function getReview(int $id): ?Review

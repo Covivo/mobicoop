@@ -62,7 +62,7 @@ class RelayPoint implements ResourceInterface, \JsonSerializable
     private $name;
 
     /**
-     * @var boolean|null The relay point is private to a community or a solidary structure.
+     * @var bool|null The relay point is private to a community or a solidary structure.
      *
      * @Groups({"post","put"})
      */
@@ -104,28 +104,28 @@ class RelayPoint implements ResourceInterface, \JsonSerializable
     private $placesDisabled;
 
     /**
-    * @var boolean|null The relay point is free.
+    * @var bool|null The relay point is free.
     *
     * @Groups({"post","put"})
     */
     private $free;
 
     /**
-    * @var boolean|null The relay point is secured.
+    * @var bool|null The relay point is secured.
     *
     * @Groups({"post","put"})
     */
     private $secured;
 
     /**
-    * @var boolean|null The relay point is official.
+    * @var bool|null The relay point is official.
     *
     * @Groups({"post","put"})
     */
     private $official;
 
     /**
-    * @var boolean|null The relay point appears in the autocompletion.
+    * @var bool|null The relay point appears in the autocompletion.
     *
     * @Groups({"post","put"})
     */
@@ -500,6 +500,7 @@ class RelayPoint implements ResourceInterface, \JsonSerializable
         $this->lon = $lon;
     }
 
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         return

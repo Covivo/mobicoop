@@ -101,7 +101,7 @@ class TokenManager
             )->postItem();
         } catch (\Throwable $th) {
             $event = new HttpQueryErrorEvent($th);
-            $this->_eventDispatcher->dispatch(HttpQueryErrorEvent::NAME, $event);
+            $this->_eventDispatcher->dispatch($event, HttpQueryErrorEvent::NAME);
 
             return false;
         }

@@ -36,6 +36,8 @@ class SolidaryCreatedEvent extends Event
 {
     public const NAME = 'solidary_create';
 
+    protected $solidary;
+
     protected $user;
     protected $author;
 

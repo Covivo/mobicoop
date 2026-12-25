@@ -69,7 +69,7 @@ class BookingManager
         $this->reverseGeocodeAddresses($booking);
 
         $event = new BookingReceivedEvent($booking);
-        $this->eventDispatcher->dispatch(BookingReceivedEvent::NAME, $event);
+        $this->eventDispatcher->dispatch($event, BookingReceivedEvent::NAME);
     }
 
     public function treatExternalPatchBooking(Booking $booking)
@@ -78,7 +78,7 @@ class BookingManager
         $this->reverseGeocodeAddresses($fullBooking);
 
         $event = new BookingUpdatedEvent($fullBooking);
-        $this->eventDispatcher->dispatch(BookingUpdatedEvent::NAME, $event);
+        $this->eventDispatcher->dispatch($event, BookingUpdatedEvent::NAME);
     }
 
     public function reverseGeocodeAddresses(Booking $booking)

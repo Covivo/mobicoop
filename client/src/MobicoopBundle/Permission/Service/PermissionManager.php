@@ -50,7 +50,7 @@ class PermissionManager
      *
      * @param string $action    The action to check
      * @param User $user|null   The user that does the action
-     * @param integer|null $id  The id of the related object
+     * @param int|null $id  The id of the related object
      * @return bool
      */
     public function checkPermission(string $action, ?User $user, ?int $id=null)

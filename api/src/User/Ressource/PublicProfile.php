@@ -87,7 +87,7 @@ class PublicProfile
     private $smoke;
 
     /**
-     * @var boolean|null Music preferences.
+     * @var bool|null Music preferences.
      * 0 = no music
      * 1 = i listen to music or radio
      *
@@ -103,7 +103,7 @@ class PublicProfile
     private $musicFavorites;
 
     /**
-     * @var boolean|null Chat preferences.
+     * @var bool|null Chat preferences.
      * 0 = no chat
      * 1 = chat
      *

@@ -31,6 +31,7 @@ class EecEligibility implements ResourceInterface, \JsonSerializable
      */
     private $shortDistanceEligibility;
 
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         return [];

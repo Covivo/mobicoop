@@ -43,7 +43,7 @@ class Response
     /**
      * Constructor.
      *
-     * @param integer $code
+     * @param int $code
      * @param [type] $value
      */
     public function __construct(int $code=self::DEFAULT_CODE, $value=null)

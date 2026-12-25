@@ -40,6 +40,8 @@ class Recipient implements ResourceInterface
     const STATUS_PENDING = 1;
     const STATUS_READ = 2;
 
+    protected $notifieds;
+
     /**
      * @var int The id of this recipient.
      *

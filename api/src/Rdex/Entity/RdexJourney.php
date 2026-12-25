@@ -455,7 +455,7 @@ class RdexJourney implements \JsonSerializable
     }
 
     /**
-     * @return boolean
+     * @return bool
      */
     public function isRealTime()
     {
@@ -463,7 +463,7 @@ class RdexJourney implements \JsonSerializable
     }
 
     /**
-     * @return boolean
+     * @return bool
      */
     public function isStopped()
     {
@@ -647,7 +647,7 @@ class RdexJourney implements \JsonSerializable
     }
 
     /**
-     * @param boolean $real_time
+     * @param bool $real_time
      */
     public function setRealTime($real_time)
     {
@@ -655,7 +655,7 @@ class RdexJourney implements \JsonSerializable
     }
 
     /**
-     * @param boolean $stopped
+     * @param bool $stopped
      */
     public function setStopped($stopped)
     {
@@ -686,6 +686,7 @@ class RdexJourney implements \JsonSerializable
         $this->return = $return;
     }
     
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         return

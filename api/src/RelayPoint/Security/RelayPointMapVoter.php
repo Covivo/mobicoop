@@ -36,6 +36,8 @@ class RelayPointMapVoter extends Voter
 {
     const RELAYPOINTMAP_LIST = 'relay_point_map_list';
 
+    protected $authManager;
+
     private $request;
     private $relayPointMapManager;
 

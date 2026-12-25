@@ -833,7 +833,7 @@ class Deserializer
 
     private function deserializeCommunityUser(array $data): ?CommunityUser
     {
-        $communityUser = new communityUser();
+        $communityUser = new CommunityUser();
         $communityUser = $this->autoSet($communityUser, $data);
         if (isset($data['@id'])) {
             $communityUser->setIri($data['@id']);

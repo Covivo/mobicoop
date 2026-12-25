@@ -92,7 +92,7 @@ class EventVoter extends Voter
         return $this->permissionManager->checkPermission('event_create', $user);
     }
 
-    private function canUpdate(?User $user = null, Event $event)
+    private function canUpdate(?User $user, Event $event)
     {
         return $user && $event->getCreatorId() == $user->getId();
     }

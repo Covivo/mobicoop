@@ -53,6 +53,8 @@ class SubscriptionsVerificationCommand extends Command
 
     protected function execute(InputInterface $input, OutputInterface $output)
     {
-        return $this->_subscriptionManager->verifySubscriptions();
+        $this->_subscriptionManager->verifySubscriptions();
+
+        return 0;
     }
 }

@@ -156,7 +156,7 @@ class SolidarySolutionManager
     /**
      * Get a SolidaryFormalRequest
      *
-     * @param integer $solidarySolutionId The SolidarySolutionId the SolidaryFormalRequest is based on
+     * @param int $solidarySolutionId The SolidarySolutionId the SolidaryFormalRequest is based on
      * @return SolidaryFormalRequest
      */
     public function getSolidaryFormalRequest(int $solidarySolutionId): SolidaryFormalRequest

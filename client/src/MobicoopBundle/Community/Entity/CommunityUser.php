@@ -257,6 +257,7 @@ class CommunityUser extends GamificationEntity implements ResourceInterface, \Js
         $this->password = $password;
     }
     
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         return

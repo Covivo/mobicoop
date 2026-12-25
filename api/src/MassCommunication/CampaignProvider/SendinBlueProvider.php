@@ -166,7 +166,7 @@ class SendinBlueProvider implements CampaignProviderInterface
      * Method to send the campaign now
      *
      * @param string $name          The name of the campaign (not useful for SendinBlue)
-     * @param integer $campaignId   The campaign ID
+     * @param int $campaignId   The campaign ID
      * @return void
      */
     public function sendCampaign(string $name, int $campaignId)
@@ -182,7 +182,7 @@ class SendinBlueProvider implements CampaignProviderInterface
      * Method to send a test email
      *
      * @param string $name (not usefull for SendinBlue)
-     * @param integer $campaignId
+     * @param int $campaignId
      * @param array $emails
      * @return void
      */

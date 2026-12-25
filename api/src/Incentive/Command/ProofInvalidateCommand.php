@@ -33,5 +33,7 @@ class ProofInvalidateCommand extends EecCommand
         $this->_subscriptionManager->invalidateProof($carpoolProof);
 
         $output->writeln('The incentive has been updated');
+
+        return 0;
     }
 }

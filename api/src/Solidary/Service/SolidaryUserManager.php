@@ -113,7 +113,7 @@ class SolidaryUserManager
     {
         // We trigger the event
         $event = new SolidaryUserUpdatedEvent($solidaryUser);
-        $this->eventDispatcher->dispatch(SolidaryUserUpdatedEvent::NAME, $event);
+        $this->eventDispatcher->dispatch($event, SolidaryUserUpdatedEvent::NAME);
     }
 
     /**
@@ -413,7 +413,7 @@ class SolidaryUserManager
         $structureAdmin = null;
         if (false == $returnAllBeneficiaries) {
             $structures = $this->security->getUser()->getSolidaryStructures();
-            if (!is_null($structures) || count($structures) > 0) {
+            if (!is_null($structures) || count($structures ?? []) > 0) {
                 $structureAdmin = $structures[0];
             }
         }
@@ -457,7 +457,7 @@ class SolidaryUserManager
         $structureAdmin = null;
         if (false == $returnAllVolonteers) {
             $structures = $this->security->getUser()->getSolidaryStructures();
-            if (!is_null($structures) || count($structures) > 0) {
+            if (!is_null($structures) || count($structures ?? []) > 0) {
                 $structureAdmin = $structures[0];
             }
         }
@@ -512,7 +512,7 @@ class SolidaryUserManager
             if (is_null($solidaryBeneficiaryStructure) && $requester instanceof User) {
                 // We get the Structures of the requester to set the SolidaryUserStructure
                 $structures = $requester->getSolidaryStructures();
-                if (!is_null($structures) || count($structures) > 0) {
+                if (!is_null($structures) || count($structures ?? []) > 0) {
                     $solidaryBeneficiaryStructure = $structures[0];
                 }
             }
@@ -658,7 +658,7 @@ class SolidaryUserManager
 
         // dispatch SolidaryUser event
         $event = new SolidaryUserCreatedEvent($user, $this->security->getUser());
-        $this->eventDispatcher->dispatch(SolidaryUserCreatedEvent::NAME, $event);
+        $this->eventDispatcher->dispatch($event, SolidaryUserCreatedEvent::NAME);
 
         return $this->getSolidaryBeneficiary($user->getSolidaryUser()->getId());
     }
@@ -792,7 +792,7 @@ class SolidaryUserManager
             // We get the Structure of the Admin to set the SolidaryUserStructure
             $structures = $this->structureRepository->findByUser($this->security->getUser());
 
-            if (!is_null($structures) || count($structures) > 0) {
+            if (!is_null($structures) || count($structures ?? []) > 0) {
                 $solidaryVolunteerStructure = $structures[0];
             }
         }
@@ -932,11 +932,11 @@ class SolidaryUserManager
         $this->entityManager->flush();
 
         $event = new UserRegisteredEvent($user);
-        $this->eventDispatcher->dispatch(UserRegisteredEvent::NAME, $event);
+        $this->eventDispatcher->dispatch($event, UserRegisteredEvent::NAME);
 
         // // dispatch SolidaryUser event
         $event = new SolidaryUserCreatedEvent($user, $this->security->getUser());
-        $this->eventDispatcher->dispatch(SolidaryUserCreatedEvent::NAME, $event);
+        $this->eventDispatcher->dispatch($event, SolidaryUserCreatedEvent::NAME);
 
         return $this->getSolidaryVolunteer($user->getSolidaryUser()->getId());
     }
@@ -1064,7 +1064,7 @@ class SolidaryUserManager
         if (is_null($structure)) {
             // We get the Structure of the Admin to set the SolidaryUserStructure
             $structures = $this->security->getUser()->getSolidaryStructures();
-            if (!is_null($structures) || count($structures) > 0) {
+            if (!is_null($structures) || count($structures ?? []) > 0) {
                 $structure = $structures[0];
             }
         }

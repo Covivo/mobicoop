@@ -68,10 +68,10 @@ class GeoRouter
      * Get the routes alternative between two or more addresses.
      *
      * @param array $addresses[]        The array of addresses (representing one route)
-     * @param boolean $detailDuration   Set to true to get the duration between 2 points
-     * @param boolean $pointsOnly       Set to true to get the points only
-     * @param boolean|null $returnType  Set the return type
-     * @param boolean|null $avoidToll   Set to true to avoid toll
+     * @param bool $detailDuration   Set to true to get the duration between 2 points
+     * @param bool $pointsOnly       Set to true to get the points only
+     * @param bool|null $returnType  Set the return type
+     * @param bool|null $avoidToll   Set to true to avoid toll
      * @return array                    The routes found
      */
     public function getRoutes(array $addresses, bool $detailDuration=false, bool $pointsOnly = false, ?int $returnType = null, ?bool $avoidToll = null): ?array
@@ -91,10 +91,10 @@ class GeoRouter
      * Get all the routes alternative between two or more addresses, async.
      *
      * @param array $addresses[]        The array of addresses, indexed by owner id (representing all the routes to send by the async request)
-     * @param boolean $detailDuration   Set to true to get the duration between 2 points
-     * @param boolean $pointsOnly       Set to true to get the points only
-     * @param boolean|null $returnType  Set the return type
-     * @param boolean|null $avoidToll   Set to true to avoid toll
+     * @param bool $detailDuration   Set to true to get the duration between 2 points
+     * @param bool $pointsOnly       Set to true to get the points only
+     * @param bool|null $returnType  Set the return type
+     * @param bool|null $avoidToll   Set to true to avoid toll
      * @return array                    The routes found
      */
     public function getAsyncRoutes(array $addresses, bool $detailDuration=false, bool $pointsOnly = false, ?int $returnType = null, ?bool $avoidToll = null): ?array
@@ -116,10 +116,10 @@ class GeoRouter
      * here we search for multiple directions at once.
      *
      * @param array $addresses          The array of addresses, indexed by owner id (representing all the routes to send by the async request)
-     * @param boolean $detailDuration   Set to true to get the duration between 2 points
-     * @param boolean $pointsOnly       Set to true to get the points only
-     * @param boolean|null $returnType  Set the return type
-     * @param boolean|null $avoidToll   Set to true to avoid toll
+     * @param bool $detailDuration   Set to true to get the duration between 2 points
+     * @param bool $pointsOnly       Set to true to get the points only
+     * @param bool|null $returnType  Set the return type
+     * @param bool|null $avoidToll   Set to true to avoid toll
      * @return array                    The routes found
      */
     public function getMultipleAsyncRoutes(array $addresses, bool $detailDuration=false, bool $pointsOnly = false, ?int $returnType = null, ?bool $avoidToll = null): ?array

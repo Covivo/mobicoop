@@ -63,7 +63,7 @@ class UserSendConsumptionFeedbackCommand extends Command
     protected function execute(InputInterface $input, OutputInterface $output)
     {
         if (!$this->_consumptionFeedbackDataProvider->isActive()) {
-            return;
+            return 0;
         }
         $this->_consumptionFeedbackDataProvider->auth();
 
@@ -71,5 +71,7 @@ class UserSendConsumptionFeedbackCommand extends Command
             $this->_consumptionFeedbackDataProvider->setConsumptionCarpoolItem($carpoolItem);
             $this->_consumptionFeedbackDataProvider->sendConsumptionFeedback();
         }
+
+        return 0;
     }
 }

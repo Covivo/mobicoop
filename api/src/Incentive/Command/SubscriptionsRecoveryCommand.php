@@ -35,5 +35,7 @@ class SubscriptionsRecoveryCommand extends Command
         $this->_recoveryManager->execute();
 
         $output->writeln('The process was sucessfully completed');
+
+        return 0;
     }
 }

@@ -918,7 +918,7 @@ class UserController extends AbstractController
      *
      * @param null|mixed $askId
      */
-    public function mailBox($askId = null, UserManager $userManager, Request $request, InternalMessageManager $messageManager, ?int $msgId = null)
+    public function mailBox(UserManager $userManager, Request $request, InternalMessageManager $messageManager, ?int $msgId = null, $askId = null)
     {
         $user = $userManager->getLoggedUser();
 
@@ -1066,7 +1066,7 @@ class UserController extends AbstractController
      */
     public function userMessageThread(int $idFirstMessage, UserManager $userManager, Request $request, InternalMessageManager $messageManager)
     {
-        return $this->mailBox(null, $userManager, $request, $messageManager, $idFirstMessage);
+        return $this->mailBox($userManager, $request, $messageManager, $idFirstMessage);
     }
 
     /**

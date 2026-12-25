@@ -44,6 +44,10 @@ class VersionManager
 
     public function getVersions()
     {
+        if (!is_file($this->repositoryFile)) {
+            return [];
+        }
+
         $versions = json_decode(file_get_contents($this->repositoryFile), true);
 
         if (is_array($versions) && array_key_exists($this->appId, $versions)) {

@@ -39,7 +39,7 @@ class Permission
     private $iri;
 
     /**
-     * @var boolean The permission
+     * @var bool The permission
      */
     private $permission;
 

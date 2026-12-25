@@ -219,6 +219,7 @@ class RdexTripDate implements \JsonSerializable
         $this->sunday = $sunday;
     }
     
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         return

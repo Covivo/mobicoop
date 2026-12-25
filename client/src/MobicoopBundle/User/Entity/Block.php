@@ -85,6 +85,7 @@ class Block implements ResourceInterface, \JsonSerializable
         return $this;
     }
 
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         $userSerialized = [

@@ -42,7 +42,7 @@ use Geocoder\Query\ReverseQuery;
 use Geocoder\Http\Provider\AbstractHttpProvider;
 use Geocoder\Provider\GoogleMaps\Model\GoogleAddress;
 use Geocoder\Provider\Provider;
-use Http\Client\HttpClient;
+use Psr\Http\Client\ClientInterface;
 
 /**
  * @author William Durand <william.durand1@gmail.com>
@@ -88,7 +88,7 @@ final class GoogleMaps extends AbstractHttpProvider implements Provider
      * Google Maps for Business
      * https://developers.google.com/maps/documentation/business/.
      *
-     * @param HttpClient $client     An HTTP adapter
+     * @param ClientInterface $client     An HTTP adapter
      * @param string     $clientId   Your Client ID
      * @param string     $privateKey Your Private Key (optional)
      * @param string     $region     Region biasing (optional)
@@ -97,7 +97,7 @@ final class GoogleMaps extends AbstractHttpProvider implements Provider
      *
      * @return GoogleMaps
      */
-    public static function business(HttpClient $client, string $clientId, string $privateKey = null, string $region = null, string $apiKey = null, string $channel = null)
+    public static function business(ClientInterface $client, string $clientId, string $privateKey = null, string $region = null, string $apiKey = null, string $channel = null)
     {
         $provider = new self($client, $region, $apiKey);
         $provider->clientId = $clientId;
@@ -108,11 +108,11 @@ final class GoogleMaps extends AbstractHttpProvider implements Provider
     }
 
     /**
-     * @param HttpClient $client An HTTP adapter
+     * @param ClientInterface $client An HTTP adapter
      * @param string     $region Region biasing (optional)
      * @param string     $apiKey Google Geocoding API key (optional)
      */
-    public function __construct(HttpClient $client, string $region = null, string $apiKey = null)
+    public function __construct(ClientInterface $client, string $region = null, string $apiKey = null)
     {
         parent::__construct($client);
 
@@ -211,7 +211,7 @@ final class GoogleMaps extends AbstractHttpProvider implements Provider
      * @throws InvalidServerResponse
      * @throws InvalidCredentials
      */
-    private function fetchUrl(string $url, string $locale = null, int $limit, string $region = null): AddressCollection
+    private function fetchUrl(string $url, ?string $locale, int $limit, string $region = null): AddressCollection
     {
         $url = $this->buildQuery($url, $locale, $region);
         $content = $this->getUrlContents($url);

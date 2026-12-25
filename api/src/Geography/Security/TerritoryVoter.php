@@ -41,6 +41,8 @@ class TerritoryVoter extends Voter
     const TERRITORY_LIST = 'territory_list';
     const TERRITORY_LINK = 'territory_link';
 
+    protected $request;
+
     private $security;
     private $authManager;
     private $territoryManager;

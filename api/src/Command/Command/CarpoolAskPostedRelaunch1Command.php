@@ -65,7 +65,7 @@ class CarpoolAskPostedRelaunch1Command extends Command
             foreach ($asks as $ask) {
                 $ad = $this->askManager->getAskFromAd($ask->getId(), $ask->getUser()->getId());
                 $event = new CarpoolAskPostedRelaunch1Event($ad);
-                $this->eventDispatcher->dispatch(CarpoolAskPostedRelaunch1Event::NAME, $event);
+                $this->eventDispatcher->dispatch($event, CarpoolAskPostedRelaunch1Event::NAME);
             }
         }
 

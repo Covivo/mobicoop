@@ -32,7 +32,7 @@ use Geocoder\Query\GeocodeQuery;
 use Geocoder\Query\ReverseQuery;
 use Geocoder\Http\Provider\AbstractHttpProvider;
 use Geocoder\Provider\Provider;
-use Http\Client\HttpClient;
+use Psr\Http\Client\ClientInterface;
 
 /**
  * @author Sylvain Briat
@@ -63,10 +63,10 @@ final class PeliasAutocomplete extends AbstractHttpProvider implements Provider
     const MIN_CONFIDENCE = 0.85;
 
     /**
-     * @param HttpClient $client an HTTP adapter
+     * @param ClientInterface $client an HTTP adapter
      * @param string     $uri the api uri
      */
-    public function __construct(HttpClient $client, string $uri = null)
+    public function __construct(ClientInterface $client, string $uri = null)
     {
         parent::__construct($client);
 

@@ -64,6 +64,7 @@ class Ask extends GamificationEntity implements ResourceInterface, \JsonSerializ
         return $this;
     }
 
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         return

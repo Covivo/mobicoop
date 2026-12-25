@@ -30,6 +30,8 @@ class IdentityProofOutdatedEvent extends Event
 {
     public const NAME = 'identity_proof_outdated';
 
+    protected $paymentProfile;
+
 
     public function __construct(PaymentProfile $paymentProfile)
     {

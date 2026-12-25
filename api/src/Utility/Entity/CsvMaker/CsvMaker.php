@@ -163,10 +163,10 @@ class CsvMaker
         foreach ($multipleQueries as $query) {
             $this->_logger->info($query);
             $stmt = $this->_entityManager->getConnection()->prepare($query);
-            $stmt->execute();
+            $stmtResult = $stmt->executeQuery();
         }
 
-        $this->_queryResults = $stmt->fetchAll();
+        $this->_queryResults = $stmtResult->fetchAllAssociative();
     }
 
     private function _executeSingleQuery(string $query)
@@ -175,8 +175,8 @@ class CsvMaker
         $this->_logger->info($query);
         $stmt = $this->_entityManager->getConnection()->prepare($query);
 
-        $stmt->execute();
+        $stmtResult = $stmt->executeQuery();
 
-        $this->_queryResults = $stmt->fetchAll();
+        $this->_queryResults = $stmtResult->fetchAllAssociative();
     }
 }

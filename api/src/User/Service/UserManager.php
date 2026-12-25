@@ -393,22 +393,22 @@ class UserManager
             if (is_null($user->getUserDelegate())) {
                 // registration by the user itself
                 $event = new UserRegisteredEvent($user);
-                $this->eventDispatcher->dispatch(UserRegisteredEvent::NAME, $event);
+                $this->eventDispatcher->dispatch($event, UserRegisteredEvent::NAME);
             } else {
                 // delegate registration
                 $event = new UserDelegateRegisteredEvent($user);
-                $this->eventDispatcher->dispatch(UserDelegateRegisteredEvent::NAME, $event);
+                $this->eventDispatcher->dispatch($event, UserDelegateRegisteredEvent::NAME);
                 // send password ?
                 if (User::PWD_SEND_TYPE_SMS == $user->getPasswordSendType()) {
                     $event = new UserDelegateRegisteredPasswordSendEvent($user);
-                    $this->eventDispatcher->dispatch(UserDelegateRegisteredPasswordSendEvent::NAME, $event);
+                    $this->eventDispatcher->dispatch($event, UserDelegateRegisteredPasswordSendEvent::NAME);
                 }
             }
         }
 
         if (!is_null($user->getLegalGuardianEmail())) {
             $event = new AskParentalConsentEvent($user);
-            $this->eventDispatcher->dispatch(AskParentalConsentEvent::NAME, $event);
+            $this->eventDispatcher->dispatch($event, AskParentalConsentEvent::NAME);
         }
 
         //  we dispatch the gamification event associated
@@ -717,12 +717,12 @@ class UserManager
 
         // dispatch an event
         $event = new UserUpdatedSelfEvent($user);
-        $this->eventDispatcher->dispatch(UserUpdatedSelfEvent::NAME, $event);
+        $this->eventDispatcher->dispatch($event, UserUpdatedSelfEvent::NAME);
 
         // if the email has changed we send a validation email
         if ($emailUpdate) {
             $event = new UserSendValidationEmailEvent($user);
-            $this->eventDispatcher->dispatch(UserSendValidationEmailEvent::NAME, $event);
+            $this->eventDispatcher->dispatch($event, UserSendValidationEmailEvent::NAME);
         }
 
         if ($phoneUpdate) {
@@ -732,7 +732,7 @@ class UserManager
             $this->eventDispatcher->dispatch($actionEvent, ActionEvent::NAME);
 
             $eecEvent = new UserPhoneUpdateEvent($user);
-            $this->eventDispatcher->dispatch(UserPhoneUpdateEvent::NAME, $eecEvent);
+            $this->eventDispatcher->dispatch($eecEvent, UserPhoneUpdateEvent::NAME);
         }
 
         //  we dispatch the gamification event associated
@@ -744,12 +744,12 @@ class UserManager
 
         if ($homeAddressUpdate) {
             $eecEvent = new UserHomeAddressUpdateEvent($user);
-            $this->eventDispatcher->dispatch(UserHomeAddressUpdateEvent::NAME, $eecEvent);
+            $this->eventDispatcher->dispatch($eecEvent, UserHomeAddressUpdateEvent::NAME);
         }
 
         if ($drivingLicenceNumberUpdate) {
             $eecEvent = new UserDrivingLicenceNumberUpdateEvent($user);
-            $this->eventDispatcher->dispatch(UserDrivingLicenceNumberUpdateEvent::NAME, $eecEvent);
+            $this->eventDispatcher->dispatch($eecEvent, UserDrivingLicenceNumberUpdateEvent::NAME);
         }
 
         // return the user
@@ -1485,7 +1485,7 @@ class UserManager
         $user->setPhoneToken($phoneToken);
         // dispatch the event
         $event = new UserGeneratePhoneTokenAskedEvent($user);
-        $this->eventDispatcher->dispatch(UserGeneratePhoneTokenAskedEvent::NAME, $event);
+        $this->eventDispatcher->dispatch($event, UserGeneratePhoneTokenAskedEvent::NAME);
         // Persist user
         $this->entityManager->persist($user);
         $this->entityManager->flush();
@@ -1514,7 +1514,7 @@ class UserManager
                             continue;
                         }
                         $event = new UserDeleteAccountWasDriverEvent($ask, $user->getId());
-                        $this->eventDispatcher->dispatch(UserDeleteAccountWasDriverEvent::NAME, $event);
+                        $this->eventDispatcher->dispatch($event, UserDeleteAccountWasDriverEvent::NAME);
                     }
                 }
                 foreach ($proposal->getMatchingOffers() as $matching) {
@@ -1524,7 +1524,7 @@ class UserManager
                             continue;
                         }
                         $event = new UserDeleteAccountWasPassengerEvent($ask, $user->getId());
-                        $this->eventDispatcher->dispatch(UserDeleteAccountWasPassengerEvent::NAME, $event);
+                        $this->eventDispatcher->dispatch($event, UserDeleteAccountWasPassengerEvent::NAME);
                     }
                 }
             }
@@ -1564,7 +1564,7 @@ class UserManager
 
             // We dispatch the phone validated event
             $event = new UserPhoneValidatedEvent($userFound);
-            $this->eventDispatcher->dispatch(UserPhoneValidatedEvent::NAME, $event);
+            $this->eventDispatcher->dispatch($event, UserPhoneValidatedEvent::NAME);
 
             //  we dispatch the gamification event associated
             $action = $this->actionRepository->findOneBy(['name' => 'user_phone_validation']);
@@ -1819,7 +1819,7 @@ class UserManager
                 $this->entityManager->flush();
 
                 $event = new SsoAssociationEvent($user, $ssoUser);
-                $this->eventDispatcher->dispatch(SsoAssociationEvent::NAME, $event);
+                $this->eventDispatcher->dispatch($event, SsoAssociationEvent::NAME);
 
                 return $user;
             }
@@ -1839,7 +1839,7 @@ class UserManager
         $this->entityManager->flush();
 
         $event = new SsoAssociationEvent($user, $ssoUser);
-        $this->eventDispatcher->dispatch(SsoAssociationEvent::NAME, $event);
+        $this->eventDispatcher->dispatch($event, SsoAssociationEvent::NAME);
 
         return $user;
     }
@@ -2015,7 +2015,7 @@ class UserManager
                 $this->entityManager->flush();
             }
             $event = new UserSendValidationEmailEvent($user);
-            $this->eventDispatcher->dispatch(UserSendValidationEmailEvent::NAME, $event);
+            $this->eventDispatcher->dispatch($event, UserSendValidationEmailEvent::NAME);
 
             return $user;
         }
@@ -2179,7 +2179,7 @@ class UserManager
                 }
             } else {
                 $event = new SsoAuthenticationEvent($user, $ssoUser);
-                $this->eventDispatcher->dispatch(SsoAuthenticationEvent::NAME, $event);
+                $this->eventDispatcher->dispatch($event, SsoAuthenticationEvent::NAME);
 
                 return $user;
             }

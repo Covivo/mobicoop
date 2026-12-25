@@ -23,6 +23,7 @@
 
 namespace App\Monitor\Interfaces;
 
+use ApiPlatform\Core\Annotation\ApiProperty;
 use ApiPlatform\Core\Annotation\ApiResource;
 use Symfony\Component\Serializer\Annotation\Groups;
 
@@ -53,4 +54,15 @@ use Symfony\Component\Serializer\Annotation\Groups;
  *
  *  @author Maxime Bardot <maxime.bardot@mobicoop.org>
  */
-class CheckProof {}
+class CheckProof
+{
+    /**
+     * @ApiProperty(identifier=true)
+     */
+    private $id;
+
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+}

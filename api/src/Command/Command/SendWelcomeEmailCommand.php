@@ -60,7 +60,7 @@ class SendWelcomeEmailCommand extends Command
         if (count($users) > 0) {
             foreach ($users as $user) {
                 $event = new NewlyRegisteredUserEvent($user);
-                $this->eventDispatcher->dispatch(NewlyRegisteredUserEvent::NAME, $event);
+                $this->eventDispatcher->dispatch($event, NewlyRegisteredUserEvent::NAME);
             }
         }
 

@@ -57,7 +57,7 @@ use App\User\Event\ConfirmedCarpoolerEvent;
 use App\User\Service\BlockManager;
 use App\User\Service\UserManager;
 use Psr\Log\LoggerInterface;
-use Symfony\Component\Debug\Exception\ClassNotFoundException;
+use Symfony\Component\ErrorHandler\Error\ClassNotFoundError;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
@@ -126,7 +126,7 @@ class CarpoolSubscriber implements EventSubscriberInterface
     /**
      * Executed when a new ask is posted.
      *
-     * @throws ClassNotFoundException
+     * @throws ClassNotFoundError
      */
     public function onAskPosted(AskPostedEvent $event)
     {
@@ -138,7 +138,7 @@ class CarpoolSubscriber implements EventSubscriberInterface
     /**
      * Executed when an ask is accepted.
      *
-     * @throws ClassNotFoundException
+     * @throws ClassNotFoundError
      */
     public function onAskAccepted(AskAcceptedEvent $event)
     {
@@ -160,7 +160,7 @@ class CarpoolSubscriber implements EventSubscriberInterface
     /**
      * Executed when an ask is declined.
      *
-     * @throws ClassNotFoundException
+     * @throws ClassNotFoundError
      */
     public function onAskRefused(AskRefusedEvent $event)
     {
@@ -174,7 +174,7 @@ class CarpoolSubscriber implements EventSubscriberInterface
     //  * Executed when Ask is updated
     //  *
     //  * @param AskUpdatedEvent $event
-    //  * @throws ClassNotFoundException
+    //  * @throws ClassNotFoundError
     //  */
     // public function onAskUpdated(AskUpdatedEvent $event)
     // {
@@ -192,7 +192,7 @@ class CarpoolSubscriber implements EventSubscriberInterface
     /**
      * Executed when a new matching is discovered.
      *
-     * @throws ClassNotFoundException
+     * @throws ClassNotFoundError
      */
     public function onNewMatching(MatchingNewEvent $event)
     {
@@ -226,7 +226,7 @@ class CarpoolSubscriber implements EventSubscriberInterface
 
         if (5 == count($user->getProposals())) {
             $event = new ConfirmedCarpoolerEvent($user);
-            $this->eventDispatcher->dispatch(ConfirmedCarpoolerEvent::NAME, $event);
+            $this->eventDispatcher->dispatch($event, ConfirmedCarpoolerEvent::NAME);
         }
         // we check if it's not an anonymous proposal
         // if ($event->getProposal()->getUser()) {

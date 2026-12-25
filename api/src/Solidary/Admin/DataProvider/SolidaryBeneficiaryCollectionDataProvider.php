@@ -30,7 +30,7 @@ use App\Solidary\Admin\Service\SolidaryBeneficiaryManager;
 use App\Solidary\Entity\SolidaryBeneficiary;
 use App\Solidary\Entity\SolidaryUser;
 use App\User\Entity\User;
-use Doctrine\Common\Persistence\ManagerRegistry;
+use Doctrine\Persistence\ManagerRegistry;
 
 /**
  * Get the solidary beneficiaries in admin context.

@@ -25,7 +25,7 @@ namespace App\Geography\Service;
 
 use App\Geography\Entity\Territory;
 use App\Geography\Repository\TerritoryRepository;
-use CrEOF\Spatial\PHP\Types\Geometry\MultiPolygon;
+use LongitudeOne\Spatial\PHP\Types\Geometry\MultiPolygon;
 use Doctrine\ORM\EntityManagerInterface;
 use Psr\Log\LoggerInterface;
 
@@ -203,8 +203,8 @@ class TerritoryManager
         // we will iterate through territories as addresses are simple geometries, it is faster to use the territories as base for loops
         $sql = 'SELECT id FROM territory';
         $stmt = $conn->prepare($sql);
-        $stmt->execute();
-        $results = $stmt->fetchAll();
+        $stmtResult = $stmt->executeQuery();
+        $results = $stmtResult->fetchAllAssociative();
         $ids = [];
         foreach ($results as $result) {
             $ids[] = $result['id'];
@@ -232,8 +232,8 @@ class TerritoryManager
         // we will iterate through directions as they are complex geometries, it is faster to use the directions as base for loops
         $sql = 'SELECT id FROM direction';
         $stmt = $conn->prepare($sql);
-        $stmt->execute();
-        $results = $stmt->fetchAll();
+        $stmtResult = $stmt->executeQuery();
+        $results = $stmtResult->fetchAllAssociative();
         $ids = [];
         foreach ($results as $result) {
             $ids[] = $result['id'];
@@ -310,7 +310,7 @@ class TerritoryManager
         $this->logger->info('DURATION '.$secs.' | '.(new \DateTime('UTC'))->format('Ymd H:i:s.u'));
 
         if (!(
-            $nbAddresses = $this->entityManager->getConnection()->fetchColumn('SELECT count(*) as cid from disaddress;')
+            $nbAddresses = $this->entityManager->getConnection()->fetchOne('SELECT count(*) as cid from disaddress;')
         )) {
             return $this->dropGeoJsonTerritoryIndex() && $this->closeRunningFile() && false;
         }
@@ -331,13 +331,13 @@ class TerritoryManager
 
         $sqlt = 'SELECT id, admin_level from territory order by admin_level desc, id asc;';
         $stmtt = $this->entityManager->getConnection()->prepare($sqlt);
-        $stmtt->execute();
-        $resultst = $stmtt->fetchAll();
+        $stmttResult = $stmtt->executeQuery();
+        $resultst = $stmttResult->fetchAllAssociative();
         foreach ($resultst as $resultt) {
             $territories = [$resultt['id']];
+            $this->entityManager->getConnection()->executeStatement('DELETE FROM adter');
             if (!$result =
                 $this->entityManager->getConnection()->prepare('
-                    DELETE FROM adter;
                     INSERT INTO adter (tid,geo,lat,lon)
                         SELECT t.id, geo, lat, lon FROM disaddress a
                         JOIN territory t ON t.id = '.$resultt['id'].'
@@ -358,17 +358,17 @@ class TerritoryManager
                 AND ST_CONTAINS(parent.geo_json_detail,child.geo_json_detail)=1;
             ';
             $stmtp = $this->entityManager->getConnection()->prepare($sqlp);
-            $stmtp->execute();
-            $resultsp = $stmtp->fetchAll();
+            $stmtpResult = $stmtp->executeQuery();
+            $resultsp = $stmtpResult->fetchAllAssociative();
             foreach ($resultsp as $resultp) {
                 $territories[] = $resultp['id'];
             }
-            $stmtp->closeCursor();
+            $stmtpResult->free();
 
             $sql = 'SELECT SQL_NO_CACHE tid,lat,lon FROM adter';
             $stmt = $this->entityManager->getConnection()->prepare($sql);
-            $stmt->execute();
-            $results = $stmt->fetchAll();
+            $stmtResult = $stmt->executeQuery();
+            $results = $stmtResult->fetchAllAssociative();
             $this->entityManager->getConnection()->prepare('start transaction;')->execute();
             foreach ($results as $result) {
                 foreach ($territories as $territory) {
@@ -378,14 +378,12 @@ class TerritoryManager
                 }
             }
             $this->entityManager->getConnection()->prepare('commit;')->execute();
-            $stmt->closeCursor();
+            $stmtResult->free();
         }
-        $stmtt->closeCursor();
+        $stmttResult->free();
 
-        $sql = 'DROP TABLE disaddress;DROP TABLE adter;';
-        $stmt = $this->entityManager->getConnection()->prepare($sql);
-        $stmt->execute();
-        $stmt->closeCursor();
+        $this->entityManager->getConnection()->executeStatement('DROP TABLE disaddress');
+        $this->entityManager->getConnection()->executeStatement('DROP TABLE adter');
         $this->logger->info('Insert into address_territory finished | '.(new \DateTime('UTC'))->format('Ymd H:i:s.u'));
 
         return $this->closeRunningFile() && $this->dropGeoJsonTerritoryIndex();
@@ -409,8 +407,8 @@ class TerritoryManager
 
         $this->logger->info('Get min and max levels | '.(new \DateTime('UTC'))->format('Ymd H:i:s.u'));
         if (!(
-            $minLevel = $this->entityManager->getConnection()->fetchColumn('SELECT min(admin_level) as level from territory')
-                && $maxLevel = $this->entityManager->getConnection()->fetchColumn('SELECT max(admin_level) as level from territory')
+            $minLevel = $this->entityManager->getConnection()->fetchOne('SELECT min(admin_level) as level from territory')
+                && $maxLevel = $this->entityManager->getConnection()->fetchOne('SELECT max(admin_level) as level from territory')
         )) {
             return $this->dropGeoJsonTerritoryIndex() && $this->closeRunningFile() && false;
         }

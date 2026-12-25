@@ -50,6 +50,8 @@ class GraphhopperProvider implements GeorouterInterface
     private const ELEVATION = 'false';              // NOT SUPPORTED YET
     private const EXT_FILENAME = 'gh_multigeo';     // external filename for multiple async treatments
 
+    protected $directionResource;
+
     private $dataProvider;
     private $geoTools;
     private $uri;
@@ -479,7 +481,7 @@ class GraphhopperProvider implements GeorouterInterface
         if (!is_null($this->getBearing())) {
             $direction->setBearing($this->getBearing()); // already calculated
         } else {
-            $direction->setBearing($this->geoTools->getRhumbLineBearing($direction->getPoints()[0]->getLatitude(), $direction->getPoints()[0]->getLongitude(), $direction->getPoints()[count($direction->getPoints()) - 1]->getLatitude(), $direction->getPoints()[count($direction->getPoints()) - 1]->getLongitude()));
+            $direction->setBearing($this->geoTools->getRhumbLineBearing($direction->getPoints()[0]->getLatitude(), $direction->getPoints()[0]->getLongitude(), $direction->getPoints()[count($direction->getPoints() ?? []) - 1]->getLatitude(), $direction->getPoints()[count($direction->getPoints() ?? []) - 1]->getLongitude()));
         }
 
         if ($this->detailDuration && isset($data['details']['time'])) {
@@ -499,7 +501,7 @@ class GraphhopperProvider implements GeorouterInterface
                         // we have found a waypoint in the points
                         $waypoints[$key] = $numpoint;
                         $waypointsFound[] = $waypoint;
-                        if (count($waypoints) == count($direction->getSnappedWaypoints())) {
+                        if (count($waypoints ?? []) == count($direction->getSnappedWaypoints() ?? [])) {
                             break 2;
                         }
 
@@ -510,7 +512,7 @@ class GraphhopperProvider implements GeorouterInterface
             }
             // if we missed some waypoints, we search the closest point with a second loop
             $missed = [];
-            if (count($waypoints) < count($direction->getSnappedWaypoints())) {
+            if (count($waypoints ?? []) < count($direction->getSnappedWaypoints() ?? [])) {
                 // we search the missed waypoints
                 foreach ($direction->getSnappedWaypoints() as $key => $waypoint) {
                     if (!in_array($waypoint, $waypointsFound, true)) {

@@ -199,7 +199,7 @@ class UserManager
         // add delegation
         $user->setUserDelegate($this->security->getUser());
         // check if roles were set
-        if (count($user->getRolesTerritory()) > 0) {
+        if (count($user->getRolesTerritory() ?? []) > 0) {
             // roles are set => add each role
             foreach ($user->getRolesTerritory() as $roleTerritory) {
                 $userAuthAssignment = new UserAuthAssignment();
@@ -275,16 +275,16 @@ class UserManager
 
         // dispatch the delegate registration event
         $event = new UserDelegateRegisteredEvent($user);
-        $this->eventDispatcher->dispatch(UserDelegateRegisteredEvent::NAME, $event);
+        $this->eventDispatcher->dispatch($event, UserDelegateRegisteredEvent::NAME);
         // send password ?
         if (!is_null($user->getTelephone())) {
             $event = new UserDelegateRegisteredPasswordSendEvent($user);
-            $this->eventDispatcher->dispatch(UserDelegateRegisteredPasswordSendEvent::NAME, $event);
+            $this->eventDispatcher->dispatch($event, UserDelegateRegisteredPasswordSendEvent::NAME);
         }
 
         if (!is_null($user->getLegalGuardianEmail())) {
             $event = new AskParentalConsentEvent($user);
-            $this->eventDispatcher->dispatch(AskParentalConsentEvent::NAME, $event);
+            $this->eventDispatcher->dispatch($event, AskParentalConsentEvent::NAME);
         }
 
         return $user;
@@ -356,7 +356,7 @@ class UserManager
 
         if (in_array('drivingLicenceNumber', array_keys($fields)) && $fields['drivingLicenceNumber'] !== $user->getOldDrivingLicenceNumber()) {
             $eecEvent = new UserDrivingLicenceNumberUpdateEvent($user);
-            $this->eventDispatcher->dispatch(UserDrivingLicenceNumberUpdateEvent::NAME, $eecEvent);
+            $this->eventDispatcher->dispatch($eecEvent, UserDrivingLicenceNumberUpdateEvent::NAME);
         }
 
         if (in_array('telephone', array_keys($fields))) {
@@ -367,7 +367,7 @@ class UserManager
                 $this->deActivateSmsNotification($user);
 
                 $eecEvent = new UserPhoneUpdateEvent($user);
-                $this->eventDispatcher->dispatch(UserPhoneUpdateEvent::NAME, $eecEvent);
+                $this->eventDispatcher->dispatch($eecEvent, UserPhoneUpdateEvent::NAME);
             }
         }
 

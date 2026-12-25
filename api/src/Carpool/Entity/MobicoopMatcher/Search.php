@@ -208,6 +208,7 @@ class Search implements \JsonSerializable
         return $this->marginDuration;
     }
 
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         return

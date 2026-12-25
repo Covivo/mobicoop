@@ -43,6 +43,8 @@ class CommunityVoter extends Voter
     const COMMUNITY_ADS = 'community_ads';
     const COMMUNITY_LAST_MEMBERS = 'community_last_members';
 
+    protected $authManager;
+
     private $request;
     private $communityManager;
 

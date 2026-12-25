@@ -47,5 +47,7 @@ class CarpoolProofSendHistory extends Command
         );
 
         $this->_proofManager->importProofs($proofs);
+
+        return 0;
     }
 }

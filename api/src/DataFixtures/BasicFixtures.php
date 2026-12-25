@@ -68,7 +68,7 @@ class BasicFixtures extends Fixture implements FixtureGroupInterface
         $this->imageManager = $imageManager;
     }
 
-    public function load(ObjectManager $manager)
+    public function load(ObjectManager $manager): void
     {
         if (!$this->fixturesEnabled) {
             echo 'Fixtures disabled'.PHP_EOL;

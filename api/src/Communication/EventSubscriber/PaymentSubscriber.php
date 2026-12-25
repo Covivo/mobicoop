@@ -130,7 +130,7 @@ class PaymentSubscriber implements EventSubscriberInterface
         }
         if ($carpooledKm / 1000 > 1000) {
             $event = new ConfirmedCarpoolerEvent($creditor);
-            $this->eventDispatcher->dispatch(ConfirmedCarpoolerEvent::NAME, $event);
+            $this->eventDispatcher->dispatch($event, ConfirmedCarpoolerEvent::NAME);
         }
 
         $debtor = $event->getCarpoolItem()->getDebtorUser();
@@ -151,7 +151,7 @@ class PaymentSubscriber implements EventSubscriberInterface
         }
         if ($carpooledKm / 1000 > 1000) {
             $event = new ConfirmedCarpoolerEvent($debtor);
-            $this->eventDispatcher->dispatch(ConfirmedCarpoolerEvent::NAME, $event);
+            $this->eventDispatcher->dispatch($event, ConfirmedCarpoolerEvent::NAME);
         }
     }
 }

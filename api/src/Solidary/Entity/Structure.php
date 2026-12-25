@@ -140,6 +140,10 @@ use Symfony\Component\Validator\Constraints as Assert;
  */
 class Structure
 {
+    protected $relayPoint;
+    protected $solidaries;
+    protected $users;
+
     /**
      * @var int the id of this structure
      *

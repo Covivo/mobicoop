@@ -35,5 +35,7 @@ class VersionTransitionalPeriodCommand extends Command
         $this->_subscriptionManager->processingVersionTransitionalPeriods();
 
         $output->writeln('The subscriptions have been updated');
+
+        return 0;
     }
 }

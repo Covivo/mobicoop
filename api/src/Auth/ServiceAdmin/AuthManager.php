@@ -118,7 +118,7 @@ class AuthManager
      */
     public function checkGrantable(array $roleIds, array $heldRoleIds = []): void
     {
-        $allowed = array_map('intval', array_merge($this->getGrantable(), $heldRoleIds, [User::ROLE_DEFAULT]));
+        $allowed = array_map('intval', array_merge($this->getGrantable() ?? [], $heldRoleIds, [User::ROLE_DEFAULT]));
 
         foreach ($roleIds as $roleId) {
             if (!is_numeric($roleId) || !in_array((int) $roleId, $allowed, true)) {

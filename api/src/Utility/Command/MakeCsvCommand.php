@@ -53,6 +53,8 @@ class MakeCsvCommand extends Command
 
     protected function execute(InputInterface $input, OutputInterface $output)
     {
-        return $this->_csvMaker->make();
+        $this->_csvMaker->make();
+
+        return 0;
     }
 }

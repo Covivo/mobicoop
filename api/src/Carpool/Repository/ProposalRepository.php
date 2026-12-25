@@ -1384,8 +1384,8 @@ class ProposalRepository
             GROUP BY proposal.id
             HAVING nb_ask = 0;"
         );
-        $stmt->execute();
-        $offers = $stmt->fetchAll();
+        $stmtResult = $stmt->executeQuery();
+        $offers = $stmtResult->fetchAllAssociative();
 
         $stmt = $this->entityManager->getConnection()->prepare(
             "SELECT proposal.id AS proposal_id,
@@ -1398,8 +1398,8 @@ class ProposalRepository
             GROUP BY proposal.id
             HAVING nb_ask = 0;"
         );
-        $stmt->execute();
-        $requests = $stmt->fetchAll();
+        $stmtResult = $stmt->executeQuery();
+        $requests = $stmtResult->fetchAllAssociative();
 
         $proposals = [];
         foreach ($offers as $offer) {
@@ -1434,8 +1434,8 @@ class ProposalRepository
             GROUP BY proposal.id
             HAVING nb_ask = 0;"
         );
-        $stmt->execute();
-        $offers = $stmt->fetchAll();
+        $stmtResult = $stmt->executeQuery();
+        $offers = $stmtResult->fetchAllAssociative();
 
         $stmt = $this->entityManager->getConnection()->prepare(
             "SELECT proposal.id AS proposal_id,
@@ -1448,8 +1448,8 @@ class ProposalRepository
             GROUP BY proposal.id
             HAVING nb_ask = 0;"
         );
-        $stmt->execute();
-        $requests = $stmt->fetchAll();
+        $stmtResult = $stmt->executeQuery();
+        $requests = $stmtResult->fetchAllAssociative();
 
         $proposals = [];
         foreach ($offers as $offer) {
@@ -1474,9 +1474,9 @@ class ProposalRepository
 
         $conn = $this->entityManager->getConnection();
         $stmt = $conn->prepare($query);
-        $stmt->execute(['user_id' => $user->getId()]);
+        $stmtResult = $stmt->executeQuery(['user_id' => $user->getId()]);
 
-        return $stmt->fetch();
+        return $stmtResult->fetchAssociative();
     }
 
     public function getUserMaxValidityAnnonceDate(User $user)
@@ -1485,9 +1485,9 @@ class ProposalRepository
 
         $conn = $this->entityManager->getConnection();
         $stmt = $conn->prepare($query);
-        $stmt->execute(['user_id' => $user->getId()]);
+        $stmtResult = $stmt->executeQuery(['user_id' => $user->getId()]);
 
-        return $stmt->fetch();
+        return $stmtResult->fetchAssociative();
     }
 
     /**

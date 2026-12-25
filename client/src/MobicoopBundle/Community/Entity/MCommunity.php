@@ -83,6 +83,7 @@ class MCommunity implements ResourceInterface, \JsonSerializable
         $this->validationType = $validationType;
     }
 
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         return

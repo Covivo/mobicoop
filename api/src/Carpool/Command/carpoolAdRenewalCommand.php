@@ -62,5 +62,7 @@ class carpoolAdRenewalCommand extends Command
             $this->proposalManager->sendCarpoolAdRenewal($input->getArgument('numberOfDays'));
             return 0;
         }
+
+        return 0;
     }
 }

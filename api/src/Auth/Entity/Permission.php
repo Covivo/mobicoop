@@ -104,7 +104,7 @@ class Permission
     private $id;
 
     /**
-     * @var boolean The action is granted
+     * @var bool The action is granted
      */
     private $granted;
 

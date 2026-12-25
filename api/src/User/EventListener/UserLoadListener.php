@@ -77,7 +77,7 @@ class UserLoadListener
 
             $images = $this->_user->getImages();
             foreach ($sizes as $size) {
-                if (count($images) > 0 && count($images[0]->getVersions()) > 0 && isset($images[0]->getVersions()[$size])) {
+                if (count($images) > 0 && isset($images[0]->getVersions()[$size])) {
                     $this->_user->addAvatar($images[0]->getVersions()[$size]);
                 }
             }

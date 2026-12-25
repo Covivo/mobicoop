@@ -600,6 +600,7 @@ class Community implements ResourceInterface, \JsonSerializable
         $this->image = $image;
     }
 
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         return

@@ -392,10 +392,10 @@ class ProofManager
 
         if ($author->getId() == $passenger->getId()) {
             $event = new CarpoolProofCertifyPickUpEvent($carpoolProof, $driver);
-            $this->eventDispatcher->dispatch(CarpoolProofCertifyPickUpEvent::NAME, $event);
+            $this->eventDispatcher->dispatch($event, CarpoolProofCertifyPickUpEvent::NAME);
         } else {
             $event = new CarpoolProofCertifyPickUpEvent($carpoolProof, $passenger);
-            $this->eventDispatcher->dispatch(CarpoolProofCertifyPickUpEvent::NAME, $event);
+            $this->eventDispatcher->dispatch($event, CarpoolProofCertifyPickUpEvent::NAME);
         }
 
         return $carpoolProof;
@@ -580,16 +580,16 @@ class ProofManager
 
         if ($this->_journeyValidation->isStartedJourneyValidShortECCJourney($carpoolProof)) {
             $event = new FirstShortDistanceJourneyPublishedEvent($carpoolProof);
-            $this->eventDispatcher->dispatch(FirstShortDistanceJourneyPublishedEvent::NAME, $event);
+            $this->eventDispatcher->dispatch($event, FirstShortDistanceJourneyPublishedEvent::NAME);
         }
 
         if ($firstDropOffCertification) {
             if (CarpoolProof::ACTOR_PASSENGER == $actor) {
                 $event = new CarpoolProofCertifyDropOffEvent($carpoolProof, $carpoolProof->getDriver());
-                $this->eventDispatcher->dispatch(CarpoolProofCertifyDropOffEvent::NAME, $event);
+                $this->eventDispatcher->dispatch($event, CarpoolProofCertifyDropOffEvent::NAME);
             } else {
                 $event = new CarpoolProofCertifyDropOffEvent($carpoolProof, $carpoolProof->getPassenger());
-                $this->eventDispatcher->dispatch(CarpoolProofCertifyDropOffEvent::NAME, $event);
+                $this->eventDispatcher->dispatch($event, CarpoolProofCertifyDropOffEvent::NAME);
             }
         }
 
@@ -866,10 +866,10 @@ class ProofManager
 
             if (CarpoolProof::STATUS_VALIDATED === $proof->getStatus()) {
                 $event = new CarpoolProofValidatedEvent($proof);
-                $this->eventDispatcher->dispatch(CarpoolProofValidatedEvent::NAME, $event);
+                $this->eventDispatcher->dispatch($event, CarpoolProofValidatedEvent::NAME);
             } elseif (in_array($proof->getStatus(), CarpoolProof::ERROR_STATUS)) {
                 $event = new CarpoolProofInvalidatedEvent($proof);
-                $this->eventDispatcher->dispatch(CarpoolProofInvalidatedEvent::NAME, $event);
+                $this->eventDispatcher->dispatch($event, CarpoolProofInvalidatedEvent::NAME);
             }
         }
 

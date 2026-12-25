@@ -61,7 +61,7 @@ class NoActivityRelaunch1Command extends Command
             foreach ($usersIds as $userId) {
                 $user = $this->userRepository->find(intval($userId['id']));
                 $event = new NoActivityRelaunch1Event($user);
-                $this->eventDispatcher->dispatch(NoActivityRelaunch1Event::NAME, $event);
+                $this->eventDispatcher->dispatch($event, NoActivityRelaunch1Event::NAME);
             }
         }
 
@@ -70,7 +70,7 @@ class NoActivityRelaunch1Command extends Command
             foreach ($usersIds as $userId) {
                 $user = $this->userRepository->find(intval($userId['id']));
                 $event = new NoActivityRelaunch1Event($user);
-                $this->eventDispatcher->dispatch(NoActivityRelaunch1Event::NAME, $event);
+                $this->eventDispatcher->dispatch($event, NoActivityRelaunch1Event::NAME);
             }
         }
 

@@ -704,7 +704,7 @@ class Campaign
 
     public function getCreatorAvatar(): ?string
     {
-        if (count($this->getUser()->getAvatars()) > 0) {
+        if (count($this->getUser()->getAvatars() ?? []) > 0) {
             return $this->getUser()->getAvatars()[0];
         }
 
@@ -779,7 +779,7 @@ class Campaign
     public function getDeliveryCount(): ?int
     {
         if (self::FILTER_TYPE_SELECTION == $this->filterType) {
-            return count($this->deliveries);
+            return count($this->deliveries ?? []);
         }
 
         return $this->deliveryCount;

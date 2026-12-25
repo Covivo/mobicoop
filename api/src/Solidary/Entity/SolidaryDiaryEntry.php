@@ -40,7 +40,7 @@ class SolidaryDiaryEntry
     private $diary;
 
     /**
-     * @var String The action name of this entry
+     * @var string The action name of this entry
      * @Groups({"readSolidary","writeSolidary"})
      */
     private $action;

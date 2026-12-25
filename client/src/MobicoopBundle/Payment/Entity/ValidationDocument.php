@@ -126,6 +126,7 @@ class ValidationDocument implements ResourceInterface, \JsonSerializable
         $this->user = $user;
     }
 
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         return

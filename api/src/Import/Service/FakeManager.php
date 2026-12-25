@@ -97,7 +97,7 @@ class FakeManager
     /**
      * Create fake users and proposals, on a given bbox
      *
-     * @param integer $number_users     The number of users to create
+     * @param int $number_users     The number of users to create
      * @param float $min_lat            The minimum latitude for the user's address
      * @param float $min_lon            The minimum longitude for the user's address
      * @param float $max_lat            The maximum latitude for the user's address
@@ -284,8 +284,8 @@ class FakeManager
     /**
      * Get the sub bbox
      *
-     * @param integer $splitNb  The number of subdivision
-     * @param integer $partNb   The chosen part (1 or 2)
+     * @param int $splitNb  The number of subdivision
+     * @param int $partNb   The chosen part (1 or 2)
      * @param float  $min_lat   The min lat
      * @param float  $min_lon   The min lon
      * @param float  $max_lat   The max lat

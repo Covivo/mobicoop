@@ -38,6 +38,8 @@ class ImportVoter extends Voter
 {
     const IMPORT_CREATE = 'import_create';
 
+    protected $request;
+
     private $authManager;
     private $requestStack;
     private $eventManager;

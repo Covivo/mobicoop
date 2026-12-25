@@ -36,6 +36,9 @@ use App\Article\Service\ArticleManager;
  */
 final class ExternalPagesCollectionDataProvider implements ContextAwareCollectionDataProviderInterface, RestrictedDataProviderInterface
 {
+    protected $articleManager;
+    protected $request;
+
     public function __construct(ArticleManager $articleManager, RequestStack $request)
     {
         $this->articleManager = $articleManager;

@@ -64,7 +64,7 @@ class AddressRepository
      * Return all addresses with the given name for the given user id.
      *
      * @param string $name
-     * @param integer $userId
+     * @param int $userId
      * @return mixed|NULL|\Doctrine\DBAL\Driver\Statement|array     The addresses found
      */
     public function findByName(string $name, int $userId)

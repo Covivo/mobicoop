@@ -439,7 +439,7 @@ class SubscriptionManager extends MobConnectManager
                 || !SubscriptionValidator::isDrivingLicenceNumberValid($subscription)
             ) {
                 $event = new SubscriptionNotReadyToVerifyEvent($subscription);
-                $this->_eventDispatcher->dispatch(SubscriptionNotReadyToVerifyEvent::NAME, $event);
+                $this->_eventDispatcher->dispatch($event, SubscriptionNotReadyToVerifyEvent::NAME);
 
                 return;
             }

@@ -30,7 +30,7 @@ use App\Solidary\Admin\Service\SolidaryVolunteerManager;
 use App\Solidary\Entity\SolidaryUser;
 use App\Solidary\Entity\SolidaryVolunteer;
 use App\User\Entity\User;
-use Doctrine\Common\Persistence\ManagerRegistry;
+use Doctrine\Persistence\ManagerRegistry;
 
 /**
  * Get the solidary volunteers in admin context.

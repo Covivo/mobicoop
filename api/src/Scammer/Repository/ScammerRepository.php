@@ -29,6 +29,8 @@ use Doctrine\ORM\EntityRepository;
 
 class ScammerRepository
 {
+    protected $entityManager;
+
     /**
      * @var EntityRepository
      */

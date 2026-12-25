@@ -76,7 +76,7 @@ class HitchhickerIncompleteRegistrationRelauncher
             if (in_array($user->getIdentityStatus(), self::STATUS_TO_RELAUNCH)) {
                 $this->_logger->info('Sending first hitchhicker incomplete registration relaunch for user '.$user->getId());
                 $event = new HitchhickerIncompleteRegistrationFirstRelaunchEvent($user);
-                $this->_eventDispatcher->dispatch(HitchhickerIncompleteRegistrationFirstRelaunchEvent::NAME, $event);
+                $this->_eventDispatcher->dispatch($event, HitchhickerIncompleteRegistrationFirstRelaunchEvent::NAME);
             }
         }
     }
@@ -92,7 +92,7 @@ class HitchhickerIncompleteRegistrationRelauncher
             if (in_array($user->getIdentityStatus(), self::STATUS_TO_RELAUNCH)) {
                 $this->_logger->info('Sending second hitchhicker incomplete registration relaunch for user '.$user->getId());
                 $event = new HitchhickerIncompleteRegistrationSecondRelaunchEvent($user);
-                $this->_eventDispatcher->dispatch(HitchhickerIncompleteRegistrationSecondRelaunchEvent::NAME, $event);
+                $this->_eventDispatcher->dispatch($event, HitchhickerIncompleteRegistrationSecondRelaunchEvent::NAME);
             }
         }
     }

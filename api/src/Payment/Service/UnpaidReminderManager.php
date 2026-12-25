@@ -37,7 +37,7 @@ class UnpaidReminderManager
 
             foreach ($carpoolItems as $carpoolItem) {
                 $event = new SignalDeptEvent($carpoolItem);
-                $this->_eventDispatcher->dispatch(SignalDeptEvent::NAME, $event);
+                $this->_eventDispatcher->dispatch($event, SignalDeptEvent::NAME);
             }
         }
     }

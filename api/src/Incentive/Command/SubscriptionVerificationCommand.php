@@ -36,5 +36,7 @@ class SubscriptionVerificationCommand extends Command
     protected function execute(InputInterface $input, OutputInterface $output)
     {
         $this->_subscriptionManager->verifySubscriptionFromType($input->getOption('type'), $input->getOption('subscription'));
+
+        return 0;
     }
 }

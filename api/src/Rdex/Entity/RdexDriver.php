@@ -161,6 +161,7 @@ class RdexDriver implements \JsonSerializable
         $this->state = $state;
     }
     
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         return

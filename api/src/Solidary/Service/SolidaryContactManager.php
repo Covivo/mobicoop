@@ -96,17 +96,17 @@ class SolidaryContactManager
                         $message = $this->buildInternalMessage($solidaryContact);
                         $solidaryContact->setMessage($message);
                         $event = new SolidaryContactMessageEvent($solidaryContact);
-                        $this->eventDispatcher->dispatch(SolidaryContactMessageEvent::NAME, $event);
+                        $this->eventDispatcher->dispatch($event, SolidaryContactMessageEvent::NAME);
                         // We create the SolidaryAskHistory and AskHistory if needed
                         $this->createHistories($solidaryAsk, $solidaryContact->getMessage());
                         break;
                     case Medium::MEDIUM_SMS:
                         $event = new SolidaryContactSmsEvent($solidaryContact);
-                        $this->eventDispatcher->dispatch(SolidaryContactSmsEvent::NAME, $event);
+                        $this->eventDispatcher->dispatch($event, SolidaryContactSmsEvent::NAME);
                         break;
                     case Medium::MEDIUM_EMAIL:
                         $event = new SolidaryContactEmailEvent($solidaryContact);
-                        $this->eventDispatcher->dispatch(SolidaryContactEmailEvent::NAME, $event);
+                        $this->eventDispatcher->dispatch($event, SolidaryContactEmailEvent::NAME);
                         break;
                 }
             }

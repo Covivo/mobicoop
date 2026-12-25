@@ -55,6 +55,8 @@ class JourneyHydrateCommand extends Command
 
     protected function execute(InputInterface $input, OutputInterface $output)
     {
-        return $this->journeyManager->hydrate();
+        $this->journeyManager->hydrate();
+
+        return 0;
     }
 }

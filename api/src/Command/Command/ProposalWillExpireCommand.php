@@ -62,7 +62,7 @@ class ProposalWillExpireCommand extends Command
             if (count($proposals) > 0) {
                 foreach ($proposals as $proposal) {
                     $event = new ProposalWillExpireEvent($proposal);
-                    $this->eventDispatcher->dispatch(ProposalWillExpireEvent::NAME, $event);
+                    $this->eventDispatcher->dispatch($event, ProposalWillExpireEvent::NAME);
                 }
             }
         }

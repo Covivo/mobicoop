@@ -34,7 +34,7 @@ use App\Geography\Ressource\Point as RessourcePoint;
 use App\Image\Entity\Icon;
 use App\RelayPoint\Entity\RelayPoint;
 use App\User\Entity\User;
-use CrEOF\Spatial\PHP\Types\Geometry\Point;
+use LongitudeOne\Spatial\PHP\Types\Geometry\Point;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Annotation\Groups;
@@ -1135,6 +1135,7 @@ class Address implements \JsonSerializable
         return $this;
     }
 
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         return

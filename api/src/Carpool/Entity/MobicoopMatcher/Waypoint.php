@@ -66,6 +66,7 @@ class Waypoint implements \JsonSerializable
         return $this->lon;
     }
 
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         return

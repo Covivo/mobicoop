@@ -94,6 +94,8 @@ class Badge
         "text"
     ];
 
+    protected $badges;
+
     /**
      * @var int The Badge's id
      *
@@ -139,7 +141,7 @@ class Badge
     private $status;
 
     /**
-     * @var boolean If it's a public badge or not. If it can be seen by anybody.
+     * @var bool If it's a public badge or not. If it can be seen by anybody.
      *
      * @ORM\Column(type="boolean", nullable=true)
      * @Groups({"readGamification","writeGamification"})

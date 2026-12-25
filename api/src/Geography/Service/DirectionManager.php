@@ -83,7 +83,7 @@ class DirectionManager
      * Create or update territories for a direction.
      *
      * @param Direction $direction    The direction
-     * @param boolean $persist      Persit the address immediately
+     * @param bool $persist      Persit the address immediately
      * @return void The direction with its territories
      */
     public function createDirectionTerritories(Direction $direction, bool $persist = false)
@@ -108,7 +108,7 @@ class DirectionManager
      * - proposal
      *
      * @param Direction $direction    The direction
-     * @param boolean $persist      Persit the address immediately
+     * @param bool $persist      Persit the address immediately
      * @return void The direction with its territories
      */
     public function createDirectionTerritoriesForUsefulEntity(Direction $direction, bool $persist = false)

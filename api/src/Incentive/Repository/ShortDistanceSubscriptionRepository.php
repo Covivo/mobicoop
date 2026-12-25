@@ -73,8 +73,8 @@ class ShortDistanceSubscriptionRepository extends SubscriptionRepository
             GROUP BY msds.id";
 
         $stmt = $this->_em->getConnection()->prepare($query);
-        $stmt->execute();
+        $stmtResult = $stmt->executeQuery();
 
-        return $stmt->fetchAll();
+        return $stmtResult->fetchAllAssociative();
     }
 }

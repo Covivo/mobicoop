@@ -156,6 +156,7 @@ class RdexAddress implements \JsonSerializable
         $this->longitude = $longitude;
     }
     
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         return

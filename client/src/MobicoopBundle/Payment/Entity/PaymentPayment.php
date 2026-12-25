@@ -134,6 +134,7 @@ class PaymentPayment extends GamificationEntity implements ResourceInterface, \J
         return $this;
     }
 
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         return

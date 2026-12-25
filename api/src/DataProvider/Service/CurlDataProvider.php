@@ -78,7 +78,7 @@ class CurlDataProvider
         return new Response();
     }
 
-    public function post(?array $headers = null, string $body): Response
+    public function post(?array $headers, string $body): Response
     {
         try {
             $curl = curl_init();

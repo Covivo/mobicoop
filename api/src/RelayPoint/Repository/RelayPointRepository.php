@@ -29,7 +29,7 @@ use ApiPlatform\Core\DataProvider\PaginatorInterface;
 use App\RelayPoint\Entity\RelayPoint;
 use App\User\Entity\User;
 use App\Utility\Service\RequestValueParser;
-use Doctrine\Common\Persistence\ManagerRegistry;
+use Doctrine\Persistence\ManagerRegistry;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\EntityRepository;
 
@@ -155,7 +155,7 @@ class RelayPointRepository
      *
      * @return null|array The relay points found
      */
-    public function findRelayPoints(User $user = null, array $context = [], string $operationName): PaginatorInterface
+    public function findRelayPoints(?User $user, array $context, string $operationName): PaginatorInterface
     {
         $query = $this->repository->createQueryBuilder('rp');
 

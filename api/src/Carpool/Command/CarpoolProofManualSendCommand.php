@@ -56,6 +56,8 @@ class CarpoolProofManualSendCommand extends Command
 
     protected function execute(InputInterface $input, OutputInterface $output)
     {
-        return $this->_proofManager->manualSendCarpoolProof();
+        $this->_proofManager->manualSendCarpoolProof();
+
+        return 0;
     }
 }

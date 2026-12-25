@@ -454,7 +454,7 @@ class AdManager
 
             $waypoint->setAddress($address);
             $waypoint->setPosition($position);
-            $waypoint->setDestination($position == count($ad->getOutwardWaypoints()) - 1);
+            $waypoint->setDestination($position == count($ad->getOutwardWaypoints() ?? []) - 1);
             $outwardProposal->addWaypoint($waypoint);
         }
 
@@ -568,9 +568,9 @@ class AdManager
             }
 
             // waypoints
-            if (0 == count($ad->getReturnWaypoints())) {
+            if (0 == count($ad->getReturnWaypoints() ?? [])) {
                 // return waypoints are not set : we use the outward waypoints in reverse order
-                $ad->setReturnWaypoints(array_reverse($ad->getOutwardWaypoints()));
+                $ad->setReturnWaypoints(array_reverse($ad->getOutwardWaypoints() ?? []));
             }
             foreach ($ad->getReturnWaypoints() as $position => $point) {
                 $waypoint = new Waypoint();
@@ -589,7 +589,7 @@ class AdManager
 
                 $waypoint->setAddress($address);
                 $waypoint->setPosition($position);
-                $waypoint->setDestination($position == count($ad->getReturnWaypoints()) - 1);
+                $waypoint->setDestination($position == count($ad->getReturnWaypoints() ?? []) - 1);
                 $returnProposal->addWaypoint($waypoint);
             }
 
@@ -637,7 +637,7 @@ class AdManager
                 $this->entityManager->refresh($matching);
                 if (is_null($matching->getMatchingOpposite())) {
                     $event = new MatchingNewEvent($matching, $outwardProposal->getUser(), $outwardProposal->getType());
-                    $this->eventDispatcher->dispatch(MatchingNewEvent::NAME, $event);
+                    $this->eventDispatcher->dispatch($event, MatchingNewEvent::NAME);
                 }
             }
         }
@@ -648,7 +648,7 @@ class AdManager
                 $this->entityManager->refresh($matching);
                 if (is_null($matching->getMatchingOpposite())) {
                     $event = new MatchingNewEvent($matching, $returnProposal->getUser(), $returnProposal->getType());
-                    $this->eventDispatcher->dispatch(MatchingNewEvent::NAME, $event);
+                    $this->eventDispatcher->dispatch($event, MatchingNewEvent::NAME);
                 }
             }
         }
@@ -695,7 +695,7 @@ class AdManager
 
         if (!$outwardProposal->isPrivate() && $this->_journeyValidation->isPublishedJourneyValidLongECCJourney($outwardProposal)) {
             $event = new FirstLongDistanceJourneyPublishedEvent($outwardProposal);
-            $this->eventDispatcher->dispatch(FirstLongDistanceJourneyPublishedEvent::NAME, $event);
+            $this->eventDispatcher->dispatch($event, FirstLongDistanceJourneyPublishedEvent::NAME);
         }
 
         return $ad;
@@ -1328,7 +1328,7 @@ class AdManager
 
             if (count($proposalAsks) > 0) {
                 $event = new AdMinorUpdatedEvent($oldAd, $ad, $proposalAsks, $this->security->getUser());
-                $this->eventDispatcher->dispatch(AdMinorUpdatedEvent::NAME, $event);
+                $this->eventDispatcher->dispatch($event, AdMinorUpdatedEvent::NAME);
             }
             $this->entityManager->persist($proposal);
             $this->entityManager->flush();
@@ -2112,7 +2112,7 @@ class AdManager
             $waypoint = new Waypoint();
             $waypoint->setAddress(($point instanceof Address) ? $point : GeoTools::createAddressFromPoint($point));
             $waypoint->setPosition($position);
-            $waypoint->setDestination($position == count($ad->getOutwardWaypoints()) - 1);
+            $waypoint->setDestination($position == count($ad->getOutwardWaypoints() ?? []) - 1);
             $outwardProposal->addWaypoint($waypoint);
         }
 
@@ -2201,15 +2201,15 @@ class AdManager
             }
 
             // waypoints
-            if (0 == count($ad->getReturnWaypoints())) {
+            if (0 == count($ad->getReturnWaypoints() ?? [])) {
                 // return waypoints are not set : we use the outward waypoints in reverse order
-                $ad->setReturnWaypoints(array_reverse($ad->getOutwardWaypoints()));
+                $ad->setReturnWaypoints(array_reverse($ad->getOutwardWaypoints() ?? []));
             }
             foreach ($ad->getReturnWaypoints() as $position => $point) {
                 $waypoint = new Waypoint();
                 $waypoint->setAddress(($point instanceof Address) ? $point : GeoTools::createAddressFromPoint($point));
                 $waypoint->setPosition($position);
-                $waypoint->setDestination($position == count($ad->getReturnWaypoints()) - 1);
+                $waypoint->setDestination($position == count($ad->getReturnWaypoints() ?? []) - 1);
                 $returnProposal->addWaypoint($waypoint);
             }
 

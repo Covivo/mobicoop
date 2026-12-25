@@ -304,6 +304,8 @@ class Community
     public const DOMAIN_VALIDATION = 2;
     public const SECURED_VALIDATION = 3;
 
+    protected $relayPoint;
+
     /**
      * @var int the id of this community
      *
@@ -1049,7 +1051,7 @@ class Community
 
     public function getReferrerAvatar(): ?string
     {
-        if (count($this->getUser()->getAvatars()) > 0) {
+        if (count($this->getUser()->getAvatars() ?? []) > 0) {
             return $this->getUser()->getAvatars()[0];
         }
 

@@ -63,6 +63,7 @@ class MobicoopPaginator implements \IteratorAggregate, PaginatorInterface
         return $this->itemsPerPage;
     }
 
+    #[\ReturnTypeWillChange]
     public function getIterator()
     {
         if ($this->itemIterator === null) {
@@ -71,6 +72,7 @@ class MobicoopPaginator implements \IteratorAggregate, PaginatorInterface
         return $this->itemIterator;
     }
 
+    #[\ReturnTypeWillChange]
     public function count()
     {
         return iterator_count($this->getIterator());

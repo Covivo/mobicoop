@@ -32,6 +32,8 @@ class RelaunchCommand extends Command
 
     protected function execute(InputInterface $input, OutputInterface $output)
     {
-        return $this->_relaunchManager->relaunchUsers();
+        $this->_relaunchManager->relaunchUsers();
+
+        return 0;
     }
 }

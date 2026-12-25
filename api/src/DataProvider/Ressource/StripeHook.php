@@ -23,6 +23,7 @@
 
 namespace App\DataProvider\Ressource;
 
+use ApiPlatform\Core\Annotation\ApiProperty;
 use ApiPlatform\Core\Annotation\ApiResource;
 use App\DataProvider\DataPersister\StripeHookDataPersister;
 use Symfony\Component\Serializer\Annotation\Groups;
@@ -79,4 +80,14 @@ class StripeHook extends Hook
     public const VALIDATION_SUCCEEDED = 'verified';
     public const VALIDATION_PENDING = 'pending';
     public const VALIDATION_FAILED = 'unverified';
+
+    /**
+     * @ApiProperty(identifier=true)
+     */
+    private $id;
+
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
 }

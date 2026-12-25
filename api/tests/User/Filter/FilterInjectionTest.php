@@ -28,7 +28,7 @@ use App\Community\Filter\TerritoryFilter as CommunityTerritoryFilter;
 use App\Event\Filter\TerritoryFilter as EventTerritoryFilter;
 use App\RelayPoint\Filter\TerritoryFilter as RelayPointTerritoryFilter;
 use App\User\Entity\User;
-use Doctrine\Common\Persistence\ManagerRegistry;
+use Doctrine\Persistence\ManagerRegistry;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\QueryBuilder;
 use PHPUnit\Framework\TestCase;

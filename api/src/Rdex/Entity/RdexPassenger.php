@@ -161,6 +161,7 @@ class RdexPassenger implements \JsonSerializable
         $this->state = $state;
     }
     
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         return

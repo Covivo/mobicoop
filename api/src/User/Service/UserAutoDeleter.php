@@ -101,7 +101,7 @@ class UserAutoDeleter
         foreach ($inactiveUsers as $inactiveUser) {
             try {
                 $this->_logger->info('Deleting User '.$inactiveUser->getId());
-                $this->_eventDispatcher->dispatch(AutoUnsubscribedEvent::NAME, new AutoUnsubscribedEvent($inactiveUser));
+                $this->_eventDispatcher->dispatch(new AutoUnsubscribedEvent($inactiveUser), AutoUnsubscribedEvent::NAME);
                 $this->_userManager->deleteUser($inactiveUser);
                 $this->_logger->info('Deleted');
             } catch (\Exception $e) {
@@ -150,7 +150,7 @@ class UserAutoDeleter
         $inactiveUsers = $this->_getInactiveUsers($this->_computeFirstWarningLastConnexionDate());
         foreach ($inactiveUsers as $inactiveUser) {
             $event = new TooLongInactivityFirstWarningEvent($inactiveUser, $this->getNbMonthOfInactivity($inactiveUser), $this->getAutoDeleteDate($inactiveUser));
-            $this->_eventDispatcher->dispatch(TooLongInactivityFirstWarningEvent::NAME, $event);
+            $this->_eventDispatcher->dispatch($event, TooLongInactivityFirstWarningEvent::NAME);
         }
     }
 
@@ -159,7 +159,7 @@ class UserAutoDeleter
         $inactiveUsers = $this->_getInactiveUsers($this->_computeLastWarningLastConnexionDate());
         foreach ($inactiveUsers as $inactiveUser) {
             $event = new TooLongInactivityLastWarningEvent($inactiveUser, $this->getNbMonthOfInactivity($inactiveUser), $this->getAutoDeleteDate($inactiveUser));
-            $this->_eventDispatcher->dispatch(TooLongInactivityLastWarningEvent::NAME, $event);
+            $this->_eventDispatcher->dispatch($event, TooLongInactivityLastWarningEvent::NAME);
         }
     }
 

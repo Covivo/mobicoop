@@ -54,5 +54,7 @@ class FindPointTerritoriesCommand extends Command
         $lon = -0.817133;
 
         var_dump($this->territoryRepository->findPointTerritoriesIds($lat, $lon));
+
+        return 0;
     }
 }

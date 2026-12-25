@@ -70,7 +70,7 @@ class GratuityCampaignActionManager
         $this->_user = $user;
         $this->_indexUserGratuityNotifications();
         $territories = $this->_findTerritoriesIdOfAddress($this->_user->getHomeAddress());
-        if (count($territories) > 0) {
+        if (count($territories ?? []) > 0) {
             $campaigns = $this->_gratuityCampaignRepository->findPendingForUserWithTerritories($this->_user, $territories);
             if (count($campaigns) > 0) {
                 $this->_createGratuityNotifications($campaigns);
@@ -107,7 +107,7 @@ class GratuityCampaignActionManager
             $address->setLongitude((float) $addressData['longitude']);
 
             $territoryIds = $this->_findTerritoriesIdOfAddress($address);
-            $allTerritoryIds = array_merge($allTerritoryIds, $territoryIds);
+            $allTerritoryIds = array_merge($allTerritoryIds, $territoryIds ?? []);
         }
 
         $uniqueTerritoryIds = array_unique($allTerritoryIds);

@@ -113,6 +113,7 @@ use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Symfony\Component\Security\Core\User\EquatableInterface;
+use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Serializer\Annotation\Groups;
 use Symfony\Component\Serializer\Annotation\MaxDepth;
@@ -689,7 +690,7 @@ use Symfony\Component\Validator\Constraints as Assert;
  * @ApiFilter(IdentityProofFilter::class, properties={"identityProofStatus"})
  * @ApiFilter(SelectedFilter::class, properties={"selected"})
  */
-class User implements UserInterface, EquatableInterface
+class User implements UserInterface, PasswordAuthenticatedUserInterface, EquatableInterface
 {
     public const DEFAULT_ID = 999999999999;
 
@@ -3479,6 +3480,11 @@ class User implements UserInterface, EquatableInterface
         return null;
     }
 
+    public function getUserIdentifier(): string
+    {
+        return (string) $this->email;
+    }
+
     public function getUsername()
     {
         return $this->email;
@@ -3565,7 +3571,7 @@ class User implements UserInterface, EquatableInterface
 
     public function removeAvatar(string $avatar): ?array
     {
-        if ($key = array_search($avatar, $this->avatars)) {
+        if ($key = array_search($avatar, $this->avatars ?? [])) {
             unset($this->avatars[$key]);
         }
 
@@ -4011,7 +4017,7 @@ class User implements UserInterface, EquatableInterface
 
     public function getNumberOfBadges(): ?int
     {
-        return count($this->rewards);
+        return count($this->rewards ?? []);
     }
 
     public function setNumberOfBadges(?int $numberOfBadges): self

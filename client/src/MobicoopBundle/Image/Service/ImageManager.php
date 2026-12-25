@@ -78,7 +78,7 @@ class ImageManager
      *
      * @param int $id The id of the image to delete
      *
-     * @return boolean The result of the deletion.
+     * @return bool The result of the deletion.
      */
     public function deleteImage(int $id)
     {

@@ -50,6 +50,7 @@ class Ad extends Search implements \JsonSerializable
         return $this->identifier;
     }
 
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         return

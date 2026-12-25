@@ -54,6 +54,8 @@ class BankTransfersCommand extends Command
 
     protected function execute(InputInterface $input, OutputInterface $output)
     {
-        return $this->_BankTransferManager->makeBankTransfers();
+        $this->_BankTransferManager->makeBankTransfers();
+
+        return 0;
     }
 }

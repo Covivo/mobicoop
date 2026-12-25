@@ -18,7 +18,7 @@ class SolidarySubscriber implements EventSubscriberInterface
      */
     private $_solidaryManager;
 
-    public function __construct(bool $isOperatorNotificationAllowed = false, NotificationManager $notificationManager, SolidaryManager $solidaryManager)
+    public function __construct(bool $isOperatorNotificationAllowed, NotificationManager $notificationManager, SolidaryManager $solidaryManager)
     {
         $this->_isOperatorNotificationAllowed = $isOperatorNotificationAllowed;
         $this->_notificationManager = $notificationManager;

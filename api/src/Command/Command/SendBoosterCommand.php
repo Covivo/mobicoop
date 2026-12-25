@@ -64,14 +64,14 @@ class SendBoosterCommand extends Command
             foreach ($punctualProposals as $punctualProposal) {
                 $proposal = $this->proposalRepository->find(intval($punctualProposal['proposal_id']));
                 $event = new SendBoosterEvent($proposal->getUser());
-                $this->eventDispatcher->dispatch(SendBoosterEvent::NAME, $event);
+                $this->eventDispatcher->dispatch($event, SendBoosterEvent::NAME);
             }
         }
         if (count($regularProposals) > 0) {
             foreach ($regularProposals as $regularProposal) {
                 $proposal = $this->proposalRepository->find(intval($regularProposal['proposal_id']));
                 $event = new SendBoosterEvent($proposal->getUser());
-                $this->eventDispatcher->dispatch(SendBoosterEvent::NAME, $event);
+                $this->eventDispatcher->dispatch($event, SendBoosterEvent::NAME);
             }
         }
 

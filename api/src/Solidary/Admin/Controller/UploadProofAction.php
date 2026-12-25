@@ -33,6 +33,8 @@ use Symfony\Component\HttpFoundation\Request;
  */
 final class UploadProofAction
 {
+    protected $solidaryManager;
+
     public function __construct(
         SolidaryManager $solidaryManager
     ) {

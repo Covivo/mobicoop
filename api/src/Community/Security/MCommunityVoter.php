@@ -35,6 +35,8 @@ class MCommunityVoter extends Voter
 {
     const COMMUNITY_LIST = 'community_list';
 
+    protected $authManager;
+
     private $request;
     private $communityManager;
 

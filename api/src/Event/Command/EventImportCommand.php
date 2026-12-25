@@ -83,5 +83,7 @@ class EventImportCommand extends Command
 
                 break;
         }
+
+        return 0;
     }
 }

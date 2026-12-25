@@ -180,7 +180,7 @@ class MassImportManager
         $mass = $this->treatMass($mass);
 
         // if we have an error we remove the file
-        if (count($mass->getErrors()) > 0) {
+        if (count($mass->getErrors() ?? []) > 0) {
             $mass->setStatus(Mass::STATUS_INVALID);
             $originalMass = clone $mass;
             $this->entityManager->remove($mass);
@@ -435,7 +435,7 @@ class MassImportManager
         if (count($analyseErrors) > 0) {
             // Some errors have been found. We send an email to the operator
             $event = new MassAnalyzeErrorsEvent($mass);
-            $this->eventDispatcher->dispatch(MassAnalyzeErrorsEvent::NAME, $event);
+            $this->eventDispatcher->dispatch($event, MassAnalyzeErrorsEvent::NAME);
         }
 
         $mass->setStatus(Mass::STATUS_ANALYZED);
@@ -662,7 +662,7 @@ class MassImportManager
 
         // Send an email to notify the operator that the matching is over
         // $event = new MassMatchedEvent($mass);
-        // $this->eventDispatcher->dispatch(MassMatchedEvent::NAME, $event);
+        // $this->eventDispatcher->dispatch($event, MassMatchedEvent::NAME);
 
         $this->logger->info('Mass match | Creating matches records end '.(new \DateTime('UTC'))->format('Ymd H:i:s.u'));
     }
@@ -708,7 +708,7 @@ class MassImportManager
         // we get the validated data from the file
         $data = $this->getData($mass);
 
-        if (count($data->getErrors()) > 0) {
+        if (count($data->getErrors() ?? []) > 0) {
             // the are errors in the file
             $mass->setErrors($data->getErrors());
         } else {

@@ -25,9 +25,8 @@ namespace App\DataProvider\Entity;
 
 use App\Communication\Entity\Push;
 use App\DataProvider\Interfaces\ProviderInterface;
-use phpFCMv1\Client;
-use phpFCMv1\Notification;
-use phpFCMv1\Recipient;
+use Firebase\JWT\JWT;
+use GuzzleHttp\Client;
 
 /**
  * Firebase management service.
@@ -36,26 +35,39 @@ use phpFCMv1\Recipient;
  */
 class FirebaseProvider implements ProviderInterface
 {
+    private const SCOPE = 'https://www.googleapis.com/auth/firebase.messaging';
+    private const TOKEN_URL = 'https://oauth2.googleapis.com/token';
+    private const SEND_URL = 'https://fcm.googleapis.com/v1/projects/%s/messages:send';
+    private const TOKEN_VALIDITY = 3600;
+
+    private $serviceAccount;
     private $client;
 
-    public function __construct($serviceAccount)
+    /**
+     * @param string $serviceAccount Path of the service account key file
+     */
+    public function __construct($serviceAccount, ?Client $client = null)
     {
-        $this->client = new Client($serviceAccount);
+        if (!is_file($serviceAccount)) {
+            throw new \InvalidArgumentException('Key file could not be found', 1);
+        }
+        $this->serviceAccount = json_decode(file_get_contents($serviceAccount), true);
+        $this->client = $client ?? new Client(['timeout' => 10]);
     }
 
     public function postCollection(Push $push)
     {
-        $notification = new Notification();
-
-        $notification->setNotification($push->getTitle(), $push->getMessage());
-
-        // send the notification
-
+        $accessToken = null;
         foreach ($push->getRecipientDeviceIds() as $recipientId) {
-            $recipient = new Recipient();
-            $recipient->setSingleRecipient($recipientId);
-            $this->client->build($recipient, $notification);
-            $this->client->fire();
+            $accessToken = $accessToken ?? $this->getAccessToken();
+            $this->client->request('POST', sprintf(self::SEND_URL, $this->serviceAccount['project_id']), [
+                'headers' => ['Authorization' => 'Bearer '.$accessToken],
+                'json' => ['message' => [
+                    'token' => $recipientId,
+                    'notification' => ['title' => $push->getTitle(), 'body' => $push->getMessage()],
+                ]],
+                'http_errors' => false,
+            ]);
         }
 
         // todo : get the response and treat the bad device ids
@@ -69,5 +81,22 @@ class FirebaseProvider implements ProviderInterface
     public function deserialize(string $class, array $data)
     {
         $this->logger->info('Firebase API return');
+    }
+
+    private function getAccessToken(): string
+    {
+        $now = time();
+        $response = $this->client->request('POST', self::TOKEN_URL, ['form_params' => [
+            'grant_type' => 'urn:ietf:params:oauth:grant-type:jwt-bearer',
+            'assertion' => JWT::encode([
+                'iss' => $this->serviceAccount['client_email'],
+                'scope' => self::SCOPE,
+                'aud' => self::TOKEN_URL,
+                'iat' => $now,
+                'exp' => $now + self::TOKEN_VALIDITY,
+            ], $this->serviceAccount['private_key'], 'RS256'),
+        ]]);
+
+        return json_decode((string) $response->getBody(), true)['access_token'];
     }
 }

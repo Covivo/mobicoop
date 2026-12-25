@@ -36,6 +36,7 @@ class EecResponse implements \JsonSerializable
         return $this;
     }
 
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         return [

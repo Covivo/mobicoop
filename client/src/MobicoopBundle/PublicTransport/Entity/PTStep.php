@@ -81,7 +81,7 @@ class PTStep
     private $ptarrival;
 
     /**
-     * @var String Geometric path of this step
+     * @var string Geometric path of this step
      */
     private $geometry;
 

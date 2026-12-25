@@ -33,6 +33,8 @@ class AnimationMadeEvent extends Event
 {
     public const NAME = 'animation_made_event';
 
+    protected $animation;
+
     protected $action;
 
     public function __construct(Animation $animation)

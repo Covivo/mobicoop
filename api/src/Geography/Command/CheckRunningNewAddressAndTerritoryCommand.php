@@ -71,5 +71,7 @@ class CheckRunningNewAddressAndTerritoryCommand extends Command
         }
 
         $this->_addressTerritoryLinkChecker->checkLockFile(\DateTime::createFromFormat('Ymd H:i:s', $limitDate), $autoDeleteLockFile);
+
+        return 0;
     }
 }

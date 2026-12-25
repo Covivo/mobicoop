@@ -667,7 +667,7 @@ class UserManager
                 $date->setTime(0, 0);
             } else {
                 // punctual
-                if (count($myAd->getDriver()) > 0) {
+                if (count($myAd->getDriver() ?? []) > 0) {
                     $date = \DateTime::createFromFormat(
                         'Y-m-d H:i',
                         (!is_null($myAd->getReturnDate()) && !is_null($myAd->getReturnTime())) ?
@@ -675,7 +675,7 @@ class UserManager
                         $myAd->getOutwardDate().' '.$myAd->getDriver()['pickUpTime'],
                         new \DateTimeZone($this->carpoolTimezone)
                     );
-                } elseif (count($myAd->getPassengers()) > 0) {
+                } elseif (count($myAd->getPassengers() ?? []) > 0) {
                     $date = \DateTime::createFromFormat(
                         'Y-m-d H:i',
                         (!is_null($myAd->getReturnDate()) && !is_null($myAd->getReturnTime())) ?
@@ -703,7 +703,7 @@ class UserManager
                     $ads['published']['archived'][] = $myAd;
                 }
             }
-            if (count($myAd->getDriver()) > 0) {
+            if (count($myAd->getDriver() ?? []) > 0) {
                 if (2 == $myAd->getDriver()['askFrequency']) {
                     $carpoolDate = \DateTime::createFromFormat('Y-m-d', $myAd->getDriver()['toDate']);
                     $carpoolDate->setTime(0, 0);
@@ -716,7 +716,7 @@ class UserManager
                     $ads['accepted']['archived'][] = $myAd;
                 }
             }
-            if (count($myAd->getPassengers()) > 0) {
+            if (count($myAd->getPassengers() ?? []) > 0) {
                 $validCarpool = false;
                 foreach ($myAd->getPassengers() as $passenger) {
                     if (2 == $passenger['askFrequency']) {

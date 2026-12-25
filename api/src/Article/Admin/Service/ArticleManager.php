@@ -55,7 +55,7 @@ class ArticleManager
     /**
      * Get an article with its sections and paragraphes
      *
-     * @param integer $id   The article id
+     * @param int $id   The article id
      * @return Article
      */
     public function getArticle(int $id): ?Article

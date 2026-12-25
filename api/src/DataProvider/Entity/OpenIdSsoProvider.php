@@ -138,7 +138,7 @@ class OpenIdSsoProvider implements SsoProviderInterface
         string $clientSecret,
         string $redirectUrl,
         string $signUpUrl,
-        string $logOutRedirectUri = '',
+        string $logOutRedirectUri,
         bool $autoCreateAccount,
         ?string $codeVerifier = null,
         ?string $responseMode = 'query',

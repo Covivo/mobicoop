@@ -91,7 +91,7 @@ class MatchVolunteers {
      *
      * @param Solidary $solidary
      * @param SolidaryUser $solidaryUser
-     * @return boolean
+     * @return bool
      */
     private function _isSolidaryUserSolidarySolution(Solidary $solidary, SolidaryUser $solidaryUser): bool {
         $solidarySolutions = $solidary->getSolidarySolutions();

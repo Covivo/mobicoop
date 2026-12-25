@@ -48,13 +48,13 @@ class SolidaryAnimationManager
     public function treatSolidaryAnimation(SolidaryAnimation $solidaryAnimation)
     {
         $event = new SolidaryAnimationPostedEvent($solidaryAnimation);
-        $this->dispatcher->dispatch(SolidaryAnimationPostedEvent::NAME, $event);
+        $this->dispatcher->dispatch($event, SolidaryAnimationPostedEvent::NAME);
     }
 
     /**
      * Get the SolidaryAnimations for a Solidary
      *
-     * @param integer $solidaryId   The id of the Solidary
+     * @param int $solidaryId   The id of the Solidary
      * @return array
      */
     public function getSolidaryAnimations(int $solidaryId): array

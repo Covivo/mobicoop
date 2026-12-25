@@ -88,7 +88,7 @@ class InternalMessageManager
             $this->entityManager->persist($recipient);
             // dispatch en event
             $event = new InternalMessageReceivedEvent($recipient);
-            $this->eventDispatcher->dispatch(InternalMessageReceivedEvent::NAME, $event);
+            $this->eventDispatcher->dispatch($event, InternalMessageReceivedEvent::NAME);
         }
     }
 
@@ -101,7 +101,7 @@ class InternalMessageManager
      * @param null|string  $title      The title of the message
      * @param null|Message $reply      The original message if the current message is a reply
      */
-    public function send(User $sender, array $recipients, string $text, ?string $title = null, ?Message $reply)
+    public function send(User $sender, array $recipients, string $text, ?string $title, ?Message $reply)
     {
         $message = $this->createMessage($sender, $recipients, $text, $title, $reply);
         $this->entityManager->persist($message);
@@ -111,7 +111,7 @@ class InternalMessageManager
         foreach ($message->getRecipients() as $recipient) {
             // dispatch en event
             $event = new InternalMessageReceivedEvent($recipient);
-            $this->eventDispatcher->dispatch(InternalMessageReceivedEvent::NAME, $event);
+            $this->eventDispatcher->dispatch($event, InternalMessageReceivedEvent::NAME);
         }
     }
 
@@ -120,7 +120,7 @@ class InternalMessageManager
      *
      * @throws \Exception
      */
-    public function createMessage(User $sender, array $recipients, string $text, ?string $title = null, ?Message $reply)
+    public function createMessage(User $sender, array $recipients, string $text, ?string $title, ?Message $reply)
     {
         $message = new Message();
         $message->setUser($sender);

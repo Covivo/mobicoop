@@ -18,11 +18,11 @@ doctrine:
     logging: true
     profiling: true
     types:
-      geometry: CrEOF\Spatial\DBAL\Types\GeometryType
-      point: CrEOF\Spatial\DBAL\Types\Geometry\PointType
-      polygon: CrEOF\Spatial\DBAL\Types\Geometry\PolygonType
-      multipolygon: CrEOF\Spatial\DBAL\Types\Geometry\MultiPolygonType
-      linestring: CrEOF\Spatial\DBAL\Types\Geometry\LineStringType
+      geometry: LongitudeOne\Spatial\DBAL\Types\GeometryType
+      point: LongitudeOne\Spatial\DBAL\Types\Geometry\PointType
+      polygon: LongitudeOne\Spatial\DBAL\Types\Geometry\PolygonType
+      multipolygon: LongitudeOne\Spatial\DBAL\Types\Geometry\MultiPolygonType
+      linestring: LongitudeOne\Spatial\DBAL\Types\Geometry\LineStringType
     options:
       1001: true
   orm:
@@ -35,15 +35,15 @@ doctrine:
         addtime: DoctrineExtensions\Query\Mysql\AddTime
         sectotime: DoctrineExtensions\Query\Mysql\SecToTime
       numeric_functions:
-        contains: CrEOF\Spatial\ORM\Query\AST\Functions\MySql\Contains
-        st_contains: CrEOF\Spatial\ORM\Query\AST\Functions\MySql\STContains
-        st_distance: CrEOF\Spatial\ORM\Query\AST\Functions\MySql\STDistance
-        st_area: CrEOF\Spatial\ORM\Query\AST\Functions\MySql\Area
-        linestringfromwkb: CrEOF\Spatial\ORM\Query\AST\Functions\MySql\LineStringFromWKB
-        st_geomfromtext: CrEOF\Spatial\ORM\Query\AST\Functions\MySql\GeomFromText
-        st_intersects: CrEOF\Spatial\ORM\Query\AST\Functions\MySql\STIntersects
-        st_buffer: CrEOF\Spatial\ORM\Query\AST\Functions\MySql\STBuffer
-        point: CrEOF\Spatial\ORM\Query\AST\Functions\MySql\Point
+        contains: LongitudeOne\Spatial\ORM\Query\AST\Functions\MariaDB\SpMbrContains
+        st_contains: LongitudeOne\Spatial\ORM\Query\AST\Functions\Standard\StContains
+        st_distance: LongitudeOne\Spatial\ORM\Query\AST\Functions\MariaDB\SpDistance
+        st_area: LongitudeOne\Spatial\ORM\Query\AST\Functions\Standard\StArea
+        linestringfromwkb: LongitudeOne\Spatial\ORM\Query\AST\Functions\Standard\StLineStringFromWkb
+        st_geomfromtext: LongitudeOne\Spatial\ORM\Query\AST\Functions\Standard\StGeomFromText
+        st_intersects: LongitudeOne\Spatial\ORM\Query\AST\Functions\Standard\StIntersects
+        st_buffer: LongitudeOne\Spatial\ORM\Query\AST\Functions\MariaDB\SpBuffer
+        point: LongitudeOne\Spatial\ORM\Query\AST\Functions\MariaDB\SpPoint
         acos: DoctrineExtensions\Query\Mysql\Acos
         cos: DoctrineExtensions\Query\Mysql\Cos
         radians: DoctrineExtensions\Query\Mysql\Radians

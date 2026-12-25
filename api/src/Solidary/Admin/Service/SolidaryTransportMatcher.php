@@ -135,7 +135,7 @@ class SolidaryTransportMatcher
         $this->entityManager->flush();
 
         $event = new SolidaryMatchingEvent($solidary);
-        $this->_eventDispatcher->dispatch(SolidaryMatchingEvent::NAME, $event);
+        $this->_eventDispatcher->dispatch($event, SolidaryMatchingEvent::NAME);
     }
 
     /**

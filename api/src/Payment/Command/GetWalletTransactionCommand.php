@@ -54,6 +54,8 @@ class GetWalletTransactionCommand extends Command
 
     protected function execute(InputInterface $input, OutputInterface $output)
     {
-        return $this->_TransactionManager->getLastMonthWalletTransactions($this->_paymentAccountantWalletId);
+        $this->_TransactionManager->getLastMonthWalletTransactions($this->_paymentAccountantWalletId);
+
+        return 0;
     }
 }

@@ -105,6 +105,8 @@ use App\Solidary\Admin\Controller\UploadProofAction;
  */
 class Proof
 {
+    protected $solidary;
+
     
     /**
      * @var int The id of this proof.

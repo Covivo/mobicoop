@@ -64,7 +64,7 @@ class LanguageManager
     /**
      * Get a language by its id.
      *
-     * @param integer $id
+     * @param int $id
      * @return Language|null
      */
     public function getLanguage(int $id): ?Language

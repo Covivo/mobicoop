@@ -650,6 +650,7 @@ class Image extends GamificationEntity implements ResourceInterface, \JsonSerial
         $this->url = $url;
     }
 
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         return

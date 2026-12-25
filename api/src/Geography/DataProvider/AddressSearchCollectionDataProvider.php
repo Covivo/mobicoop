@@ -37,6 +37,8 @@ use App\Geography\Entity\Address;
  */
 final class AddressSearchCollectionDataProvider implements CollectionDataProviderInterface, RestrictedDataProviderInterface
 {
+    protected $geoSearcher;
+
     protected $request;
     
     public function __construct(RequestStack $requestStack, GeoSearcher $geoSearcher)

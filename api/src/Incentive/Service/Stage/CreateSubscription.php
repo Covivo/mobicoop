@@ -71,7 +71,7 @@ class CreateSubscription extends Stage
 
             if (APIAuthenticationValidator::isApiAuthenticationError($exception)) {
                 $event = new InvalidAuthenticationEvent($this->_user);
-                $this->_eventDispatcher->dispatch(InvalidAuthenticationEvent::NAME, $event);
+                $this->_eventDispatcher->dispatch($event, InvalidAuthenticationEvent::NAME);
             }
 
             throw new \LogicException('eec_subscription_'.$this->_subscriptionType.'_unfinalized');

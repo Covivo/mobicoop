@@ -43,6 +43,8 @@ class SubscriptionUpdateCommand extends EecCommand
             : $this->_updateSDSubscription();
 
         $output->writeln('The incentive has been updated');
+
+        return 0;
     }
 
     private function _updateLDSubscription()

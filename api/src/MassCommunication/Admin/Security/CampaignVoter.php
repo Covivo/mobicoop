@@ -43,6 +43,9 @@ class CampaignVoter extends Voter
     const CAMPAIGN_UPDATE = 'campaign_update';
     const CAMPAIGN_DELETE = 'campaign_delete';
     const CAMPAIGN_LIST = 'campaign_list';
+
+    protected $authManager;
+
     
     public function __construct(AuthManager $authManager)
     {

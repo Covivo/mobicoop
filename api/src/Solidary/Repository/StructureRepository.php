@@ -95,8 +95,8 @@ class StructureRepository
         WHERE ST_INTERSECTS(t.geo_json_detail,ST_GEOMFROMTEXT('POINT({$longitude} {$latitude})'))=1
         ";
         $stmt = $conn->prepare($sql);
-        $stmt->execute();
-        $structureIds = $stmt->fetchAll();
+        $stmtResult = $stmt->executeQuery();
+        $structureIds = $stmtResult->fetchAllAssociative();
 
         $structures = [];
         // we retrieve structures with ids. We do that in two step because with the sql call we do not get linked entities infos like subjects

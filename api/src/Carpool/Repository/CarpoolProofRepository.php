@@ -375,9 +375,9 @@ class CarpoolProofRepository
         FROM carpool_proof cp
         WHERE (cp.driver_id IN ('.$usersToTest.') OR cp.passenger_id IN ('.$usersToTest.')) AND ((cp.start_driver_date BETWEEN \''.$departudeDateTimeToTest.'\' AND \''.$arrivalDateTimeToTest.'\') OR (cp.end_driver_date BETWEEN \''.$departudeDateTimeToTest.'\' AND \''.$arrivalDateTimeToTest.'\'))'
         );
-        $stmt->execute();
+        $stmtResult = $stmt->executeQuery();
 
-        return $stmt->fetchAll();
+        return $stmtResult->fetchAllAssociative();
     }
 
     public function getSplittedTripProofs(CarpoolProof $proof)
@@ -393,9 +393,9 @@ class CarpoolProofRepository
         JOIN address a ON cp.destination_driver_address_id = a.id
         WHERE (cp.driver_id IN ('.$usersToTest.') AND cp.passenger_id IN ('.$usersToTest.')) AND a.address_locality = :origin AND (cp.start_driver_date BETWEEN "'.$depertureDateTimeMinus30Min.'" AND "'.$departureDateTimePlus30Min.'")'
         );
-        $stmt->execute(['origin' => $origin]);
+        $stmtResult = $stmt->executeQuery(['origin' => $origin]);
 
-        return $stmt->fetchAll();
+        return $stmtResult->fetchAllAssociative();
     }
 
     public function findForDuplicate(CarpoolProof $proof): ?CarpoolProof

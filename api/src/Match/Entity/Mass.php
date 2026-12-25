@@ -295,6 +295,8 @@ class Mass
     public const AVERAGE_EARTH_MOON_DISTANCE_IN_KILOMETERS = 384400;
     public const PARIS_NEW_YORK_CO2_IN_GRAM = 875700; // For 1 passenger
 
+    protected $lonWorkingPlace;
+
     /**
      * @var int the id of this import
      *

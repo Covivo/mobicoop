@@ -43,7 +43,7 @@ class RelaunchController extends AbstractController
     {
         if ($this->_journeyValidation->isPublishedJourneyValidLongECCJourney($proposal)) {
             $event = new FirstLongDistanceJourneyPublishedEvent($proposal);
-            $this->_eventDispatcher->dispatch(FirstLongDistanceJourneyPublishedEvent::NAME, $event);
+            $this->_eventDispatcher->dispatch($event, FirstLongDistanceJourneyPublishedEvent::NAME);
         }
 
         return new Response('Processing is complete');
@@ -61,7 +61,7 @@ class RelaunchController extends AbstractController
 
             case CarpoolItem::CREDITOR_STATUS_DIRECT:
                 $event = new ConfirmDirectPaymentEvent($carpoolItem);
-                $this->_eventDispatcher->dispatch(ConfirmDirectPaymentEvent::NAME, $event);
+                $this->_eventDispatcher->dispatch($event, ConfirmDirectPaymentEvent::NAME);
 
                 break;
         }
@@ -79,7 +79,7 @@ class RelaunchController extends AbstractController
     public function relaunchProofValidation(CarpoolProof $carpoolProof)
     {
         $event = new CarpoolProofValidatedEvent($carpoolProof);
-        $this->_eventDispatcher->dispatch(CarpoolProofValidatedEvent::NAME, $event);
+        $this->_eventDispatcher->dispatch($event, CarpoolProofValidatedEvent::NAME);
 
         return new Response('Processing is complete');
     }

@@ -35,6 +35,8 @@ use Symfony\Component\HttpFoundation\RequestStack;
  */
 final class DynamicItemDataProvider implements ItemDataProviderInterface, RestrictedDataProviderInterface
 {
+    protected $dynamicManager;
+
     protected $request;
     
     public function __construct(RequestStack $requestStack, DynamicManager $dynamicManager)

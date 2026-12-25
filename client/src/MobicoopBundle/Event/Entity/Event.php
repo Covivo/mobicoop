@@ -416,6 +416,7 @@ class Event extends GamificationEntity implements ResourceInterface, \JsonSerial
         $this->creatorId = $creatorId;
     }
 
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         return

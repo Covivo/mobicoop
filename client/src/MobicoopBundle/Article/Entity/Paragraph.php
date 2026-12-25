@@ -138,6 +138,7 @@ class Paragraph implements ResourceInterface, \JsonSerializable
     }
 
     // If you want more info from user you just have to add it to the jsonSerialize function
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         return

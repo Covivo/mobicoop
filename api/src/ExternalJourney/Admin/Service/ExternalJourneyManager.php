@@ -39,6 +39,8 @@ class ExternalJourneyManager
 {
     private const EXTERNAL_JOURNEY_HASH = 'sha256';         // hash algorithm
 
+    protected $params;
+
     private $operator;
     private $clients;
     private $providers;

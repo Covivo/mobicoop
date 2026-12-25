@@ -121,4 +121,14 @@ class ExternalJourney
     // No field because this ressource is only used to make api call.
     // Every parameters are passed in GET params in the url. The body is empty.
     // The answer is a collection of App\Carpool\Entity\Results or a raw Json depending of the rawJson parameter.
+
+    /**
+     * @ApiProperty(identifier=true)
+     */
+    private $id;
+
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
 }

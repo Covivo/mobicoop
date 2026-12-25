@@ -42,5 +42,7 @@ class SubscriptionResetCommand extends EecCommand
         $this->_subscriptionManager->resetSubscription($subscription);
 
         $output->writeln('The subscription has been updated');
+
+        return 0;
     }
 }

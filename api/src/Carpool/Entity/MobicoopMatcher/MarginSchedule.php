@@ -144,6 +144,7 @@ class MarginSchedule implements \JsonSerializable
         return $this->sun;
     }
 
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         return

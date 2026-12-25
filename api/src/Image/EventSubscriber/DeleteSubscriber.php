@@ -36,7 +36,7 @@ use App\Solidary\Entity\Structure;
 use App\User\Entity\User;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpKernel\Event\GetResponseForControllerResultEvent;
+use Symfony\Component\HttpKernel\Event\ViewEvent;
 use Symfony\Component\HttpKernel\KernelEvents;
 
 final class DeleteSubscriber implements EventSubscriberInterface
@@ -55,7 +55,7 @@ final class DeleteSubscriber implements EventSubscriberInterface
         ];
     }
 
-    public function deleteVersions(GetResponseForControllerResultEvent $event)
+    public function deleteVersions(ViewEvent $event)
     {
         $object = $event->getControllerResult();
         $method = $event->getRequest()->getMethod();

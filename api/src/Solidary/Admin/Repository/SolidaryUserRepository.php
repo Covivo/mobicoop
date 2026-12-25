@@ -199,7 +199,7 @@ class SolidaryUserRepository
     /**
      * Return the short day name from the day number
      *
-     * @param integer $day  The 0-based number of the day, starting with sunday
+     * @param int $day  The 0-based number of the day, starting with sunday
      * @return string       The 3 letters short name of the day
      */
     private function getShortDay(int $day): string

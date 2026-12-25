@@ -94,9 +94,9 @@ class NotifiedRepository
 
         $stmt = $this->entityManager->getConnection()->prepare($query);
         $stmt->bindValue('aDayAgo', (new \DateTime('now'))->modify('-20 day')->format('Y-m-d H:i:s'));
-        $stmt->execute();
+        $stmtResult = $stmt->executeQuery();
 
-        return $stmt->fetchAll();
+        return $stmtResult->fetchAllAssociative();
     }
 
     public function findNotifiedByUserAndNotificationDuringLastTwentyFourHours(int $userId, int $notificationId)

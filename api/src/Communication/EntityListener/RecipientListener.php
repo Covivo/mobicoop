@@ -42,6 +42,6 @@ class RecipientListener
     public function postPersistHandler(Recipient $recipient, LifecycleEventArgs $args)
     {
         $event = new InternalMessageReceivedEvent($recipient);
-        $this->eventDispatcher->dispatch(InternalMessageReceivedEvent::NAME, $event);
+        $this->eventDispatcher->dispatch($event, InternalMessageReceivedEvent::NAME);
     }
 }

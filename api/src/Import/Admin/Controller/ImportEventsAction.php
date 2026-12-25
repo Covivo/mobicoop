@@ -37,6 +37,9 @@ final class ImportEventsAction
 {
     private const LOCAL_FILE_PATH = __DIR__.'/../../../../public/import/Event/eventsToImport.csv';
     private const FILE_NAME = 'eventsToImport.csv';
+
+    protected $_appRepository;
+
     private $_eventProviderServerIP;
     private $_importManager;
     private $_ftpDownloader;

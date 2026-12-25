@@ -123,7 +123,7 @@ class ExternalConnectionManager
 
         if (false == strpos($data, 'error')) {
             $event = new ExternalConnectionConfirmedEvent($externalConnection);
-            $this->eventDispatcher->dispatch(ExternalConnectionConfirmedEvent::NAME, $event);
+            $this->eventDispatcher->dispatch($event, ExternalConnectionConfirmedEvent::NAME);
         }
 
         return $externalConnection;

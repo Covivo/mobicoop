@@ -1,0 +1,31 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+
+  App\DataFixtures\:
+    resource: "../src/DataFixtures/*"
+
+  # Fixtures Basic
+  App\DataFixtures\BasicFixtures:
+    arguments:
+      $fixturesEnabled: "%env(bool:FIXTURES_ENABLED)%"
+      $fixturesClearBase: "%env(bool:FIXTURES_CLEAR_BASE)%"
+      $fixturesBasic: "%env(bool:FIXTURES_BASIC)%"
+
+  # Fixtures Solidary
+  App\DataFixtures\SolidaryFixtures:
+    arguments:
+      $fixturesEnabled: "%env(bool:FIXTURES_ENABLED)%"
+      $fixturesClearBase: "%env(bool:FIXTURES_CLEAR_BASE)%"
+      $fixturesSolidary: "%env(bool:FIXTURES_SOLIDARY)%"
+
+  App\DataFixtures\Service\BasicFixturesManager:
+    arguments:
+      $geocoderFactory: "@geocoder_factory"
+      $fixturesBasic: "%env(bool:FIXTURES_BASIC)%"
+
+  App\DataFixtures\Service\SolidaryFixturesManager:
+    arguments:
+      $fixturesSolidary: "%env(bool:FIXTURES_SOLIDARY)%"

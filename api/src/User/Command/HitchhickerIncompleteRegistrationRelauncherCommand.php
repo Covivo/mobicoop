@@ -52,6 +52,8 @@ class HitchhickerIncompleteRegistrationRelauncherCommand extends Command
 
     protected function execute(InputInterface $input, OutputInterface $output)
     {
-        return $this->hitchhickerIncompleteRegistrationRelauncher->relaunch();
+        $this->hitchhickerIncompleteRegistrationRelauncher->relaunch();
+
+        return 0;
     }
 }

@@ -36,9 +36,9 @@ abstract class UpdateSubscription extends Stage
         $sql = 'SELECT DISTINCT ci.debtor_user_id FROM carpool_item ci WHERE ci.ask_id = '.$ask->getId().'';
 
         $stmt = $conn->prepare($sql);
-        $stmt->execute();
+        $stmtResult = $stmt->executeQuery();
 
-        return count($stmt->fetchAll(\PDO::FETCH_COLUMN)) + 1;
+        return count($stmtResult->fetchFirstColumn()) + 1;
     }
 
     protected function getAddressesLocality(CarpoolItem $carpoolItem): array

@@ -50,7 +50,7 @@ final class TestActionDataPersister implements ContextAwareDataPersisterInterfac
     public function persist($data, array $context = [])
     {
         $event = new ActionEvent($data->getAction(), $this->security->getUser());
-        $this->eventDispatcher->dispatch(ActionEvent::NAME, $event);
+        $this->eventDispatcher->dispatch($event, ActionEvent::NAME);
         return $data;
     }
 

@@ -61,7 +61,7 @@ class InciteToPublishFirstAdCommand extends Command
 
             foreach ($users as $user) {
                 $event = new IncitateToPublishFirstAdEvent($user);
-                $this->eventDispatcher->dispatch(IncitateToPublishFirstAdEvent::NAME, $event);
+                $this->eventDispatcher->dispatch($event, IncitateToPublishFirstAdEvent::NAME);
             }
         }
 

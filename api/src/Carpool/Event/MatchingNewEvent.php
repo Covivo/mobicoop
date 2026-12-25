@@ -38,7 +38,7 @@ class MatchingNewEvent extends Event
     protected $way;
     protected $sender;
 
-    public function __construct(Matching $matching, User $user = null, int $way)
+    public function __construct(Matching $matching, ?User $user, int $way)
     {
         $this->matching = $matching;
         $this->sender = $user;

@@ -117,6 +117,7 @@ class Icon implements ResourceInterface, \JsonSerializable
         $this->url = $url;
     }
 
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         return

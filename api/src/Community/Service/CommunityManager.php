@@ -401,15 +401,15 @@ class CommunityManager
         switch ($communityUser->getStatus()) {
             case CommunityUser::STATUS_PENDING:
                 $event = new CommunityNewMembershipRequestEvent($communityUser);
-                $this->eventDispatcher->dispatch(CommunityNewMembershipRequestEvent::NAME, $event);
+                $this->eventDispatcher->dispatch($event, CommunityNewMembershipRequestEvent::NAME);
                 $event = new CommunityMembershipPendingEvent($community, $communityUser->getUser());
-                $this->eventDispatcher->dispatch(CommunityMembershipPendingEvent::NAME, $event);
+                $this->eventDispatcher->dispatch($event, CommunityMembershipPendingEvent::NAME);
 
                 break;
 
             case CommunityUser::STATUS_ACCEPTED_AS_MEMBER:
                 $event = new CommunityNewMemberEvent($communityUser);
-                $this->eventDispatcher->dispatch(CommunityNewMemberEvent::NAME, $event);
+                $this->eventDispatcher->dispatch($event, CommunityNewMemberEvent::NAME);
 
                 break;
         }
@@ -564,7 +564,7 @@ class CommunityManager
         $this->entityManager->remove($communityUser);
         $this->entityManager->flush();
         $event = new CommunityLeftEvent($user, $community);
-        $this->eventDispatcher->dispatch(CommunityLeftEvent::NAME, $event);
+        $this->eventDispatcher->dispatch($event, CommunityLeftEvent::NAME);
     }
 
     /**

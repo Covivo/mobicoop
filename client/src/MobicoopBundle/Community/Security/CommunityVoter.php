@@ -106,12 +106,12 @@ class CommunityVoter extends Voter
         return $this->permissionManager->checkPermission('community_read', $user);
     }
     
-    private function canJoin(?User $user=null, ?Community $community)
+    private function canJoin(?User $user, ?Community $community)
     {
         return $this->permissionManager->checkPermission('community_join', $user, $community->getId());
     }
 
-    private function canLeave(?User $user=null, ?Community $community)
+    private function canLeave(?User $user, ?Community $community)
     {
         // There is no community_leave. We are using community_join
         return $this->permissionManager->checkPermission('community_join', $user, $community->getId());

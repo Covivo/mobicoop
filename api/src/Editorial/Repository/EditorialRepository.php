@@ -29,6 +29,8 @@ use Doctrine\ORM\EntityRepository;
 
 class EditorialRepository
 {
+    protected $entityManager;
+
     /**
      * @var EntityRepository
      */
@@ -43,7 +45,7 @@ class EditorialRepository
     /**
      * Find an editorial with an id
      *
-     * @param integer $id
+     * @param int $id
      * @return Editorial|null
      */
     public function find(int $id): ?Editorial

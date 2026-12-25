@@ -10,7 +10,7 @@ interface SubscriptionDefinitionInterface
     /**
      * Returns the subscription version used when the subscription has been created.
      */
-    public function getVersion(): int;
+    public static function getVersion(): int;
 
     /**
      * Returns the maximum number of journeys that the subscription can contain.

@@ -42,6 +42,18 @@ use Symfony\Contracts\Translation\TranslatorInterface;
  */
 class CampaignManager
 {
+    protected $mailerApiKey;
+    protected $mailerApiUrl;
+    protected $mailerClientId;
+    protected $mailerClientName;
+    protected $mailerClientTemplateId;
+    protected $mailerDomain;
+    protected $mailerIp;
+    protected $mailerProvider;
+    protected $mailerReplyTo;
+    protected $mailerSenderEmail;
+    protected $mailerSenderName;
+
     private $templating;
     private $userRepository;
     private $communityRepository;
@@ -291,7 +303,7 @@ class CampaignManager
     /**
      * Get the id of the owner of a campaign.
      *
-     * @param integer $campaignId               The campaign id
+     * @param int $campaignId               The campaign id
      * @return int|CampaignNotFoundException    The user id
      */
     public function getCampaignOwner(int $campaignId)

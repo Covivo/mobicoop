@@ -111,7 +111,7 @@ class SolidaryResultCarpool
     private $role;
 
     /**
-     * @var boolean If it's a solidary exclusive proposal
+     * @var bool If it's a solidary exclusive proposal
      * @Groups({"readSolidarySearch"})
      */
     private $solidaryExlusive;

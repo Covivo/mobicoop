@@ -28,6 +28,7 @@ use Doctrine\ORM\Mapping as ORM;
 // use ApiPlatform\Core\Annotation\ApiResource;
 use Symfony\Component\Serializer\Annotation\Groups;
 use Doctrine\Common\Collections\ArrayCollection;
+use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Security\Core\User\EquatableInterface;
 
@@ -44,7 +45,7 @@ use Symfony\Component\Security\Core\User\EquatableInterface;
  *      itemOperations={"get"}
  * )
  */
-class App implements UserInterface, EquatableInterface
+class App implements UserInterface, PasswordAuthenticatedUserInterface, EquatableInterface
 {
     // default role
     const DEFAULT_ROLE = 1;
@@ -127,6 +128,11 @@ class App implements UserInterface, EquatableInterface
         $this->name = $name;
         
         return $this;
+    }
+
+    public function getUserIdentifier(): string
+    {
+        return (string) $this->getUsername();
     }
 
     public function getUsername(): ?string

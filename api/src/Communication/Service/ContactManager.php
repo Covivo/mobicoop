@@ -76,7 +76,7 @@ class ContactManager
         }
 
         $event = new ContactEmailEvent($contact);
-        $this->eventDispatcher->dispatch(ContactEmailEvent::NAME, $event);
+        $this->eventDispatcher->dispatch($event, ContactEmailEvent::NAME);
         return $contact;
     }
 

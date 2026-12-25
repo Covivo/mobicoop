@@ -102,125 +102,104 @@ class RetroactivelyRewardService
             nb_km_carpooled int default 0,
             nb_km_carpooled_related int default 0
         );')->execute();
-        $stmt = $this->entityManager->getConnection()->prepare('
+        $this->entityManager->getConnection()->prepare('
             INSERT INTO tuser (id, validated_date, phone_validated_date, telephone)
-            (SELECT u.id, u.validated_date, u.phone_validated_date, u.telephone FROM user u);
-        );')->execute();
-        $stmt = $this->entityManager->getConnection()->prepare('
+            (SELECT u.id, u.validated_date, u.phone_validated_date, u.telephone FROM user u);')->execute();
+        $this->entityManager->getConnection()->prepare('
             UPDATE tuser t
             SET t.nb_images = (SELECT COUNT(distinct i.id) FROM image i 
-            WHERE i.user_id = t.id);
-        );')->execute();
-        $stmt = $this->entityManager->getConnection()->prepare('
+            WHERE i.user_id = t.id);')->execute();
+        $this->entityManager->getConnection()->prepare('
             UPDATE tuser t
             SET t.nb_events = (SELECT COUNT(distinct e.id) FROM event e 
-            WHERE e.user_id = t.id);
-        );')->execute();
-        $stmt = $this->entityManager->getConnection()->prepare('
+            WHERE e.user_id = t.id);')->execute();
+        $this->entityManager->getConnection()->prepare('
             UPDATE tuser t
-            SET t.nb_communities = (SELECT COUNT(distinct c.id) FROM community c WHERE c.user_id = t.id);
-        );')->execute();
-        $stmt = $this->entityManager->getConnection()->prepare('
+            SET t.nb_communities = (SELECT COUNT(distinct c.id) FROM community c WHERE c.user_id = t.id);')->execute();
+        $this->entityManager->getConnection()->prepare('
             UPDATE tuser t
             SET t.nb_community_users = (SELECT COUNT(distinct cu.id) FROM community_user cu 
-            WHERE cu.user_id = t.id);
-        );')->execute();
-        $stmt = $this->entityManager->getConnection()->prepare('
+            WHERE cu.user_id = t.id);')->execute();
+        $this->entityManager->getConnection()->prepare('
             UPDATE tuser t
             SET t.nb_proposals = (SELECT COUNT(distinct p.id) FROM proposal p 
-            WHERE p.user_id = t.id AND p.private = 0);
-        );')->execute();
-        $stmt = $this->entityManager->getConnection()->prepare('
+            WHERE p.user_id = t.id AND p.private = 0);')->execute();
+        $this->entityManager->getConnection()->prepare('
             UPDATE tuser t
             SET t.nb_proposals_community = (SELECT COUNT(distinct p.id) FROM proposal p 
             INNER JOIN proposal_community pc on p.id = pc.proposal_id 
-            WHERE p.private = 0 AND p.user_id = t.id);
-        );')->execute();
-        $stmt = $this->entityManager->getConnection()->prepare('
+            WHERE p.private = 0 AND p.user_id = t.id);')->execute();
+        $this->entityManager->getConnection()->prepare('
             UPDATE tuser t
             SET t.nb_proposals_event = (SELECT COUNT(distinct p.id) FROM proposal p 
-            WHERE p.user_id = t.id AND p.private = 0 AND p.event_id is not null);
-        );')->execute();
-        $stmt = $this->entityManager->getConnection()->prepare('
+            WHERE p.user_id = t.id AND p.private = 0 AND p.event_id is not null);')->execute();
+        $this->entityManager->getConnection()->prepare('
             UPDATE tuser t
             SET t.nb_proposals_solidary_exclusive = (SELECT COUNT(distinct p.id) FROM proposal p 
             INNER JOIN criteria c on p.criteria_id = c.id 
-            WHERE p.user_id = t.id AND p.private = 0 AND c.solidary_exclusive = 1);
-        );')->execute();
-        $stmt = $this->entityManager->getConnection()->prepare('
+            WHERE p.user_id = t.id AND p.private = 0 AND c.solidary_exclusive = 1);')->execute();
+        $this->entityManager->getConnection()->prepare('
             UPDATE tuser t
             SET t.nb_asks = (SELECT COUNT(distinct a.id) FROM ask a 
-            WHERE a.user_id = t.id AND a.status IN (4,5));
-        );')->execute();
-        $stmt = $this->entityManager->getConnection()->prepare('
+            WHERE a.user_id = t.id AND a.status IN (4,5));')->execute();
+        $this->entityManager->getConnection()->prepare('
             UPDATE tuser t
             SET t.nb_asks_related = (SELECT COUNT(distinct a.id) FROM ask a 
-            WHERE a.user_related_id = t.id AND a.status IN (4,5));
-        );')->execute();
-        $stmt = $this->entityManager->getConnection()->prepare('
+            WHERE a.user_related_id = t.id AND a.status IN (4,5));')->execute();
+        $this->entityManager->getConnection()->prepare('
             UPDATE tuser t
             SET t.nb_asks_community = (SELECT COUNT(distinct a.id) FROM ask a 
             INNER JOIN matching m on a.matching_id = m.id JOIN proposal p on m.proposal_offer_id = p.id or m.proposal_request_id = p.id 
-            WHERE a.user_id = t.id AND p.event_id is not null AND a.status IN (4,5));
-        );')->execute();
-        $stmt = $this->entityManager->getConnection()->prepare('
+            WHERE a.user_id = t.id AND p.event_id is not null AND a.status IN (4,5));')->execute();
+        $this->entityManager->getConnection()->prepare('
             UPDATE tuser t
             SET t.nb_asks_related_community = (SELECT COUNT(distinct a.id) FROM ask a 
             INNER JOIN matching m on a.matching_id = m.id JOIN proposal p on m.proposal_offer_id = p.id or m.proposal_request_id = p.id 
-            WHERE a.user_related_id = t.id AND p.event_id is not null AND a.status IN (4,5));
-        );')->execute();
-        $stmt = $this->entityManager->getConnection()->prepare('
+            WHERE a.user_related_id = t.id AND p.event_id is not null AND a.status IN (4,5));')->execute();
+        $this->entityManager->getConnection()->prepare('
             UPDATE tuser t
             SET t.nb_asks_event = (SELECT COUNT(distinct a.id) FROM ask a 
             INNER JOIN matching m on a.matching_id = m.id 
             INNER JOIN proposal p on m.proposal_offer_id = p.id or m.proposal_request_id = p.id 
-            WHERE a.user_id = t.id AND p.event_id is not null AND a.status IN (4,5));
-        );')->execute();
-        $stmt = $this->entityManager->getConnection()->prepare('
+            WHERE a.user_id = t.id AND p.event_id is not null AND a.status IN (4,5));')->execute();
+        $this->entityManager->getConnection()->prepare('
             UPDATE tuser t
             SET t.nb_asks_related_event = (SELECT COUNT(distinct a.id) FROM ask a 
             INNER JOIN matching m on a.matching_id = m.id JOIN proposal p on m.proposal_offer_id = p.id or m.proposal_request_id = p.id 
-            WHERE a.user_related_id = t.id AND p.event_id is not null AND a.status IN (4,5));
-        );')->execute();
-        $stmt = $this->entityManager->getConnection()->prepare('
+            WHERE a.user_related_id = t.id AND p.event_id is not null AND a.status IN (4,5));')->execute();
+        $this->entityManager->getConnection()->prepare('
             UPDATE tuser t
             SET t.nb_carpool_items = (SELECT COUNT(distinct ci.id) FROM carpool_item ci 
-            WHERE ci.debtor_user_id = t.id AND ci.debtor_status = 3);
-        );')->execute();
-        $stmt = $this->entityManager->getConnection()->prepare('
+            WHERE ci.debtor_user_id = t.id AND ci.debtor_status = 3);')->execute();
+        $this->entityManager->getConnection()->prepare('
             UPDATE tuser t
             SET t.nb_addresses = (SELECT COUNT(distinct a.id) FROM address a 
-            WHERE a.user_id = t.id AND a.home = 1);
-        );')->execute();
-        $stmt = $this->entityManager->getConnection()->prepare('
+            WHERE a.user_id = t.id AND a.home = 1);')->execute();
+        $this->entityManager->getConnection()->prepare('
             UPDATE tuser t
             SET t.nb_payment_profiles = (SELECT COUNT(distinct pp.id) FROM payment_profile pp 
-            WHERE pp.user_id = t.id AND pp.validation_status = 1);
-        );')->execute();
-        $stmt = $this->entityManager->getConnection()->prepare('
+            WHERE pp.user_id = t.id AND pp.validation_status = 1);')->execute();
+        $this->entityManager->getConnection()->prepare('
             UPDATE tuser t
             SET t.nb_messages = (SELECT COUNT(distinct m.id) FROM message m 
-            WHERE m.user_id = t.id);
-        );')->execute();
-        $stmt = $this->entityManager->getConnection()->prepare('
+            WHERE m.user_id = t.id);')->execute();
+        $this->entityManager->getConnection()->prepare('
             UPDATE tuser t
             SET t.nb_km_carpooled = (SELECT SUM(m.common_distance)/1000 FROM carpool_item ci
             INNER JOIN ask a on a.id = ci.ask_id
             INNER JOIN matching m on m.id = a.matching_id
-            WHERE ci.item_status = 1 AND a.user_id = t.id);
-        );')->execute();
-        $stmt = $this->entityManager->getConnection()->prepare('
+            WHERE ci.item_status = 1 AND a.user_id = t.id);')->execute();
+        $this->entityManager->getConnection()->prepare('
             UPDATE tuser t
             SET t.nb_km_carpooled_related = (SELECT SUM(m.common_distance)/1000 FROM carpool_item ci
             INNER JOIN ask a on a.id = ci.ask_id
             INNER JOIN matching m on m.id = a.matching_id
-            WHERE ci.item_status = 1 AND a.user_related_id = t.id);
-        );')->execute();
+            WHERE ci.item_status = 1 AND a.user_related_id = t.id);')->execute();
         $stmt = $this->entityManager->getConnection()->prepare(
             'SELECT * FROM tuser;'
         );
-        $stmt->execute();
-        $resultsUsers = $stmt->fetchAll();
+        $stmtResult = $stmt->executeQuery();
+        $resultsUsers = $stmtResult->fetchAllAssociative();
 
         // format users
         $users = [];
@@ -297,8 +276,8 @@ class RetroactivelyRewardService
             FROM reward_step  
             ORDER BY `reward_step`.`user_id` ASC;'
         );
-        $stmt->execute();
-        $sequenceItems = $stmt->fetchAll();
+        $stmtResult = $stmt->executeQuery();
+        $sequenceItems = $stmtResult->fetchAllAssociative();
         foreach ($sequenceItems as $sequenceItem) {
             if (array_key_exists($sequenceItem['user_id'], $users)) {
                 array_push($users[$sequenceItem['user_id']][0]['sequence_item_ids'], $sequenceItem['sequence_item_id']);
@@ -311,8 +290,8 @@ class RetroactivelyRewardService
             FROM reward  
             ORDER BY `reward`.`user_id` ASC;'
         );
-        $stmt->execute();
-        $badges = $stmt->fetchAll();
+        $stmtResult = $stmt->executeQuery();
+        $badges = $stmtResult->fetchAllAssociative();
         foreach ($badges as $badge) {
             if (array_key_exists($badge['user_id'], $users)) {
                 array_push($users[$badge['user_id']][0]['badge_ids'], $badge['badge_id']);
@@ -326,8 +305,8 @@ class RetroactivelyRewardService
             LEFT JOIN gamification_action ga on ga.id = si.gamification_action_id
             LEFT JOIN gamification_action_rule gar on gar.id = ga.gamification_action_rule_id;'
         );
-        $stmt->execute();
-        $resultBadges = $stmt->fetchAll();
+        $stmtResult = $stmt->executeQuery();
+        $resultBadges = $stmtResult->fetchAllAssociative();
 
         // get badges and sequence_items infos
         $badges = [];
@@ -438,11 +417,11 @@ class RetroactivelyRewardService
     {
         $newSequenceItemsIds = [];
         foreach ($badges as $id => $badge) {
-            if (in_array($id, $badgeIds)) {
+            if (in_array($id, $badgeIds ?? [])) {
                 continue;
             }
             foreach ($badge as $sequenceItem) {
-                if (in_array($sequenceItem['si_id'], $sequenceItemsIds)) {
+                if (in_array($sequenceItem['si_id'], $sequenceItemsIds ?? [])) {
                     continue;
                 }
                 $method = self::GAMIFICATION_ACTION_DONE[$sequenceItem['ga_id']];
@@ -484,56 +463,56 @@ class RetroactivelyRewardService
     {
         $date = (new \DateTime('now'))->format('Y-m-d');
         foreach (self::BADGES as $badgeId) {
-            if (in_array($badgeId, $badgeIds)) {
+            if (in_array($badgeId, $badgeIds ?? [])) {
                 continue;
             }
 
             switch ($badgeId) {
                 // badge 1 needed sequences 1,2,3,4 to be validated
                 case 1:
-                   if (in_array(1, $sequenceItems) && in_array(2, $sequenceItems) && in_array(3, $sequenceItems) && in_array(4, $sequenceItems)) {
+                   if (in_array(1, $sequenceItems ?? []) && in_array(2, $sequenceItems ?? []) && in_array(3, $sequenceItems ?? []) && in_array(4, $sequenceItems ?? [])) {
                        $rewards[] = '('.$badgeId.','.$userId.",'".$date."','".$date."')";
                    }
 
                     break;
                 // badge 2 needed sequence 5 to be validated
                 case 2:
-                    if (in_array(5, $sequenceItems)) {
+                    if (in_array(5, $sequenceItems ?? [])) {
                         $rewards[] = '('.$badgeId.','.$userId.",'".$date."','".$date."')";
                     }
 
                     break;
                 // badge 3 needed sequences 6,7 to be validated
                 case 3:
-                    if (in_array(6, $sequenceItems) && in_array(7, $sequenceItems)) {
+                    if (in_array(6, $sequenceItems ?? []) && in_array(7, $sequenceItems ?? [])) {
                         $rewards[] = '('.$badgeId.','.$userId.",'".$date."','".$date."')";
                     }
 
                     break;
                 // badge 4 needed sequences 8,9,10 to be validated
                 case 4:
-                    if (in_array(8, $sequenceItems) && in_array(9, $sequenceItems) && in_array(10, $sequenceItems)) {
+                    if (in_array(8, $sequenceItems ?? []) && in_array(9, $sequenceItems ?? []) && in_array(10, $sequenceItems ?? [])) {
                         $rewards[] = '('.$badgeId.','.$userId.",'".$date."','".$date."')";
                     }
 
                 break;
                 // badge 5 needed sequence 11 to be validated
                 case 5:
-                    if (in_array(11, $sequenceItems)) {
+                    if (in_array(11, $sequenceItems ?? [])) {
                         $rewards[] = '('.$badgeId.','.$userId.",'".$date."','".$date."')";
                     }
 
                     break;
                 // badge 6 needed sequence 12 to be validated
                 case 6:
-                    if (in_array(12, $sequenceItems)) {
+                    if (in_array(12, $sequenceItems ?? [])) {
                         $rewards[] = '('.$badgeId.','.$userId.",'".$date."','".$date."')";
                     }
 
                     break;
                 // badge 7 needed sequence 13 to be validated
                 case 7:
-                    if (in_array(13, $sequenceItems)) {
+                    if (in_array(13, $sequenceItems ?? [])) {
                         $rewards[] = '('.$badgeId.','.$userId.",'".$date."','".$date."')";
                     }
 

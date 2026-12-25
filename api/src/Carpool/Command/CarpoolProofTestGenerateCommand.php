@@ -71,5 +71,7 @@ class CarpoolProofTestGenerateCommand extends Command
         $proof = $this->carpoolProofRepository->find($input->getArgument('proofId'));
         $provider = $this->_rpcApiManager->getProvider();
         var_dump(json_encode($provider->serializeProof($proof)));
+
+        return 0;
     }
 }

@@ -38,5 +38,7 @@ class JourneysRecoveryCommand extends Command
         $this->_subscriptionManager->proofsRecover($input->getOption('type'), $input->getOption('user'));
 
         $output->writeln('The treatment was successful');
+
+        return 0;
     }
 }

@@ -78,7 +78,7 @@ class JourneyController extends AbstractController
         ]);
     }
 
-    public function fromCityToCity(string $origin, string $destination, int $frequency=1, int $page=1, int $perPage=300, UserManager $userManager)
+    public function fromCityToCity(string $origin, string $destination, UserManager $userManager, int $frequency=1, int $page=1, int $perPage=300)
     {
         $user = $userManager->getLoggedUser();
 
@@ -122,7 +122,7 @@ class JourneyController extends AbstractController
     /**
      * Create a search Ad from a Proposal
      *
-     * @param integer $proposalId   The base Proposal
+     * @param int $proposalId   The base Proposal
      * @return int|null The Ad's id created
      */
     public function createSearchFromProposal(int $proposalId)

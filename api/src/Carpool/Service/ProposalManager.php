@@ -252,17 +252,17 @@ class ProposalManager
 
         // dispatch en event
         $event = new ProposalPostedEvent($proposal);
-        $this->eventDispatcher->dispatch(ProposalPostedEvent::NAME, $event);
+        $this->eventDispatcher->dispatch($event, ProposalPostedEvent::NAME);
 
         //     // dispatch en event
         //     // todo determine the right matching to send
         //     if ($sendEvent && !is_null($matchingForEvent)) {
         //         $event = new MatchingNewEvent($matchingForEvent, $proposal->getUser());
-        //         $this->eventDispatcher->dispatch(MatchingNewEvent::NAME, $event);
+        //         $this->eventDispatcher->dispatch($event, MatchingNewEvent::NAME);
         //     }
         //     // dispatch en event who is not sent
         //     // $event = new ProposalPostedEvent($proposal);
-        //     // $this->eventDispatcher->dispatch(ProposalPostedEvent::NAME, $event);
+        //     // $this->eventDispatcher->dispatch($event, ProposalPostedEvent::NAME);
         // }
 
         return $proposal;
@@ -305,14 +305,14 @@ class ProposalManager
                     if (Ask::STATUS_ACCEPTED_AS_DRIVER == $ask->getStatus() or Ask::STATUS_ACCEPTED_AS_PASSENGER == $ask->getStatus()) {
                         if ($askDateTime->getTimestamp() - $now->getTimestamp() > 24 * 60 * 60) {
                             $event = new DriverAskAdDeletedEvent($ask, $deleter->getId());
-                            $this->eventDispatcher->dispatch(DriverAskAdDeletedEvent::NAME, $event);
+                            $this->eventDispatcher->dispatch($event, DriverAskAdDeletedEvent::NAME);
                         } else {
                             $event = new DriverAskAdDeletedUrgentEvent($ask, $deleter->getId());
-                            $this->eventDispatcher->dispatch(DriverAskAdDeletedUrgentEvent::NAME, $event);
+                            $this->eventDispatcher->dispatch($event, DriverAskAdDeletedUrgentEvent::NAME);
                         }
                     } elseif (Ask::STATUS_PENDING_AS_DRIVER == $ask->getStatus() or Ask::STATUS_PENDING_AS_PASSENGER == $ask->getStatus()) {
                         $event = new AskAdDeletedEvent($ask, $deleter->getId());
-                        $this->eventDispatcher->dispatch(AskAdDeletedEvent::NAME, $event);
+                        $this->eventDispatcher->dispatch($event, AskAdDeletedEvent::NAME);
                     }
                 // Ask user is passenger
                 } elseif (($this->askManager->isAskUserPassenger($ask) && ($ask->getUser()->getId() == $deleter->getId())) || ($this->askManager->isAskUserDriver($ask) && ($ask->getUserRelated()->getId() == $deleter->getId()))) {
@@ -328,14 +328,14 @@ class ProposalManager
                         // If ad is in more than 24h
                         if ($askDateTime->getTimestamp() - $now->getTimestamp() > 24 * 60 * 60) {
                             $event = new PassengerAskAdDeletedEvent($ask, $deleter->getId());
-                            $this->eventDispatcher->dispatch(PassengerAskAdDeletedEvent::NAME, $event);
+                            $this->eventDispatcher->dispatch($event, PassengerAskAdDeletedEvent::NAME);
                         } else {
                             $event = new PassengerAskAdDeletedUrgentEvent($ask, $deleter->getId());
-                            $this->eventDispatcher->dispatch(PassengerAskAdDeletedUrgentEvent::NAME, $event);
+                            $this->eventDispatcher->dispatch($event, PassengerAskAdDeletedUrgentEvent::NAME);
                         }
                     } elseif (Ask::STATUS_PENDING_AS_DRIVER == $ask->getStatus() or Ask::STATUS_PENDING_AS_PASSENGER == $ask->getStatus()) {
                         $event = new AskAdDeletedEvent($ask, $deleter->getId());
-                        $this->eventDispatcher->dispatch(AskAdDeletedEvent::NAME, $event);
+                        $this->eventDispatcher->dispatch($event, AskAdDeletedEvent::NAME);
                     }
                 }
             }
@@ -602,7 +602,7 @@ class ProposalManager
 
         foreach ($proposals as $proposal) {
             $event = new AdRenewalEvent($proposal);
-            $this->eventDispatcher->dispatch(AdRenewalEvent::NAME, $event);
+            $this->eventDispatcher->dispatch($event, AdRenewalEvent::NAME);
         }
     }
 
@@ -680,8 +680,8 @@ class ProposalManager
                 latitude
             '
         );
-        $stmt_origin->execute();
-        $addresses_origin = $stmt_origin->fetchAll();
+        $stmt_originResult = $stmt_origin->executeQuery();
+        $addresses_origin = $stmt_originResult->fetchAllAssociative();
 
         $stmt_destination = $this->entityManager->getConnection()->prepare(
             'SELECT
@@ -708,8 +708,8 @@ class ProposalManager
                 latitude
             '
         );
-        $stmt_destination->execute();
-        $addresses_destination = $stmt_destination->fetchAll();
+        $stmt_destinationResult = $stmt_destination->executeQuery();
+        $addresses_destination = $stmt_destinationResult->fetchAllAssociative();
 
         return array_merge($addresses_origin, $addresses_destination);
     }

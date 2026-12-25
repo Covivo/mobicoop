@@ -41,6 +41,8 @@ use Doctrine\ORM\EntityManagerInterface;
  */
 class BadgesBoardManager
 {
+    protected $entityManager;
+
     private $badgeRepository;
     private $badgeImageUri;
     private $rewardRepository;

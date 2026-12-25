@@ -119,6 +119,7 @@ class HydraView implements \JsonSerializable
         $this->$previous = $previous;
     }
 
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         return

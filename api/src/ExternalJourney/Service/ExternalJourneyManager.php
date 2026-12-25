@@ -53,9 +53,9 @@ class ExternalJourneyManager
 
     public function __construct(
         FormatDataManager $formatDataManager,
-        ?array $operator = [],
-        ?array $clients = [],
-        ?array $providers = [],
+        ?array $operator,
+        ?array $clients,
+        ?array $providers,
         JourneySearcher $journeySearcher
     ) {
         $this->_formatDataManager = $formatDataManager;

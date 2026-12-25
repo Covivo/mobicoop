@@ -35,6 +35,8 @@ use Symfony\Component\Security\Core\Security;
  */
 final class BadgeEarnedCollectionDataProvider implements CollectionDataProviderInterface, RestrictedDataProviderInterface
 {
+    protected $gamificationManager;
+
     private $security;
     
     public function __construct(Security $security, GamificationManager $gamificationManager)

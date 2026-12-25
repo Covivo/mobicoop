@@ -117,6 +117,7 @@ class ContactType implements ResourceInterface, \JsonSerializable
         return $this;
     }
 
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         return

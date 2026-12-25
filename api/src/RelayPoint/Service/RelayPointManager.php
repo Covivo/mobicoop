@@ -65,7 +65,7 @@ class RelayPointManager
     /**
      * Get a relayPoint by its id.
      *
-     * @param integer $id
+     * @param int $id
      * @return RelayPoint|null
      */
     public function getRelayPoint(int $id)
@@ -76,7 +76,7 @@ class RelayPointManager
     /**
      * Get a relayPointType by its id.
      *
-     * @param integer $id
+     * @param int $id
      * @return RelayPointType|null
      */
     public function getRelayPointType(int $id)
@@ -90,7 +90,7 @@ class RelayPointManager
      * @param User $user The User who make the request
      * @return RelayPoint[]
      */
-    public function getRelayPoints(User $user=null, array $context = [], string $operationName)
+    public function getRelayPoints(?User $user, array $context, string $operationName)
     {
         return $this->relayPointRepository->findRelayPoints($user, $context, $operationName);
     }

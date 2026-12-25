@@ -156,7 +156,7 @@ class RdexWaypoint implements \JsonSerializable
     }
 
     /**
-     * @return boolean
+     * @return bool
      */
     public function isMandatory()
     {
@@ -236,13 +236,14 @@ class RdexWaypoint implements \JsonSerializable
     }
 
     /**
-     * @param boolean $mandatory
+     * @param bool $mandatory
      */
     public function setMandatory($mandatory)
     {
         $this->mandatory = $mandatory;
     }
     
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         return

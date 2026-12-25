@@ -45,7 +45,7 @@ class ValidationStep
     private $user;
 
     /**
-     * @var boolean Indicate if the sequenceItem is validated during the validation process (used only for internal purpose)
+     * @var bool Indicate if the sequenceItem is validated during the validation process (used only for internal purpose)
      */
     private $validated;
 

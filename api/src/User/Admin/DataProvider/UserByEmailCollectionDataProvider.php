@@ -37,6 +37,8 @@ use Symfony\Component\HttpFoundation\RequestStack;
  */
 final class UserByEmailCollectionDataProvider implements CollectionDataProviderInterface, RestrictedDataProviderInterface
 {
+    protected $request;
+
     private $userManager;
 
     public function __construct(RequestStack $requestStack, UserManager $userManager)

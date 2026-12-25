@@ -16,7 +16,7 @@ abstract class SubscriptionDefinition implements SubscriptionDefinitionInterface
 
     protected const VALIDITY_PERIOD_DURATION = 3;
 
-    public function getVersion(): int
+    public static function getVersion(): int
     {
         return static::VERSION;
     }
