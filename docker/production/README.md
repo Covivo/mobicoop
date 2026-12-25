@@ -24,7 +24,8 @@ The health check is `GET /healthz` on the website host.
 | Variable | Content |
 | --- | --- |
 | `SITE_HOST`, `API_HOST`, `DATA_HOST` | Host names of the website, the API and the uploaded files |
-| `API_URI`, `DATA_URI` | Addresses of the API (`https://<API_HOST>/`) and of the uploads (`https://<DATA_HOST>/upload/`) |
+| `MOBILE_HOST` | Optional: host name of the mobile website, where phones are sent from the home page |
+| `API_URI`, `DATA_URI` | Addresses of the API (`https://<API_HOST>/`) and of the uploads (`https://<DATA_HOST>/`) |
 | `API_INTERNAL_URI` | Optional: address the website uses to reach the API, such as `http://api.internal:8080/` with `api.internal` resolved to `127.0.0.1`. `API_URI` by default |
 | `DATABASE_URL`, `APP_SECRET`, `API_USERNAME`, `API_PASSWORD`, `MAILER_URL`… | See `api/.env` and `client/.env` |
 

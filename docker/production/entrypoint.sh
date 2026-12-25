@@ -21,6 +21,7 @@ convert_versions() {
 case "${1:-web}" in
   web)
     : "${SITE_HOST:?}" "${API_HOST:?}" "${DATA_HOST:?}"
+    export MOBILE_HOST="${MOBILE_HOST:-}"
     cp -Rn /opt/upload-defaults/. "$api/public/upload/"
     php "$api/bin/console" cache:warmup --no-interaction
     php /app/bin/console cache:warmup --no-interaction
