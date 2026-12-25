@@ -24,6 +24,7 @@ namespace App\User\Filter;
 
 use ApiPlatform\Core\Bridge\Doctrine\Orm\Filter\AbstractContextAwareFilter;
 use ApiPlatform\Core\Bridge\Doctrine\Orm\Util\QueryNameGeneratorInterface;
+use App\Utility\Service\RequestValueParser;
 use Doctrine\ORM\QueryBuilder;
 
 final class FamilyAndGivenNameFilter extends AbstractContextAwareFilter
@@ -60,8 +61,11 @@ final class FamilyAndGivenNameFilter extends AbstractContextAwareFilter
 
         $rootAlias = $queryBuilder->getRootAliases()[0];
 
+        $nameParameter = $queryNameGenerator->generateParameterName('name');
+
         $queryBuilder
-            ->andWhere("{$rootAlias}.givenName LIKE '%".$value."%' OR {$rootAlias}.familyName LIKE '%".$value."%' OR CONCAT({$rootAlias}.givenName,' ',{$rootAlias}.familyName) LIKE '%".$value."%' OR CONCAT({$rootAlias}.familyName,' ',{$rootAlias}.givenName) LIKE '%".$value."%'")
+            ->andWhere("{$rootAlias}.givenName LIKE :{$nameParameter} OR {$rootAlias}.familyName LIKE :{$nameParameter} OR CONCAT({$rootAlias}.givenName,' ',{$rootAlias}.familyName) LIKE :{$nameParameter} OR CONCAT({$rootAlias}.familyName,' ',{$rootAlias}.givenName) LIKE :{$nameParameter}")
+            ->setParameter($nameParameter, RequestValueParser::contains($value))
         ;
     }
 }

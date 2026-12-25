@@ -23,6 +23,8 @@
 
 namespace App\User\Service;
 
+use App\Upload\Service\PrivateDocumentManager;
+use App\Upload\Service\UploadedFileChecker;
 use App\User\Entity\IdentityProof;
 use App\User\Entity\User;
 use App\User\Event\IdentityProofModeratedEvent;
@@ -40,7 +42,8 @@ class IdentityProofManager
     private $entityManager;
     private $eventDispatcher;
     private $uploadPath;
-    private $urlPath;
+    private $privateDocumentManager;
+    private $uploadedFileChecker;
 
     public function __construct(
         Security $security,
@@ -48,14 +51,16 @@ class IdentityProofManager
         EntityManagerInterface $entityManager,
         EventDispatcherInterface $eventDispatcher,
         string $uploadPath,
-        string $urlPath
+        PrivateDocumentManager $privateDocumentManager,
+        UploadedFileChecker $uploadedFileChecker
     ) {
         $this->admin = $security->getUser();
         $this->identityProofRepository = $identityProofRepository;
         $this->entityManager = $entityManager;
         $this->eventDispatcher = $eventDispatcher;
         $this->uploadPath = $uploadPath;
-        $this->urlPath = $urlPath;
+        $this->privateDocumentManager = $privateDocumentManager;
+        $this->uploadedFileChecker = $uploadedFileChecker;
     }
 
     public function createIdentityProof(User $user, File $file): IdentityProof
@@ -63,6 +68,7 @@ class IdentityProofManager
         if ($this->userHasAcceptedProof($user)) {
             throw new \Exception('This user already has an accepted identity proof.');
         }
+        $this->uploadedFileChecker->check($file, UploadedFileChecker::PROFILE_DOCUMENT);
         $pendingProof = $this->getPendingProofForUser($user);
         if ($pendingProof) {
             $pendingProof->setStatus(IdentityProof::STATUS_CANCELED);
@@ -125,7 +131,7 @@ class IdentityProofManager
     public function getFileUrl(IdentityProof $identityProof)
     {
         if (IdentityProof::STATUS_PENDING == $identityProof->getStatus()) {
-            return $this->urlPath.rawurlencode($identityProof->getFileName());
+            return $this->privateDocumentManager->getUrl(PrivateDocumentManager::IDENTITY_PROOF, $identityProof->getFileName());
         }
 
         return null;
@@ -134,7 +140,7 @@ class IdentityProofManager
     public function getFileUrlFromArray(array $identityProof)
     {
         if (IdentityProof::STATUS_PENDING == $identityProof['status']) {
-            return $this->urlPath.rawurlencode($identityProof['fileName']);
+            return $this->privateDocumentManager->getUrl(PrivateDocumentManager::IDENTITY_PROOF, $identityProof['fileName']);
         }
 
         return null;

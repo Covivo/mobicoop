@@ -28,8 +28,9 @@ class TokenAuthenticator extends AbstractGuardAuthenticator
     private $actionRepository;
     private $eventDispatcher;
     private $specialReturnMessage;
+    private $passwordTokenValidity;
 
-    public function __construct(EntityManagerInterface $em, JWTTokenManagerInterface $jwtTokenManagerInterface, RefreshTokenManagerInterface $refreshTokenManager, ParameterBagInterface $params, ActionRepository $actionRepository, EventDispatcherInterface $eventDispatcher)
+    public function __construct(EntityManagerInterface $em, JWTTokenManagerInterface $jwtTokenManagerInterface, RefreshTokenManagerInterface $refreshTokenManager, ParameterBagInterface $params, ActionRepository $actionRepository, EventDispatcherInterface $eventDispatcher, int $passwordTokenValidity)
     {
         $this->em = $em;
         $this->jwtTokenManagerInterface = $jwtTokenManagerInterface;
@@ -38,6 +39,7 @@ class TokenAuthenticator extends AbstractGuardAuthenticator
         $this->actionRepository = $actionRepository;
         $this->eventDispatcher = $eventDispatcher;
         $this->specialReturnMessage = null;
+        $this->passwordTokenValidity = $passwordTokenValidity;
     }
 
     /**
@@ -120,7 +122,9 @@ class TokenAuthenticator extends AbstractGuardAuthenticator
         }
         if (isset($credentials['passwordToken']) && $user instanceof User) {
             return is_string($user->getPwdToken())
-                && hash_equals($user->getPwdToken(), (string) $credentials['passwordToken']);
+                && hash_equals($user->getPwdToken(), (string) $credentials['passwordToken'])
+                && !is_null($user->getPwdTokenDate())
+                && (time() - $user->getPwdTokenDate()->getTimestamp()) <= $this->passwordTokenValidity;
         }
 
         return false;

@@ -24,6 +24,7 @@ namespace App\RelayPoint\Filter;
 
 use ApiPlatform\Core\Bridge\Doctrine\Orm\Filter\AbstractContextAwareFilter;
 use ApiPlatform\Core\Bridge\Doctrine\Orm\Util\QueryNameGeneratorInterface;
+use App\Utility\Service\RequestValueParser;
 use Doctrine\ORM\QueryBuilder;
 
 final class TerritoryFilter extends AbstractContextAwareFilter
@@ -38,7 +39,7 @@ final class TerritoryFilter extends AbstractContextAwareFilter
         // the territory filter can be a single value or an array
         if (is_array($value)) {
             // we sanitize the values to be sure it's an int and not an iri
-            foreach ($value as $id) {
+            foreach (array_map([RequestValueParser::class, 'text'], $value) as $id) {
                 if (strrpos($id, '/')) {
                     $territories[] = substr($id, strrpos($id, '/') + 1);
                 } else {
@@ -61,7 +62,7 @@ final class TerritoryFilter extends AbstractContextAwareFilter
             /**
              * @var Territory $territory
              */
-            foreach ($territories as $territory) {
+            foreach (RequestValueParser::ids($territories) as $territory) {
                 if ($where != '(') {
                     $where .= " OR ";
                 }

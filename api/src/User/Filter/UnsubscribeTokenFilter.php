@@ -24,6 +24,7 @@ namespace App\User\Filter;
 
 use ApiPlatform\Core\Bridge\Doctrine\Orm\Filter\AbstractContextAwareFilter;
 use ApiPlatform\Core\Bridge\Doctrine\Orm\Util\QueryNameGeneratorInterface;
+use App\Utility\Service\RequestValueParser;
 use Doctrine\ORM\QueryBuilder;
 
 final class UnsubscribeTokenFilter extends AbstractContextAwareFilter
@@ -34,8 +35,11 @@ final class UnsubscribeTokenFilter extends AbstractContextAwareFilter
             return;
         }
         
+        $tokenParameter = $queryNameGenerator->generateParameterName('unsubscribeToken');
+
         $queryBuilder
-            ->andWhere('u.unsubscribeToken = \'' .$value . '\'');
+            ->andWhere('u.unsubscribeToken = :'.$tokenParameter)
+            ->setParameter($tokenParameter, RequestValueParser::text($value));
     }
 
     // This function is only used to hook in documentation generators (supported by Swagger and Hydra)

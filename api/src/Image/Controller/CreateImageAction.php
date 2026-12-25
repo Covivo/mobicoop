@@ -27,10 +27,13 @@ use App\Action\Event\ActionEvent;
 use App\Action\Repository\ActionRepository;
 use App\Image\Entity\Image;
 use App\Image\Service\ImageManager;
+use App\Image\Service\ImageOwnerAccess;
 use App\TranslatorTrait;
+use App\Upload\Service\UploadedFileChecker;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 
 final class CreateImageAction
@@ -40,13 +43,17 @@ final class CreateImageAction
     private $logger;
     private $actionRepository;
     private $eventDispatcher;
+    private $uploadedFileChecker;
+    private $imageOwnerAccess;
 
-    public function __construct(ImageManager $imageManager, LoggerInterface $logger, ActionRepository $actionRepository, EventDispatcherInterface $eventDispatcher)
+    public function __construct(ImageManager $imageManager, LoggerInterface $logger, ActionRepository $actionRepository, EventDispatcherInterface $eventDispatcher, UploadedFileChecker $uploadedFileChecker, ImageOwnerAccess $imageOwnerAccess)
     {
         $this->imageManager = $imageManager;
         $this->logger = $logger;
         $this->actionRepository = $actionRepository;
         $this->eventDispatcher = $eventDispatcher;
+        $this->uploadedFileChecker = $uploadedFileChecker;
+        $this->imageOwnerAccess = $imageOwnerAccess;
     }
 
     public function __invoke(Request $request): Image
@@ -55,6 +62,10 @@ final class CreateImageAction
             throw new \InvalidArgumentException($this->translator->trans('Bad request'));
         }
         $image = new Image();
+
+        foreach ($request->files->all() as $file) {
+            $this->uploadedFileChecker->check($file, UploadedFileChecker::PROFILE_IMAGE);
+        }
 
         // check if file is present
         if ($request->files->get('userFile') && $request->request->get('userId')) {
@@ -120,6 +131,10 @@ final class CreateImageAction
 
         // we search the future owner of the image (user ? event ?...)
         if ($owner = $this->imageManager->getOwner($image)) {
+            if (!$this->imageOwnerAccess->canManageImagesOf($owner)) {
+                throw new AccessDeniedHttpException('Images of this item cannot be changed');
+            }
+
             if (!is_null($image->getBadgeIconId())) {
                 $image->setBadgeIcon($owner);
             } elseif (!is_null($image->getBadgeDecoratedIconId())) {

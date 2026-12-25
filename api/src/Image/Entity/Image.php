@@ -627,7 +627,7 @@ class Image
 
     public function setFileName(?string $fileName)
     {
-        $this->fileName = $fileName;
+        $this->fileName = is_null($fileName) ? null : basename(str_replace('\\', '/', $fileName));
     }
 
     public function getOriginalName(): ?string

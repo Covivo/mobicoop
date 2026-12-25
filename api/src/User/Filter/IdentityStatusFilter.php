@@ -26,6 +26,7 @@ use ApiPlatform\Core\Bridge\Doctrine\Orm\Filter\AbstractContextAwareFilter;
 use ApiPlatform\Core\Bridge\Doctrine\Orm\Util\QueryNameGeneratorInterface;
 use App\User\Entity\IdentityProof;
 use App\User\Entity\User;
+use App\Utility\Service\RequestValueParser;
 use Doctrine\ORM\QueryBuilder;
 
 final class IdentityStatusFilter extends AbstractContextAwareFilter
@@ -60,25 +61,17 @@ final class IdentityStatusFilter extends AbstractContextAwareFilter
             return;
         }
 
-        $where = '';
+        $statuses = array_map('intval', is_array($value) ? array_filter($value, 'is_scalar') : [RequestValueParser::text($value)]);
+        $statusesParameter = $queryNameGenerator->generateParameterName('identityStatuses');
 
-        if (is_array($value)) {
-            $where = '(u.identityStatus IN (';
-            $statuses = [];
-            $hasNone = '';
-            foreach ($value as $val) {
-                if (IdentityProof::STATUS_NONE == $val) {
-                    $hasNone = ' or u.identityStatus IS NULL';
-                }
-                $statuses[] = $val;
-            }
-            $where .= implode(',', $statuses).')'.$hasNone.')';
-        } else {
-            $where = "(u.identityStatus = {$value})";
+        $where = 'u.identityStatus IN (:'.$statusesParameter.')';
+        if (is_array($value) && in_array(IdentityProof::STATUS_NONE, $statuses, true)) {
+            $where .= ' OR u.identityStatus IS NULL';
         }
 
         $queryBuilder
             ->andWhere($where)
+            ->setParameter($statusesParameter, $statuses)
             ->andWhere('u.status != :status')
             ->setParameter('status', User::STATUS_PSEUDONYMIZED)
         ;

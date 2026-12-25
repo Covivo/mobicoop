@@ -25,6 +25,7 @@ namespace App\User\Filter;
 use ApiPlatform\Core\Bridge\Doctrine\Orm\Filter\AbstractContextAwareFilter;
 use ApiPlatform\Core\Bridge\Doctrine\Orm\Util\QueryNameGeneratorInterface;
 use App\User\Entity\User;
+use App\Utility\Service\RequestValueParser;
 use Doctrine\ORM\QueryBuilder;
 
 final class WaypointTerritoryFilter extends AbstractContextAwareFilter
@@ -60,24 +61,15 @@ final class WaypointTerritoryFilter extends AbstractContextAwareFilter
             return;
         }
 
-        // we sanitize the value to be sure it's an int and not an iri
-        if (strrpos($value, '/')) {
-            $value = substr($value, strrpos($value, '/') + 1);
-        }
-
-        // $queryBuilder
-        //     ->leftJoin('u.proposals', 'p')
-        //     ->leftJoin('p.waypoints', 'w')
-        //     ->leftJoin('w.address', 'a')
-        //     ->join('\App\Geography\Entity\Territory', 'waypointTerritory')
-        //     ->andWhere(sprintf('(waypointTerritory.id = %s AND (ST_INTERSECTS(waypointTerritory.geoJsonDetail,a.geoJson)=1))', $value));
+        $territoryParameter = $queryNameGenerator->generateParameterName('territory');
 
         $queryBuilder
             ->leftJoin('u.proposals', 'p')
             ->leftJoin('p.waypoints', 'w')
             ->leftJoin('w.address', 'a')
             ->leftJoin('a.territories', 'ta')
-            ->andWhere(sprintf('(ta.id = %s AND p.private <> 1)', $value))
+            ->andWhere('(ta.id = :'.$territoryParameter.' AND p.private <> 1)')
+            ->setParameter($territoryParameter, RequestValueParser::id($value))
             ->andWhere('u.status != :status')
             ->setParameter('status', User::STATUS_PSEUDONYMIZED)
         ;

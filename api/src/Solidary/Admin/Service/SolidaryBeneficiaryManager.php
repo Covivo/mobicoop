@@ -39,6 +39,7 @@ use App\Solidary\Entity\SolidaryUserStructure;
 use App\Solidary\Entity\Structure;
 use App\Solidary\Repository\SolidaryUserRepository;
 use App\Solidary\Repository\SolidaryUserStructureRepository;
+use App\Upload\Service\PrivateDocumentManager;
 use App\User\Service\PseudonymizationManager;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
@@ -56,7 +57,7 @@ class SolidaryBeneficiaryManager
     private $authManager;
     private $formatDataManager;
     private $eventDispatcher;
-    private $fileFolder;
+    private $privateDocumentManager;
 
     /**
      * Constructor.
@@ -68,7 +69,7 @@ class SolidaryBeneficiaryManager
         AuthManager $authManager,
         FormatDataManager $formatDataManager,
         EventDispatcherInterface $eventDispatcher,
-        string $fileFolder
+        PrivateDocumentManager $privateDocumentManager
     ) {
         $this->entityManager = $entityManager;
         $this->solidaryUserRepository = $solidaryUserRepository;
@@ -76,7 +77,7 @@ class SolidaryBeneficiaryManager
         $this->authManager = $authManager;
         $this->eventDispatcher = $eventDispatcher;
         $this->formatDataManager = $formatDataManager;
-        $this->fileFolder = $fileFolder;
+        $this->privateDocumentManager = $privateDocumentManager;
     }
 
     /**
@@ -139,7 +140,7 @@ class SolidaryBeneficiaryManager
                     'file' => $proof->getStructureProof()->isFile(),
                     'value' => $value,
                     'originalName' => $proof->getStructureProof()->isFile() ? $proof->getOriginalName() : null,
-                    'fileName' => $proof->getStructureProof()->isFile() ? $this->fileFolder.rawurlencode($proof->getFileName()) : null,
+                    'fileName' => $proof->getStructureProof()->isFile() ? $this->privateDocumentManager->getUrl(PrivateDocumentManager::SOLIDARY_PROOF, $proof->getFileName()) : null,
                     'fileSize' => $proof->getStructureProof()->isFile() ? $this->formatDataManager->convertFilesize($proof->getSize()) : null,
                 ];
             }

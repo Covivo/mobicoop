@@ -29,8 +29,10 @@ use ApiPlatform\Core\DataProvider\PaginatorInterface;
 use App\Community\Entity\Community;
 use App\Community\Entity\CommunityUser;
 use App\User\Entity\User as EntityUser;
+use App\Utility\Service\RequestValueParser;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\EntityRepository;
+use Doctrine\ORM\QueryBuilder;
 use Doctrine\ORM\Tools\Pagination\Paginator;
 
 class CommunityUserRepository
@@ -106,40 +108,8 @@ class CommunityUserRepository
             ->setParameter('pseudonymizedStatus', EntityUser::STATUS_PSEUDONYMIZED)
         ;
 
-        // Sort and Filters
         if (isset($context['filters'])) {
-            // Filters
-            $excludedFilters = ['page', 'perPage', 'order'];
-            foreach ($context['filters'] as $filter => $value) {
-                if (!in_array($filter, $excludedFilters)) {
-                    switch ($filter) {
-                        case 'lastActivityDate':
-                        case 'givenName':
-                        case 'familyName':
-                            $query->andWhere('u.'.$filter." like '%".$value."%'");
-
-                            break;
-
-                        default: $query->andWhere('cu.'.$filter." like '%".$value."%'");
-                    }
-                }
-            }
-
-            // Sort
-            if (isset($context['filters']['order'])) {
-                foreach ($context['filters']['order'] as $sort => $order) {
-                    switch ($sort) {
-                        case 'lastActivityDate':
-                        case 'givenName':
-                        case 'familyName':
-                            $query->addOrderBy('u.'.$sort, $order);
-
-                            break;
-
-                        default: $query->addOrderBy('cu.'.$sort, $order);
-                    }
-                }
-            }
+            $this->applyFiltersAndSort($query, $context['filters']);
 
             if (isset($context['filters']['page'], $context['filters']['perPage'])) {
                 $page = $context['filters']['page'];
@@ -171,38 +141,8 @@ class CommunityUserRepository
             ])
         ;
 
-        // Sort and Filters
         if (isset($context['filters'])) {
-            // Filters
-            $excludedFilters = ['page', 'perPage', 'order'];
-            foreach ($context['filters'] as $filter => $value) {
-                if (!in_array($filter, $excludedFilters)) {
-                    switch ($filter) {
-                        case 'lastActivityDate':
-                        case 'givenName':
-                        case 'familyName':$query->andWhere('u.'.$filter." like '%".$value."%'");
-
-                            break;
-
-                        default: $query->andWhere('cu.'.$filter." like '%".$value."%'");
-                    }
-                }
-            }
-
-            // Sort
-            if (isset($context['filters']['order'])) {
-                foreach ($context['filters']['order'] as $sort => $order) {
-                    switch ($sort) {
-                        case 'lastActivityDate':
-                        case 'givenName':
-                        case 'familyName':$query->addOrderBy('u.'.$sort, $order);
-
-                            break;
-
-                        default: $query->addOrderBy('cu.'.$sort, $order);
-                    }
-                }
-            }
+            $this->applyFiltersAndSort($query, $context['filters']);
         }
 
         $queryNameGenerator = new QueryNameGenerator();
@@ -265,5 +205,38 @@ class CommunityUserRepository
         $stmt->execute(['user' => $user->getId()]);
 
         return $stmt->fetch();
+    }
+
+    /**
+     * Filters and sorts that match no known field are ignored.
+     */
+    private function applyFiltersAndSort(QueryBuilder $query, array $filters)
+    {
+        foreach ($filters as $filter => $value) {
+            if (in_array($filter, ['page', 'perPage', 'order'], true) || null === $field = $this->getQueryField($filter)) {
+                continue;
+            }
+            $parameter = 'filter'.ucfirst($filter);
+            $query->andWhere($field.' like :'.$parameter)
+                ->setParameter($parameter, RequestValueParser::contains($value))
+            ;
+        }
+
+        if (isset($filters['order']) && is_array($filters['order'])) {
+            foreach ($filters['order'] as $sort => $order) {
+                if (null !== $field = $this->getQueryField($sort)) {
+                    $query->addOrderBy($field, RequestValueParser::direction($order));
+                }
+            }
+        }
+    }
+
+    private function getQueryField(string $name): ?string
+    {
+        if (in_array($name, ['lastActivityDate', 'givenName', 'familyName'], true)) {
+            return 'u.'.$name;
+        }
+
+        return $this->_em->getClassMetadata(CommunityUser::class)->hasField($name) ? 'cu.'.$name : null;
     }
 }

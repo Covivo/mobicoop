@@ -61,8 +61,10 @@ class DelegateAuthenticator extends AbstractGuardAuthenticator
     public function getCredentials(Request $request)
     {
         $decodeRequest = json_decode($request->getContent());
-        if (!isset($decodeRequest->username) || !isset($decodeRequest->username_delegate) || !isset($decodeRequest->password)) {
-            return false;
+        foreach (['username', 'username_delegate', 'password'] as $field) {
+            if (!isset($decodeRequest->{$field}) || !is_string($decodeRequest->{$field}) || '' === $decodeRequest->{$field}) {
+                return null;
+            }
         }
         $credentials['username'] = $decodeRequest->username;
         $credentials['username_delegate'] = $decodeRequest->username_delegate;
@@ -73,7 +75,7 @@ class DelegateAuthenticator extends AbstractGuardAuthenticator
 
     public function getUser($credentials, UserProviderInterface $userProvider)
     {
-        if (null === $credentials) {
+        if (!is_array($credentials)) {
             // Code 401 "Unauthorized"
             return null;
         }

@@ -541,25 +541,12 @@ class ImportManager
         $conn = $this->entityManager->getConnection();
 
         if (($handle = fopen("../public/import/csv/user_id_corresp.csv", "r")) !== false) {
-            $cpt = 0;
-            $query = "";
+            $stmt = $conn->prepare('UPDATE user_import SET user_external_id = :externalId WHERE user_id = :userId');
+            $conn->beginTransaction();
             while (($data = fgetcsv($handle, 1000, ",")) !== false) {
-                $query .= "update user_import set user_external_id =".$data[1]." where user_id = ".$data[0].";";
-                $cpt++;
-                if ($cpt==50) {
-                    $stmt = $conn->prepare($query);
-                    $stmt->execute();
-                    $cpt = 0;
-                    $query = "";
-                }
+                $stmt->execute(['externalId' => $data[1], 'userId' => (int) $data[0]]);
             }
-
-            if ($query!=="") {
-                $stmt = $conn->prepare($query);
-                $stmt->execute();
-                $cpt = 0;
-                $query = "";
-            }
+            $conn->commit();
 
             fclose($handle);
         }

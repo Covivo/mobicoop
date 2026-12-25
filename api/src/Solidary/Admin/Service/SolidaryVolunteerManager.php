@@ -35,6 +35,7 @@ use App\Solidary\Entity\SolidaryUserStructure;
 use App\Solidary\Entity\SolidaryVolunteer;
 use App\Solidary\Repository\SolidaryUserRepository;
 use App\Solidary\Repository\SolidaryUserStructureRepository;
+use App\Upload\Service\PrivateDocumentManager;
 use App\User\Service\PseudonymizationManager;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
@@ -52,7 +53,7 @@ class SolidaryVolunteerManager
     private $authManager;
     private $formatDataManager;
     private $eventDispatcher;
-    private $fileFolder;
+    private $privateDocumentManager;
 
     /**
      * @var SolidaryUser
@@ -74,7 +75,7 @@ class SolidaryVolunteerManager
         AuthManager $authManager,
         FormatDataManager $formatDataManager,
         EventDispatcherInterface $eventDispatcher,
-        string $fileFolder
+        PrivateDocumentManager $privateDocumentManager
     ) {
         $this->entityManager = $entityManager;
         $this->solidaryUserRepository = $solidaryUserRepository;
@@ -82,7 +83,7 @@ class SolidaryVolunteerManager
         $this->authManager = $authManager;
         $this->formatDataManager = $formatDataManager;
         $this->eventDispatcher = $eventDispatcher;
-        $this->fileFolder = $fileFolder;
+        $this->privateDocumentManager = $privateDocumentManager;
     }
 
     /**
@@ -292,7 +293,7 @@ class SolidaryVolunteerManager
                         'file' => $proof->getStructureProof()->isFile(),
                         'value' => $value,
                         'originalName' => $proof->getStructureProof()->isFile() ? $proof->getOriginalName() : null,
-                        'fileName' => $proof->getStructureProof()->isFile() ? $this->fileFolder.rawurlencode($proof->getFileName()) : null,
+                        'fileName' => $proof->getStructureProof()->isFile() ? $this->privateDocumentManager->getUrl(PrivateDocumentManager::SOLIDARY_PROOF, $proof->getFileName()) : null,
                         'fileSize' => $proof->getStructureProof()->isFile() ? $this->formatDataManager->convertFilesize($proof->getSize()) : null,
                     ];
                 }
