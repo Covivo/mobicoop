@@ -24,6 +24,7 @@
 namespace App\Geography\Repository;
 
 use App\Geography\Entity\Address;
+use App\Utility\Service\RequestValueParser;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\EntityRepository;
 use App\Geography\Entity\Territory;
@@ -70,8 +71,8 @@ class AddressRepository
     {
         $query = $this->entityManager->createQuery("
             SELECT a from App\Geography\Entity\Address a
-            where a.name like '%" . $name . "%' and a.user = $userId
-        ");
+            where a.name like :name and a.user = :userId
+        ")->setParameters(['name' => RequestValueParser::contains($name), 'userId' => $userId]);
         
         return $query->getResult()
         ;

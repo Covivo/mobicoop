@@ -1545,10 +1545,16 @@ class PaymentManager
             $this->_checkOptionalValidationDocument($validationDocument);
         }
 
-        $validationDocument = $this->paymentProvider->uploadValidationDocument($validationDocument);
-
-        // We don't store this kind of documents. We remove it.
-        unlink($this->validationDocsPath.''.$validationDocument->getFileName());
+        try {
+            $validationDocument = $this->paymentProvider->uploadValidationDocument($validationDocument);
+        } finally {
+            // We don't store this kind of documents. We remove it.
+            foreach (array_filter([$validationDocument->getFileName(), $validationDocument->getFileName2()]) as $fileName) {
+                if (is_file($this->validationDocsPath.$fileName)) {
+                    unlink($this->validationDocsPath.$fileName);
+                }
+            }
+        }
 
         // We set the date of the validation asked
         $paymentProfile = $paymentProfiles[0];

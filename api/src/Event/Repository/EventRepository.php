@@ -65,7 +65,7 @@ class EventRepository
     {
         $queryString = "
             SELECT e from App\\Event\\Entity\\Event e
-            where (MATCH(e.name) AGAINST('".$name."') > 0) and e.status = ".$status;
+            where (MATCH(e.name) AGAINST(:name) > 0) and e.status = ".$status;
 
         if ($onlyActive) {
             $now = new \DateTime('now');
@@ -73,6 +73,7 @@ class EventRepository
         }
 
         $query = $this->entityManager->createQuery($queryString);
+        $query->setParameter('name', $name);
 
         return $query->getResult();
     }

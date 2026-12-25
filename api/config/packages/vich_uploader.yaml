@@ -36,8 +36,8 @@ vich_uploader:
 
     # mapping for user identity proof
     identityProof:
-      uri_prefix: /upload/users/proofs/
-      upload_destination: "%kernel.project_dir%/public/upload/users/proofs/"
+      uri_prefix: /private-documents/users/proofs/
+      upload_destination: "%private_documents_dir%/users/proofs/"
       namer:
         service: App\Upload\Naming\RestrictedPropertyNamer
         options: { property: "fileName", profile: "document" }
@@ -60,24 +60,24 @@ vich_uploader:
 
     # mapping for solidary proof files
     proof:
-      uri_prefix: /upload/solidary/proofs/
-      upload_destination: "%kernel.project_dir%/public/upload/solidary/proofs/"
+      uri_prefix: /private-documents/solidary/proofs/
+      upload_destination: "%private_documents_dir%/solidary/proofs/"
       namer:
         service: App\Upload\Naming\RestrictedPropertyNamer
         options: { property: "fileName", profile: "document" }
 
     # mapping for payment validation document import files
     validationDocument:
-      uri_prefix: /upload/payment/validation/files/
-      upload_destination: "%kernel.project_dir%/public/upload/payment/validation/files/"
+      uri_prefix: /private-documents/payment/validation/files/
+      upload_destination: "%private_documents_dir%/payment/validation/files/"
       namer:
         service: App\Upload\Naming\RestrictedPropertyNamer
         options: { property: "fileName", profile: "document" }
 
     # mapping for payment validation document import files num 2
     validationDocument2:
-      uri_prefix: /upload/payment/validation/files/
-      upload_destination: "%kernel.project_dir%/public/upload/payment/validation/files/"
+      uri_prefix: /private-documents/payment/validation/files/
+      upload_destination: "%private_documents_dir%/payment/validation/files/"
       namer:
         service: App\Upload\Naming\RestrictedPropertyNamer
         options: { property: "fileName2", profile: "document" }

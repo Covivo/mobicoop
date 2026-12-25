@@ -23,21 +23,25 @@
 
 namespace App\Image\Admin\Controller;
 
+use App\Image\Service\ImageOwnerAccess;
 use Symfony\Component\HttpFoundation\Request;
 use App\Image\Service\ImageManager;
 use App\Image\Entity\Image;
 use App\Upload\Service\UploadedFileChecker;
+use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 
 final class PostImageAction
 {
     private $imageManager;
     private $uploadedFileChecker;
+    private $imageOwnerAccess;
 
-    public function __construct(ImageManager $imageManager, UploadedFileChecker $uploadedFileChecker)
+    public function __construct(ImageManager $imageManager, UploadedFileChecker $uploadedFileChecker, ImageOwnerAccess $imageOwnerAccess)
     {
         $this->imageManager = $imageManager;
         $this->uploadedFileChecker = $uploadedFileChecker;
+        $this->imageOwnerAccess = $imageOwnerAccess;
     }
     
     public function __invoke(Request $request): Image
@@ -92,6 +96,10 @@ final class PostImageAction
 
         // we search the future owner of the image (user ? event ?...)
         if ($owner = $this->imageManager->getOwner($image)) {
+            if (!$this->imageOwnerAccess->canManageImagesOf($owner)) {
+                throw new AccessDeniedHttpException('Images of this item cannot be changed');
+            }
+
             // we associate the owner and the image
             $owner->addImage($image);
             

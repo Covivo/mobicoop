@@ -63,8 +63,8 @@ class RedirectRepository
 
     public function findByUriWithWildCard(string $uri)
     {
-        $query = "SELECT r FROM App\Import\Entity\Redirect r WHERE LOCATE(r.originUri,'".$uri."') = 1";
-        $query = $this->entityManager->createQuery($query);
+        $query = "SELECT r FROM App\Import\Entity\Redirect r WHERE LOCATE(r.originUri, :uri) = 1";
+        $query = $this->entityManager->createQuery($query)->setParameter('uri', $uri);
         return $query->getResult();
     }
 }

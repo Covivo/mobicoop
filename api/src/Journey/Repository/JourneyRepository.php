@@ -108,7 +108,10 @@ class JourneyRepository
 
     public function getAllTo(array $destination, string $operationName, array $context = []): PaginatorInterface
     {
-        $query = $this->repository->createQueryBuilder('j')->where("j.destination in ('".implode("','", $destination)."')");
+        $query = $this->repository->createQueryBuilder('j')
+            ->where('j.destination in (:destinations)')
+            ->setParameter('destinations', $destination)
+        ;
         $queryNameGenerator = new QueryNameGenerator();
 
         foreach ($this->collectionExtensions as $extension) {
@@ -185,17 +188,17 @@ class JourneyRepository
 
         $sql = 'SELECT *,
                 ('.self::HAVERSINE_DISTANCE.' * acos(
-                    cos(radians('.$parameters['from']['latitude'].')) *
+                    cos(radians('.(float) $parameters['from']['latitude'].')) *
                     cos(radians(latitude_origin)) *
-                    cos(radians(longitude_origin) - radians('.$parameters['from']['longitude'].')) +
-                    sin(radians('.$parameters['from']['latitude'].')) *
+                    cos(radians(longitude_origin) - radians('.(float) $parameters['from']['longitude'].')) +
+                    sin(radians('.(float) $parameters['from']['latitude'].')) *
                     sin(radians(latitude_origin))
                 )) AS distance_origin,
                 ('.self::HAVERSINE_DISTANCE.' * acos(
-                    cos(radians('.$parameters['to']['latitude'].')) *
+                    cos(radians('.(float) $parameters['to']['latitude'].')) *
                     cos(radians(latitude_destination)) *
-                    cos(radians(longitude_destination) - radians('.$parameters['to']['longitude'].')) +
-                    sin(radians('.$parameters['to']['latitude'].')) *
+                    cos(radians(longitude_destination) - radians('.(float) $parameters['to']['longitude'].')) +
+                    sin(radians('.(float) $parameters['to']['latitude'].')) *
                     sin(radians(latitude_destination))
                 )) AS distance_destination
             FROM journey ';
@@ -273,22 +276,27 @@ class JourneyRepository
         if (isset($parameters[$way]['now'], $parameters[$way]['maxdate']) && $this->isValidDate($parameters[$way]['mindate']) && $this->isValidDate($parameters[$way]['maxdate'])) {
             $currentWhereClause .= sprintf(
                 'AND "%s" >= from_date AND "%s" >= from_date ',
-                $parameters[$way]['mindate'],
-                $parameters[$way]['maxdate']
+                $this->formatDate($parameters[$way]['mindate']),
+                $this->formatDate($parameters[$way]['maxdate'])
             );
         } elseif (isset($parameters[$way]['mindate']) && $this->isValidDate($parameters[$way]['mindate'])) {
             $currentWhereClause .= sprintf(
                 'AND "%s" >= from_date ',
-                $parameters[$way]['mindate']
+                $this->formatDate($parameters[$way]['mindate'])
             );
         } elseif (isset($parameters[$way]['maxdate']) && $this->isValidDate($parameters[$way]['maxdate'])) {
             $currentWhereClause .= sprintf(
                 'AND "%s" >= from_date ',
-                $parameters[$way]['maxdate']
+                $this->formatDate($parameters[$way]['maxdate'])
             );
         }
 
         return $currentWhereClause;
+    }
+
+    private function formatDate(string $dateString): string
+    {
+        return (new \DateTime($dateString))->format('Y-m-d');
     }
 
     private function isValidDate($dateString)
