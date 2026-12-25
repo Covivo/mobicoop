@@ -24,6 +24,7 @@ namespace App\User\Filter;
 
 use ApiPlatform\Core\Bridge\Doctrine\Orm\Filter\AbstractContextAwareFilter;
 use ApiPlatform\Core\Bridge\Doctrine\Orm\Util\QueryNameGeneratorInterface;
+use App\Utility\Service\RequestValueParser;
 use Doctrine\ORM\QueryBuilder;
 
 /**
@@ -42,21 +43,25 @@ final class ODRangeOriginFilter extends AbstractContextAwareFilter
         if ($property != "origin") {
             return;
         }
-   
+
         // we decode the json we received for get Latitude and Longitude
-        $value = json_decode($value);
+        $value = json_decode(RequestValueParser::text($value));
+        $latitudeParameter = $queryNameGenerator->generateParameterName('latitude');
+        $longitudeParameter = $queryNameGenerator->generateParameterName('longitude');
 
         $rootAlias = $queryBuilder->getRootAliases()[0];
         $queryBuilder
             ->leftJoin(sprintf("%s.proposals", $rootAlias), 'pori')
             ->leftJoin('pori.waypoints', 'wori')
             ->leftJoin('wori.address', 'aori')
-            ->andWhere('pori.private <> 1 AND wori.position = 0 AND acos(sin(aori.latitude * 0.0175) * sin('.$value->lat.' * 0.0175) 
-                + cos(aori.latitude * 0.0175) * cos('.$value->lat.' * 0.0175) *    
-                cos(('.$value->lgt.' * 0.0175) - (aori.longitude * 0.0175))
+            ->andWhere('pori.private <> 1 AND wori.position = 0 AND acos(sin(aori.latitude * 0.0175) * sin(:'.$latitudeParameter.' * 0.0175)
+                + cos(aori.latitude * 0.0175) * cos(:'.$latitudeParameter.' * 0.0175) *
+                cos((:'.$longitudeParameter.' * 0.0175) - (aori.longitude * 0.0175))
             ) * 6371 <= :range')// Origin of proposal;
-            ->setParameter('range', 1);
-    
+            ->setParameter('range', 1)
+            ->setParameter($latitudeParameter, (float) ($value->lat ?? 0))
+            ->setParameter($longitudeParameter, (float) ($value->lgt ?? 0));
+
         /* Uncomment for also set the home adresse in check
         ->leftJoin('u.addresses', 'homeAddress')
             ->orWhere('homeAddress.home=1 AND acos(sin(homeAddress.latitude * 0.0175) * sin(:latitude * 0.0175)

@@ -28,6 +28,7 @@ use App\Solidary\Entity\SolidaryUser;
 use App\Solidary\Exception\SolidaryException;
 use App\Solidary\Service\SolidaryMatcher;
 use App\User\Entity\User;
+use App\Utility\Service\RequestValueParser;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\EntityRepository;
 
@@ -314,11 +315,13 @@ class SolidaryUserRepository
         // Filters
         if (!is_null($filters)) {
             foreach ($filters as $filter => $value) {
+                $parameter = 'filter'.ucfirst($filter);
                 if ('q' !== $filter) {
-                    $query->andWhere('u.'.$filter." like '%".$value."%'");
+                    $query->andWhere('u.'.$filter.' like :'.$parameter);
                 } else {
-                    $query->andWhere("u.givenName like '%".$value."%' or u.familyName like '%".$value."%' or CONCAT(u.givenName,' ',u.familyName) like '%".$value."%'");
+                    $query->andWhere("u.givenName like :{$parameter} or u.familyName like :{$parameter} or CONCAT(u.givenName,' ',u.familyName) like :{$parameter}");
                 }
+                $parameters[$parameter] = RequestValueParser::contains($value);
             }
         }
 

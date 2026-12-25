@@ -25,6 +25,7 @@ namespace App\User\Filter;
 use ApiPlatform\Core\Bridge\Doctrine\Orm\Filter\AbstractContextAwareFilter;
 use ApiPlatform\Core\Bridge\Doctrine\Orm\Util\QueryNameGeneratorInterface;
 use App\User\Entity\User;
+use App\Utility\Service\RequestValueParser;
 use Doctrine\ORM\QueryBuilder;
 
 final class DirectionTerritoryFilter extends AbstractContextAwareFilter
@@ -60,18 +61,7 @@ final class DirectionTerritoryFilter extends AbstractContextAwareFilter
             return;
         }
 
-        // we sanitize the value to be sure it's an int and not an iri
-        if (strrpos($value, '/')) {
-            $value = substr($value, strrpos($value, '/') + 1);
-        }
-
-        // $queryBuilder
-        //     ->leftJoin('u.proposals', 'p')
-        //     ->leftJoin('p.criteria', 'c')
-        //     ->leftJoin('c.directionDriver', 'dd')
-        //     ->leftJoin('c.directionPassenger', 'dp')
-        //     ->join('\App\Geography\Entity\Territory', 'directionTerritory')
-        //     ->andWhere(sprintf('directionTerritory.id = %s AND (ST_INTERSECTS(directionTerritory.geoJsonDetail,dd.geoJsonDetail)=1 OR ST_INTERSECTS(directionTerritory.geoJsonDetail,dp.geoJsonDetail)=1)', $value));
+        $territoryParameter = $queryNameGenerator->generateParameterName('territory');
 
         $queryBuilder
             ->leftJoin('u.proposals', 'p')
@@ -80,7 +70,8 @@ final class DirectionTerritoryFilter extends AbstractContextAwareFilter
             ->leftJoin('c.directionPassenger', 'dp')
             ->leftJoin('dd.territories', 'td')
             ->leftJoin('dp.territories', 'tp')
-            ->andWhere(sprintf('(td.id = %s OR tp.id = %s)', $value, $value))
+            ->andWhere('(td.id = :'.$territoryParameter.' OR tp.id = :'.$territoryParameter.')')
+            ->setParameter($territoryParameter, RequestValueParser::id($value))
             ->andWhere('u.status != :status')
             ->setParameter('status', User::STATUS_PSEUDONYMIZED)
         ;

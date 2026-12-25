@@ -25,6 +25,7 @@ namespace App\User\Filter;
 use ApiPlatform\Core\Bridge\Doctrine\Orm\Filter\AbstractContextAwareFilter;
 use ApiPlatform\Core\Bridge\Doctrine\Orm\Util\QueryNameGeneratorInterface;
 use App\User\Entity\User;
+use App\Utility\Service\RequestValueParser;
 use Doctrine\ORM\QueryBuilder;
 
 final class LoginFilter extends AbstractContextAwareFilter
@@ -59,8 +60,11 @@ final class LoginFilter extends AbstractContextAwareFilter
             return;
         }
 
+        $loginParameter = $queryNameGenerator->generateParameterName('login');
+
         $queryBuilder
-            ->andWhere('u.email = \''.$value.'\'')
+            ->andWhere('u.email = :'.$loginParameter)
+            ->setParameter($loginParameter, RequestValueParser::text($value))
             ->andWhere('u.status != :status')
             ->setParameter('status', User::STATUS_PSEUDONYMIZED)
         ;

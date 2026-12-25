@@ -51,7 +51,7 @@ use Doctrine\ORM\EntityManagerInterface;
 class SolidaryFixturesManager
 {
     private const SOURCE_PROOF_PATH = __DIR__.'/../File/Solidary/Proofs/';
-    private const DESTINATION_PROOF_PATH = __DIR__.'/../../../public/upload/solidary/proofs/';
+    private const DESTINATION_PROOF_PATH = __DIR__.'/../../../var/documents/solidary/proofs/';
 
     private $entityManager;
     private $userManager;
@@ -536,6 +536,9 @@ class SolidaryFixturesManager
             $infos = getimagesize($file);
             $proof->setMimeType($infos['mime']);
             $proof->setSize(filesize($file));
+            if (!is_dir(self::DESTINATION_PROOF_PATH)) {
+                mkdir(self::DESTINATION_PROOF_PATH, 0770, true);
+            }
             if (!copy($file, self::DESTINATION_PROOF_PATH.$proof->getFileName())) {
                 echo 'File copy failed !'.PHP_EOL;
 

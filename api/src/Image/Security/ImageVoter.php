@@ -24,6 +24,7 @@
 namespace App\Image\Security;
 
 use App\Auth\Service\AuthManager;
+use App\Image\Service\ImageOwnerAccess;
 use Symfony\Component\Security\Core\Authorization\Voter\Voter;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 use App\Image\Entity\Image;
@@ -40,10 +41,12 @@ class ImageVoter extends Voter
     const IMAGE_REGENVERSIONS = 'images_regenversions';
 
     private $authManager;
+    private $imageOwnerAccess;
 
-    public function __construct(AuthManager $authManager)
+    public function __construct(AuthManager $authManager, ImageOwnerAccess $imageOwnerAccess)
     {
         $this->authManager = $authManager;
+        $this->imageOwnerAccess = $imageOwnerAccess;
     }
 
     protected function supports($attribute, $subject)
@@ -111,12 +114,12 @@ class ImageVoter extends Voter
 
     private function canUpdateImage(Image $image)
     {
-        return $this->authManager->isAuthorized(self::IMAGE_UPDATE, ['image'=>$image]);
+        return $this->authManager->isAuthorized(self::IMAGE_UPDATE, ['image'=>$image]) && $this->imageOwnerAccess->canManageImage($image);
     }
     
     private function canDeleteImage(Image $image)
     {
-        return $this->authManager->isAuthorized(self::IMAGE_DELETE, ['image'=>$image]);
+        return $this->authManager->isAuthorized(self::IMAGE_DELETE, ['image'=>$image]) && $this->imageOwnerAccess->canManageImage($image);
     }
     
     private function canListImages()

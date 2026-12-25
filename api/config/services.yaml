@@ -4,6 +4,7 @@
 # Put parameters here that don't need to change on each machine where the app is deployed
 # https://symfony.com/doc/current/best_practices/configuration.html#application-related-configuration
 parameters:
+  private_documents_dir: "%kernel.project_dir%/var/documents"
   locale: "fr"
 
 imports:
@@ -1158,7 +1159,7 @@ services:
       $sandBoxMode: "%env(bool:PAYMENT_SANDBOX_MODE)%"
       $defaultCurrency: "%env(string:PAYMENT_DEFAULT_CURRENCY)%"
       $platformName: "%env(string:PAYMENT_PLATFORM_NAME)%"
-      $validationDocsPath: "%env(resolve:PAYMENT_VALIDATION_DOCS_PATH)%"
+      $validationDocsPath: "%private_documents_dir%/payment/validation/files/"
       $baseUri: "%env(string:BASE_URI)%"
       $baseMobileUri: "%env(string:BASE_MOBILE_URI)%"
       $sandBoxReturnUrl: "%env(string:PAYMENT_SANDBOX_RETURN_URL)%"
@@ -1170,7 +1171,7 @@ services:
       $paymentProviderUsesWallet: "%env(bool:PAYMENT_PROVIDER_USES_WALLET)%"
       $securityTokenActive: "%env(bool:PAYMENT_SECURITY_TOKEN_ACTIVE)%"
       $securityToken: "%env(string:PAYMENT_SECURITY_TOKEN)%"
-      $validationDocsPath: "%env(resolve:PAYMENT_VALIDATION_DOCS_PATH)%"
+      $validationDocsPath: "%private_documents_dir%/payment/validation/files/"
       $validationDocsAuthorizedExtensions: "%env(json:VALIDATION_DOC_AUTHORIZED_EXTENTIONS)%"
       $exportPath: "%env(resolve:PAYMENT_EXPORT_PATH)%"
       $defaultCarpoolTimezone: "%env(string:CARPOOL_TIMEZONE)%"
@@ -1320,14 +1321,6 @@ services:
     tags:
       - { name: monolog.logger, channel: solidary }
 
-  App\Solidary\Admin\Service\SolidaryBeneficiaryManager:
-    arguments:
-      $fileFolder: "%env(string:SOLIDARY_FILE_FOLDER)%"
-
-  App\Solidary\Admin\Service\SolidaryVolunteerManager:
-    arguments:
-      $fileFolder: "%env(string:SOLIDARY_FILE_FOLDER)%"
-
   # User
   App\User\Admin\Service\UserManager:
     arguments:
@@ -1346,6 +1339,15 @@ services:
   App\Security\TokenAuthenticator:
     arguments:
       $passwordTokenValidity: "%env(int:PASSWORD_TOKEN_VALIDITY)%"
+
+  App\Upload\Service\PrivateDocumentManager:
+    arguments:
+      $folder: "%private_documents_dir%"
+      $dataUri: "%env(string:DATA_URI)%"
+      $secret: "%env(string:APP_SECRET)%"
+
+  App\Controller\PrivateDocumentController:
+    tags: ["controller.service_arguments"]
 
   App\Upload\Naming\RestrictedPropertyNamer:
     public: true
@@ -1392,8 +1394,7 @@ services:
 
   App\User\Service\IdentityProofManager:
     arguments:
-      $uploadPath: "%kernel.project_dir%/public/upload/users/proofs/"
-      $urlPath: "%env(string:DATA_URI)%users/proofs/"
+      $uploadPath: "%private_documents_dir%/users/proofs/"
 
   App\User\Service\UserManager:
     arguments:

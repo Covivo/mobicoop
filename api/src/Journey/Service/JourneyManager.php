@@ -203,17 +203,17 @@ class JourneyManager
         $conn = $this->entityManager->getConnection();
         $sql = 'SELECT distinct origin as city FROM journey';
         if ($letter) {
-            $sql .= " WHERE origin like '".$letter."%' order by origin asc";
+            $sql .= " WHERE origin like :letter order by origin asc";
         }
         $stmt = $conn->prepare($sql);
-        $stmt->execute();
+        $stmt->execute($letter ? ['letter' => $letter.'%'] : []);
         $origins = $stmt->fetchAll();
         $sql = 'SELECT distinct destination as city FROM journey';
         if ($letter) {
-            $sql .= " WHERE destination like '".$letter."%' order by destination asc";
+            $sql .= " WHERE destination like :letter order by destination asc";
         }
         $stmt = $conn->prepare($sql);
-        $stmt->execute();
+        $stmt->execute($letter ? ['letter' => $letter.'%'] : []);
         $destinations = $stmt->fetchAll();
         $cities = array_merge($origins, $destinations);
         $result = [];
@@ -241,9 +241,9 @@ class JourneyManager
     {
         // first we search the city in the journeys as origin
         $conn = $this->entityManager->getConnection();
-        $sql = "SELECT * FROM journey WHERE LOWER(LEFT(TRIM(origin),1)) like '".strtolower(substr($origin, 0, 1))."'";
+        $sql = "SELECT * FROM journey WHERE LOWER(LEFT(TRIM(origin),1)) like :firstLetter";
         $stmt = $conn->prepare($sql);
-        $stmt->execute();
+        $stmt->execute(['firstLetter' => strtolower(substr($origin, 0, 1))]);
         $journeys = $stmt->fetchAll();
         // maybe we will find more than one city corresponding (accents etc...)
         $cities = [];
@@ -269,9 +269,9 @@ class JourneyManager
     {
         // first we search the city in the journeys as origin
         $conn = $this->entityManager->getConnection();
-        $sql = "SELECT * FROM journey WHERE LOWER(LEFT(TRIM(origin),1)) like '".strtolower(substr($origin, 0, 1))."'";
+        $sql = "SELECT * FROM journey WHERE LOWER(LEFT(TRIM(origin),1)) like :firstLetter";
         $stmt = $conn->prepare($sql);
-        $stmt->execute();
+        $stmt->execute(['firstLetter' => strtolower(substr($origin, 0, 1))]);
         $journeys = $stmt->fetchAll();
         // maybe we will find more than one city corresponding (accents etc...)
         $cities = [];
@@ -299,9 +299,9 @@ class JourneyManager
     {
         // first we search the city in the journeys as destination
         $conn = $this->entityManager->getConnection();
-        $sql = "SELECT * FROM journey WHERE LOWER(LEFT(TRIM(destination),1)) like '".strtolower(substr($destination, 0, 1))."'";
+        $sql = "SELECT * FROM journey WHERE LOWER(LEFT(TRIM(destination),1)) like :firstLetter";
         $stmt = $conn->prepare($sql);
-        $stmt->execute();
+        $stmt->execute(['firstLetter' => strtolower(substr($destination, 0, 1))]);
         $journeys = $stmt->fetchAll();
         // maybe we will find more than one city corresponding (accents etc...)
         $cities = [];
@@ -327,9 +327,9 @@ class JourneyManager
     {
         // first we search the city in the journeys as destination
         $conn = $this->entityManager->getConnection();
-        $sql = "SELECT * FROM journey WHERE LOWER(LEFT(TRIM(destination),1)) like '".strtolower(substr($destination, 0, 1))."'";
+        $sql = "SELECT * FROM journey WHERE LOWER(LEFT(TRIM(destination),1)) like :firstLetter";
         $stmt = $conn->prepare($sql);
-        $stmt->execute();
+        $stmt->execute(['firstLetter' => strtolower(substr($destination, 0, 1))]);
         $journeys = $stmt->fetchAll();
         // maybe we will find more than one city corresponding (accents etc...)
         $cities = [];
@@ -358,13 +358,13 @@ class JourneyManager
     {
         // first we search the city in the journeys as origin and destination
         $conn = $this->entityManager->getConnection();
-        $sql = "SELECT * FROM journey WHERE LOWER(LEFT(TRIM(origin),1)) like '".strtolower(substr($origin, 0, 1))."'";
+        $sql = "SELECT * FROM journey WHERE LOWER(LEFT(TRIM(origin),1)) like :firstLetter";
         $stmt = $conn->prepare($sql);
-        $stmt->execute();
+        $stmt->execute(['firstLetter' => strtolower(substr($origin, 0, 1))]);
         $journeysOrigin = $stmt->fetchAll();
-        $sql = "SELECT * FROM journey WHERE LOWER(LEFT(TRIM(destination),1)) like '".strtolower(substr($destination, 0, 1))."'";
+        $sql = "SELECT * FROM journey WHERE LOWER(LEFT(TRIM(destination),1)) like :firstLetter";
         $stmt = $conn->prepare($sql);
-        $stmt->execute();
+        $stmt->execute(['firstLetter' => strtolower(substr($destination, 0, 1))]);
         $journeysDestination = $stmt->fetchAll();
         // maybe we will find more than one city corresponding (accents etc...)
         $citiesOrigin = [];

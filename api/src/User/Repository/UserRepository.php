@@ -34,6 +34,7 @@ use App\Solidary\Entity\Structure;
 use App\Solidary\Exception\SolidaryException;
 use App\User\Entity\User;
 use App\User\Entity\UserExport;
+use App\Utility\Service\RequestValueParser;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\EntityRepository;
 use Psr\Log\LoggerInterface;
@@ -155,7 +156,9 @@ class UserRepository
         // Filters
         if (!is_null($filters)) {
             foreach ($filters as $filter => $value) {
-                $query->andWhere('u.'.$filter." like '%".$value."%'");
+                $parameter = 'filter'.ucfirst($filter);
+                $query->andWhere('u.'.$filter.' like :'.$parameter);
+                $parameters[$parameter] = RequestValueParser::contains($value);
             }
         }
 
@@ -405,18 +408,19 @@ class UserRepository
 
         if (!empty($restrictionTerritoryIds)) {
             $query .= '
-            INNER JOIN address_territory at2 ON ha.id = at2.address_id AND at2.territory_id IN ('.join(',', $restrictionTerritoryIds).')
+            INNER JOIN address_territory at2 ON ha.id = at2.address_id AND at2.territory_id IN ('.join(',', RequestValueParser::ids($restrictionTerritoryIds)).')
             ';
         } elseif (array_key_exists('homeAddressTerritory', $filters)) {
             $query .= '
-                INNER JOIN address_territory at2 ON ha.id = at2.address_id AND at2.territory_id IN ('.join(',', $filters['homeAddressTerritory']).')
+                INNER JOIN address_territory at2 ON ha.id = at2.address_id AND at2.territory_id IN ('.join(',', RequestValueParser::ids($filters['homeAddressTerritory'])).')
             ';
         }
 
         foreach ($filters as $filter => $value) {
             switch ($filter) {
                 case 'community':
-                    $query .= "INNER JOIN community_user cu ON u.id = cu.user_id AND cu.community_id = {$value}
+                    $communityId = RequestValueParser::id($value);
+                    $query .= "INNER JOIN community_user cu ON u.id = cu.user_id AND cu.community_id = {$communityId}
                     ";
 
                     break;
@@ -549,7 +553,7 @@ class UserRepository
         }
 
         if (is_array($selected) && count($selected) > 0) {
-            $query .= " AND u.id in ('".implode("','", $selected)."')";
+            $query .= " AND u.id in ('".implode("','", RequestValueParser::ids($selected))."')";
         }
 
         $stmt = $this->entityManager->getConnection()->prepare($query);

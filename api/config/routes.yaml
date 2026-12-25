@@ -23,3 +23,8 @@ gesdinet_jwt_refresh_token:
 notification_deplay_email_content:
   path: /test/emails/display_content
   controller: App\Controller\EmailTestController::displayEmailContent
+
+private_document:
+  path: /private-documents/{type}/{fileName}
+  controller: App\Controller\PrivateDocumentController::show
+  methods: [GET]

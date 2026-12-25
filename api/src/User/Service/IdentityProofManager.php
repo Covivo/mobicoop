@@ -23,6 +23,7 @@
 
 namespace App\User\Service;
 
+use App\Upload\Service\PrivateDocumentManager;
 use App\Upload\Service\UploadedFileChecker;
 use App\User\Entity\IdentityProof;
 use App\User\Entity\User;
@@ -41,7 +42,7 @@ class IdentityProofManager
     private $entityManager;
     private $eventDispatcher;
     private $uploadPath;
-    private $urlPath;
+    private $privateDocumentManager;
     private $uploadedFileChecker;
 
     public function __construct(
@@ -50,7 +51,7 @@ class IdentityProofManager
         EntityManagerInterface $entityManager,
         EventDispatcherInterface $eventDispatcher,
         string $uploadPath,
-        string $urlPath,
+        PrivateDocumentManager $privateDocumentManager,
         UploadedFileChecker $uploadedFileChecker
     ) {
         $this->admin = $security->getUser();
@@ -58,7 +59,7 @@ class IdentityProofManager
         $this->entityManager = $entityManager;
         $this->eventDispatcher = $eventDispatcher;
         $this->uploadPath = $uploadPath;
-        $this->urlPath = $urlPath;
+        $this->privateDocumentManager = $privateDocumentManager;
         $this->uploadedFileChecker = $uploadedFileChecker;
     }
 
@@ -126,7 +127,7 @@ class IdentityProofManager
     public function getFileUrl(IdentityProof $identityProof)
     {
         if (IdentityProof::STATUS_PENDING == $identityProof->getStatus()) {
-            return $this->urlPath.rawurlencode($identityProof->getFileName());
+            return $this->privateDocumentManager->getUrl(PrivateDocumentManager::IDENTITY_PROOF, $identityProof->getFileName());
         }
 
         return null;
@@ -135,7 +136,7 @@ class IdentityProofManager
     public function getFileUrlFromArray(array $identityProof)
     {
         if (IdentityProof::STATUS_PENDING == $identityProof['status']) {
-            return $this->urlPath.rawurlencode($identityProof['fileName']);
+            return $this->privateDocumentManager->getUrl(PrivateDocumentManager::IDENTITY_PROOF, $identityProof['fileName']);
         }
 
         return null;

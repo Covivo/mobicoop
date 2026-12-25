@@ -26,6 +26,7 @@ namespace App\User\Filter;
 use ApiPlatform\Core\Bridge\Doctrine\Orm\Filter\AbstractContextAwareFilter;
 use ApiPlatform\Core\Bridge\Doctrine\Orm\Util\QueryNameGeneratorInterface;
 use App\User\Entity\User;
+use App\Utility\Service\RequestValueParser;
 use Doctrine\ORM\QueryBuilder;
 
 final class HomeAddressTerritoryFilter extends AbstractContextAwareFilter
@@ -73,15 +74,13 @@ final class HomeAddressTerritoryFilter extends AbstractContextAwareFilter
                 ->setParameter('value', $value)
             ;
         } else {
-            // we sanitize the value to be sure it's an int and not an iri
-            if (strrpos($value, '/')) {
-                $value = substr($value, strrpos($value, '/') + 1);
-            }
+            $territoryParameter = $queryNameGenerator->generateParameterName('territory');
 
             $queryBuilder
                 ->leftJoin($rootAlias.'.addresses', 'homeAddress')
                 ->leftJoin('homeAddress.territories', 't')
-                ->andWhere(sprintf('t.id = %s AND homeAddress.home=1', $value))
+                ->andWhere('t.id = :'.$territoryParameter.' AND homeAddress.home=1')
+                ->setParameter($territoryParameter, RequestValueParser::id($value))
                 ->andWhere($rootAlias.'.status != :status')
                 ->setParameter('status', User::STATUS_PSEUDONYMIZED)
             ;
