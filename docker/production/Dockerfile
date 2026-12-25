@@ -50,6 +50,8 @@ RUN set -eux; \
   a2enmod rewrite headers remoteip; \
   a2dissite 000-default; \
   a2disconf serve-cgi-bin other-vhosts-access-log; \
+  a2dismod -f status autoindex; \
+  rm /etc/apache2/mods-enabled/alias.conf; \
   mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
 COPY mobicoop-platform/docker/production/php.ini /usr/local/etc/php/conf.d/instance.ini
 COPY mobicoop-platform/docker/production/apache.conf /etc/apache2/sites-enabled/instance.conf
