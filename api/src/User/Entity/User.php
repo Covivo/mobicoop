@@ -315,6 +315,7 @@ use Symfony\Component\Validator\Constraints as Assert;
  *              "normalization_context"={"groups"={"readUser","readUserAdmin"}},
  *              "method"="GET",
  *              "path"="/users/accesFromAdminReact",
+ *              "security"="is_granted('admin_user_list',object)",
  *              "swagger_context" = {
  *                  "tags"={"Users"}
  *              }
@@ -1306,7 +1307,7 @@ class User implements UserInterface, EquatableInterface
      *
      * @ORM\OneToMany(targetEntity="\App\Auth\Entity\UserAuthAssignment", mappedBy="user", cascade={"persist"})
      *
-     * @Groups({"readUser","write"})
+     * @Groups({"readUser"})
      *
      * @MaxDepth(1)
      */

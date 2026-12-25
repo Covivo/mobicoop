@@ -28,6 +28,7 @@ use App\Action\Repository\ActionRepository;
 use App\Image\Entity\Image;
 use App\Image\Service\ImageManager;
 use App\TranslatorTrait;
+use App\Upload\Service\UploadedFileChecker;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\HttpFoundation\Request;
@@ -40,13 +41,15 @@ final class CreateImageAction
     private $logger;
     private $actionRepository;
     private $eventDispatcher;
+    private $uploadedFileChecker;
 
-    public function __construct(ImageManager $imageManager, LoggerInterface $logger, ActionRepository $actionRepository, EventDispatcherInterface $eventDispatcher)
+    public function __construct(ImageManager $imageManager, LoggerInterface $logger, ActionRepository $actionRepository, EventDispatcherInterface $eventDispatcher, UploadedFileChecker $uploadedFileChecker)
     {
         $this->imageManager = $imageManager;
         $this->logger = $logger;
         $this->actionRepository = $actionRepository;
         $this->eventDispatcher = $eventDispatcher;
+        $this->uploadedFileChecker = $uploadedFileChecker;
     }
 
     public function __invoke(Request $request): Image
@@ -55,6 +58,10 @@ final class CreateImageAction
             throw new \InvalidArgumentException($this->translator->trans('Bad request'));
         }
         $image = new Image();
+
+        foreach ($request->files->all() as $file) {
+            $this->uploadedFileChecker->check($file, UploadedFileChecker::PROFILE_IMAGE);
+        }
 
         // check if file is present
         if ($request->files->get('userFile') && $request->request->get('userId')) {

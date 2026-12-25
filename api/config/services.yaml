@@ -1339,15 +1339,16 @@ services:
       $rzpPassword: "%env(string:RZP_API_PASSWORD)%"
       $userDelegateEmailBase: "%env(string:USER_DELEGATE_EMAIL_BASE)%"
 
-  App\User\Admin\Service\KibanaLoginManager:
-    arguments:
-      $loginsAdmin: "%env(json:KIBANA_LOGINS_ADMIN)%"
-      $loginsCommunityManager: "%env(json:KIBANA_LOGINS_COMMUNITY_MANAGER)%"
-      $loginsSolidaryOperator: "%env(json:KIBANA_LOGINS_SOLIDARY_OPERATOR)%"
-
   App\Solidary\Service\SolidaryNotificationManager:
     arguments:
       $timeBeforeDeadline: "%env(int:SOLIDARY_SMS_TIME_BEFORE_DEADLINE)%"
+
+  App\Security\TokenAuthenticator:
+    arguments:
+      $passwordTokenValidity: "%env(int:PASSWORD_TOKEN_VALIDITY)%"
+
+  App\Upload\Naming\RestrictedPropertyNamer:
+    public: true
 
   App\User\Controller\:
     resource: "../src/User/Controller"

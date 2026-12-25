@@ -26,20 +26,27 @@ namespace App\Image\Admin\Controller;
 use Symfony\Component\HttpFoundation\Request;
 use App\Image\Service\ImageManager;
 use App\Image\Entity\Image;
+use App\Upload\Service\UploadedFileChecker;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 
 final class PostImageAction
 {
     private $imageManager;
-    
-    public function __construct(ImageManager $imageManager)
+    private $uploadedFileChecker;
+
+    public function __construct(ImageManager $imageManager, UploadedFileChecker $uploadedFileChecker)
     {
         $this->imageManager = $imageManager;
+        $this->uploadedFileChecker = $uploadedFileChecker;
     }
     
     public function __invoke(Request $request): Image
     {
         $image = new Image();
+
+        foreach ($request->files->all() as $file) {
+            $this->uploadedFileChecker->check($file, UploadedFileChecker::PROFILE_IMAGE);
+        }
 
         // check if file is present
         if ($request->files->get('userFile') && $request->request->get('userId')) {
