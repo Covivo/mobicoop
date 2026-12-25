@@ -23,6 +23,8 @@
 
 namespace App\Upload\Service;
 
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
+
 /**
  * Gives access to the documents kept out of the public folder, through signed links that expire.
  * A link is only handed out in a response whose access is already controlled.
@@ -32,7 +34,7 @@ class PrivateDocumentManager
     public const IDENTITY_PROOF = 'identity-proof';
     public const SOLIDARY_PROOF = 'solidary-proof';
 
-    public const PATH = '/private-documents/';
+    public const ROUTE = 'private_document';
     public const LINK_VALIDITY = 3600;
 
     private const FOLDERS = [
@@ -41,31 +43,35 @@ class PrivateDocumentManager
     ];
 
     private $folder;
-    private $baseUrl;
+    private $urlGenerator;
     private $secret;
 
     /**
-     * @param string $folder  Folder of the private documents
-     * @param string $dataUri Public URL of the uploaded files, a direct child of the API root URL
+     * @param string $folder Folder of the private documents
      */
-    public function __construct(string $folder, string $dataUri, string $secret)
+    public function __construct(string $folder, UrlGeneratorInterface $urlGenerator, string $secret)
     {
         $this->folder = rtrim($folder, '/').'/';
-        $this->baseUrl = dirname($dataUri);
+        $this->urlGenerator = $urlGenerator;
         $this->secret = $secret;
     }
 
+    /**
+     * @return null|string A temporary link on the API that receives the current request
+     */
     public function getUrl(string $type, ?string $fileName): ?string
     {
-        if (is_null($fileName) || '' === $fileName) {
+        if (is_null($fileName) || '' === $fileName || $fileName !== basename($fileName)) {
             return null;
         }
         $expires = time() + self::LINK_VALIDITY;
 
-        return $this->baseUrl.self::PATH.$type.'/'.rawurlencode($fileName).'?'.http_build_query([
+        return $this->urlGenerator->generate(self::ROUTE, [
+            'type' => $type,
+            'fileName' => $fileName,
             'expires' => $expires,
             'signature' => $this->sign($type, $fileName, $expires),
-        ]);
+        ], UrlGeneratorInterface::ABSOLUTE_URL);
     }
 
     /**

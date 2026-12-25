@@ -27,6 +27,10 @@ use App\Controller\PrivateDocumentController;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Symfony\Component\Routing\Generator\UrlGenerator;
+use Symfony\Component\Routing\RequestContext;
+use Symfony\Component\Routing\Route;
+use Symfony\Component\Routing\RouteCollection;
 
 /**
  * @internal
@@ -46,7 +50,7 @@ class PrivateDocumentManagerTest extends TestCase
         mkdir($this->folder.'/users/proofs', 0700, true);
         file_put_contents($this->folder.'/users/proofs/'.self::NAME, 'content');
         file_put_contents($this->folder.'/users/secret.txt', 'secret');
-        $this->manager = new PrivateDocumentManager($this->folder, 'https://api.example.com/upload/', 'secret');
+        $this->manager = new PrivateDocumentManager($this->folder, $this->urlGenerator('api.example.com'), 'secret');
     }
 
     protected function tearDown(): void
@@ -56,6 +60,14 @@ class PrivateDocumentManagerTest extends TestCase
         rmdir($this->folder.'/users/proofs');
         rmdir($this->folder.'/users');
         rmdir($this->folder);
+    }
+
+    public function testTheLinkTargetsTheApiThatReceivesTheRequest()
+    {
+        $this->assertStringStartsWith(
+            'https://api.example.com/private-documents/identity-proof/12-1700000000%20%C3%A9.pdf?',
+            $this->manager->getUrl(PrivateDocumentManager::IDENTITY_PROOF, self::NAME)
+        );
     }
 
     public function testASignedLinkGivesTheDocument()
@@ -95,13 +107,23 @@ class PrivateDocumentManagerTest extends TestCase
 
     public function testASignedLinkCannotLeaveTheFolderNorOutliveItsDate()
     {
-        parse_str(parse_url($this->manager->getUrl(PrivateDocumentManager::IDENTITY_PROOF, '../secret.txt'), PHP_URL_QUERY), $query);
-        $this->assertNull($this->manager->getPath(PrivateDocumentManager::IDENTITY_PROOF, '../secret.txt', (int) $query['expires'], $query['signature']));
+        $this->assertNull($this->manager->getUrl(PrivateDocumentManager::IDENTITY_PROOF, '../secret.txt'));
+        $valid = time() + 60;
+        $signature = hash_hmac('sha256', json_encode(['private-document', PrivateDocumentManager::IDENTITY_PROOF, '../secret.txt', $valid]), 'secret');
+        $this->assertNull($this->manager->getPath(PrivateDocumentManager::IDENTITY_PROOF, '../secret.txt', $valid, $signature));
 
         $expired = time() - 10;
         $signature = hash_hmac('sha256', json_encode(['private-document', PrivateDocumentManager::IDENTITY_PROOF, self::NAME, $expired]), 'secret');
         $this->assertNull($this->manager->getPath(PrivateDocumentManager::IDENTITY_PROOF, self::NAME, $expired, $signature));
         $this->assertNull($this->manager->getUrl(PrivateDocumentManager::IDENTITY_PROOF, null));
+    }
+
+    private function urlGenerator(string $host): UrlGenerator
+    {
+        $routes = new RouteCollection();
+        $routes->add(PrivateDocumentManager::ROUTE, new Route('/private-documents/{type}/{fileName}'));
+
+        return new UrlGenerator($routes, new RequestContext('', 'GET', $host, 'https'));
     }
 
     private function link(): array
