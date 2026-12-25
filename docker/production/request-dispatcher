@@ -1,0 +1,80 @@
+#!/usr/bin/env php
+<?php
+
+/**
+ * Requests every route listed in a JSON file {key: url} and replaces the content of the file by {key: paths}.
+ * A route that can't be computed is left out.
+ *
+ * Usage: request-dispatcher -f <file> [--nb <maximum number of parallel requests>]
+ */
+const REQUEST_TIMEOUT = 30;
+
+$file = null;
+$parallelRequests = 30;
+for ($i = 1; $i < $argc; ++$i) {
+    if (in_array($argv[$i], ['-f', '--file'])) {
+        $file = $argv[++$i] ?? null;
+    } elseif (in_array($argv[$i], ['-n', '--nb'])) {
+        $parallelRequests = max(1, (int) ($argv[++$i] ?? $parallelRequests));
+    }
+}
+
+$urls = $file && is_file($file) ? json_decode(file_get_contents($file), true) : null;
+if (!is_array($urls)) {
+    fwrite(STDERR, "A readable JSON file of urls is required\n");
+
+    exit(1);
+}
+
+$output = fopen($file.'.tmp', 'w');
+fwrite($output, '{');
+$separator = '';
+$multi = curl_multi_init();
+$keys = [];
+
+$startNext = function () use (&$urls, &$keys, $multi) {
+    $key = key($urls);
+    if (null === $key) {
+        return;
+    }
+    $handle = curl_init($urls[$key]);
+    unset($urls[$key]);
+    curl_setopt_array($handle, [
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_TIMEOUT => REQUEST_TIMEOUT,
+        CURLOPT_PROTOCOLS => CURLPROTO_HTTP | CURLPROTO_HTTPS,
+    ]);
+    $keys[(int) $handle] = $key;
+    curl_multi_add_handle($multi, $handle);
+};
+
+for ($i = 0; $i < $parallelRequests; ++$i) {
+    $startNext();
+}
+
+while ($keys) {
+    curl_multi_exec($multi, $running);
+    while ($done = curl_multi_info_read($multi)) {
+        $handle = $done['handle'];
+        $key = $keys[(int) $handle];
+        unset($keys[(int) $handle]);
+        $status = curl_getinfo($handle, CURLINFO_RESPONSE_CODE);
+        $body = json_decode((string) curl_multi_getcontent($handle), true);
+        if (200 === $status && isset($body['paths'])) {
+            fwrite($output, $separator.json_encode((string) $key).':'.json_encode($body['paths']));
+            $separator = ',';
+        } else {
+            fwrite(STDERR, "Route {$key} failed with status {$status}\n");
+        }
+        curl_multi_remove_handle($multi, $handle);
+        curl_close($handle);
+        $startNext();
+    }
+    if ($keys && curl_multi_select($multi, 1) < 0) {
+        usleep(1000);
+    }
+}
+
+fwrite($output, '}');
+fclose($output);
+rename($file.'.tmp', $file);

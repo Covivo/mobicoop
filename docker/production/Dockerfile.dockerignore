@@ -1,0 +1,7 @@
+**/.git
+**/.env.local
+**/.env.*.local
+**/node_modules
+**/vendor
+**/var
+**/id_rsa
