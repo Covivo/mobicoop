@@ -28,6 +28,7 @@ use ApiPlatform\Core\Bridge\Doctrine\Orm\Util\QueryNameGenerator;
 use ApiPlatform\Core\DataProvider\PaginatorInterface;
 use App\RelayPoint\Entity\RelayPoint;
 use App\User\Entity\User;
+use App\Utility\Service\RequestValueParser;
 use Doctrine\Common\Persistence\ManagerRegistry;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\EntityRepository;
@@ -73,15 +74,18 @@ class RelayPointRepository
      */
     public function findByNameAndStatus(string $name, int $status)
     {
-        $words = explode(' ', $name);
-        $searchString = "rp.name like '%".implode("%' and rp.name like '%", $words)."%'";
-        $queryString = '
-            SELECT rp from App\\RelayPoint\\Entity\\RelayPoint rp
-            where '.$searchString.' and rp.status = '.$status;
+        $query = $this->repository->createQueryBuilder('rp')
+            ->where('rp.status = :status')
+            ->setParameter('status', $status)
+        ;
 
-        $query = $this->entityManager->createQuery($queryString);
+        foreach (explode(' ', $name) as $index => $word) {
+            $query->andWhere('rp.name like :word'.$index)
+                ->setParameter('word'.$index, RequestValueParser::contains($word))
+            ;
+        }
 
-        return $query->getResult();
+        return $query->getQuery()->getResult();
     }
 
     public function findByParams(string $search, array $params)
@@ -92,9 +96,10 @@ class RelayPointRepository
             switch ($key) {
                 case 'name':
                     if (true === $value) {
-                        $searchString = "(MATCH(rp.name) AGAINST('".$search."') > 0)";
+                        $searchString = "(MATCH(rp.name) AGAINST(:search) > 0)";
                         $query
                             ->orWhere($searchString)
+                            ->setParameter('search', $search)
                         ;
                     }
 
@@ -102,10 +107,11 @@ class RelayPointRepository
 
                 case 'addressLocality':
                     if (true === $value) {
-                        $searchLocality = "(MATCH(a.addressLocality) AGAINST('".$search."') > 0)";
+                        $searchLocality = "(MATCH(a.addressLocality) AGAINST(:search) > 0)";
                         $query
                             ->leftJoin('rp.address', 'a')
                             ->orwhere($searchLocality)
+                            ->setParameter('search', $search)
                         ;
                     }
 

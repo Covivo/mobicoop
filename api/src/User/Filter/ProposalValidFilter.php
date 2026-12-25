@@ -25,6 +25,7 @@ namespace App\User\Filter;
 use ApiPlatform\Core\Bridge\Doctrine\Orm\Filter\AbstractContextAwareFilter;
 use ApiPlatform\Core\Bridge\Doctrine\Orm\Util\QueryNameGeneratorInterface;
 use App\Carpool\Entity\Proposal;
+use App\Utility\Service\RequestValueParser;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\EntityRepository;
 use Doctrine\ORM\QueryBuilder;
@@ -76,6 +77,7 @@ final class ProposalValidFilter extends AbstractContextAwareFilter
             return;
         }
         // we sanitize the value to be sure it's an int and not an iri
+        $value = RequestValueParser::text($value);
         if (strrpos($value, '/')) {
             $value = substr($value, strrpos($value, '/') + 1);
         }
@@ -89,10 +91,13 @@ final class ProposalValidFilter extends AbstractContextAwareFilter
         ;
         $mergedUsersWithALeastOneProposal = call_user_func_array('array_merge', $usersWithALeastOneProposal);
 
+        $dateParameter = $queryNameGenerator->generateParameterName('validUntil');
+
         $queryBuilder
             ->leftJoin('u.proposals', 'p2')
             ->leftJoin('p2.criteria', 'c')
-            ->andWhere("COALESCE(c.toDate,c.fromDate) <= '{$value}' OR ".$queryBuilder->expr()->notIn('u.id', $mergedUsersWithALeastOneProposal))
+            ->andWhere("COALESCE(c.toDate,c.fromDate) <= :{$dateParameter} OR ".$queryBuilder->expr()->notIn('u.id', $mergedUsersWithALeastOneProposal))
+            ->setParameter($dateParameter, RequestValueParser::text($value))
         ;
     }
 }

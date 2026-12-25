@@ -24,6 +24,7 @@ namespace App\User\Filter;
 
 use ApiPlatform\Core\Bridge\Doctrine\Orm\Filter\AbstractContextAwareFilter;
 use ApiPlatform\Core\Bridge\Doctrine\Orm\Util\QueryNameGeneratorInterface;
+use App\Utility\Service\RequestValueParser;
 use Doctrine\ORM\QueryBuilder;
 
 /**
@@ -39,15 +40,13 @@ final class IsInCommunityFilter extends AbstractContextAwareFilter
         if ($property != "communitiesExclude") {
             return;
         }
-        // we sanitize the value to be sure it's an int and not an iri
-        if (strrpos($value, '/')) {
-            $value = substr($value, strrpos($value, '/') + 1);
-        }
+        $communityParameter = $queryNameGenerator->generateParameterName('excludedCommunity');
 
         $rootAlias = $queryBuilder->getRootAliases()[0];
         $queryBuilder
             ->leftJoin(sprintf("%s.communityUsers", $rootAlias), 'c')
-            ->andWhere(sprintf('(c.id != %s)', $value));
+            ->andWhere('c.id != :'.$communityParameter)
+            ->setParameter($communityParameter, RequestValueParser::id($value));
     }
 
     // This function is only used to hook in documentation generators (supported by Swagger and Hydra)

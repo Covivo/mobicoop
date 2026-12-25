@@ -24,6 +24,7 @@ namespace App\User\Filter;
 
 use ApiPlatform\Core\Bridge\Doctrine\Orm\Filter\AbstractContextAwareFilter;
 use ApiPlatform\Core\Bridge\Doctrine\Orm\Util\QueryNameGeneratorInterface;
+use App\Utility\Service\RequestValueParser;
 use Doctrine\ORM\QueryBuilder;
 
 final class ODTerritoryFilter extends AbstractContextAwareFilter
@@ -34,24 +35,15 @@ final class ODTerritoryFilter extends AbstractContextAwareFilter
             return;
         }
 
-        // we sanitize the value to be sure it's an int and not an iri
-        if (strrpos($value, '/')) {
-            $value = substr($value, strrpos($value, '/') + 1);
-        }
+        $territoryParameter = $queryNameGenerator->generateParameterName('territory');
         
-        // $queryBuilder
-        // ->leftJoin('u.proposals', 'p')
-        // ->leftJoin('p.waypoints', 'w')
-        // ->leftJoin('w.address', 'a')
-        // ->join('\App\Geography\Entity\Territory', 'oDTerritory')
-        // ->andWhere(sprintf('(oDTerritory.id = %s AND (w.position=0 OR w.destination=true) AND (ST_INTERSECTS(oDTerritory.geoJsonDetail,a.geoJson)=1))', $value));
-
         $queryBuilder
             ->leftJoin('u.proposals', 'p')
             ->leftJoin('p.waypoints', 'w')
             ->leftJoin('w.address', 'a')
             ->leftJoin('a.territories', 'ta')
-            ->andWhere(sprintf('(ta.id = %s AND p.private <> 1 AND (w.position=0 OR w.destination=1))', $value));
+            ->andWhere('(ta.id = :'.$territoryParameter.' AND p.private <> 1 AND (w.position=0 OR w.destination=1))')
+            ->setParameter($territoryParameter, RequestValueParser::id($value));
     }
 
     // This function is only used to hook in documentation generators (supported by Swagger and Hydra)

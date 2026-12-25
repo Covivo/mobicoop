@@ -30,6 +30,7 @@ use App\Auth\Service\AuthManager as ServiceAuthManager;
 use App\Geography\Entity\Territory;
 use App\User\Entity\User;
 use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 
 /**
  * Auth manager service in administration context.
@@ -104,6 +105,26 @@ class AuthManager
         }
 
         return $rolesGranted;
+    }
+
+    /**
+     * Check that the current user may give all these roles to a user.
+     * The default role and the roles the user already has are always accepted.
+     *
+     * @param array $roleIds     The ids of the roles to give
+     * @param array $heldRoleIds The ids of the roles the user already has
+     *
+     * @throws AccessDeniedHttpException if at least one role can't be given
+     */
+    public function checkGrantable(array $roleIds, array $heldRoleIds = []): void
+    {
+        $allowed = array_map('intval', array_merge($this->getGrantable(), $heldRoleIds, [User::ROLE_DEFAULT]));
+
+        foreach ($roleIds as $roleId) {
+            if (!is_numeric($roleId) || !in_array((int) $roleId, $allowed, true)) {
+                throw new AccessDeniedHttpException('Role not grantable');
+            }
+        }
     }
 
     /**

@@ -59,8 +59,11 @@ final class EmailTokenFilter extends AbstractContextAwareFilter
             return;
         }
 
+        $tokenParameter = $queryNameGenerator->generateParameterName('emailToken');
+
         $queryBuilder
-            ->andWhere('u.emailToken = \''.$value.'\'')
+            ->andWhere('u.emailToken = :'.$tokenParameter)
+            ->setParameter($tokenParameter, is_string($value) ? $value : '')
             ->andWhere('u.status != :status')
             ->setParameter('status', User::STATUS_PSEUDONYMIZED)
         ;

@@ -175,6 +175,12 @@ security:
             stateless: true
             anonymous: true
 
+        # firewall for private documents (access is granted by the signature of the link)
+        privateDocuments:
+            pattern:  ^/private-documents/
+            stateless: true
+            anonymous: true
+
         # firewall for dev (profiler)
         dev:
             pattern: ^/(_(profiler|wdt)|css|js)/
@@ -208,6 +214,7 @@ security:
         - { path: ^/monitor/check_proofs, roles: IS_AUTHENTICATED_ANONYMOUSLY, methods: [GET] }
         - { path: ^/monitor/check_notification_abuses, roles: IS_AUTHENTICATED_ANONYMOUSLY, methods: [GET] }
         - { path: ^/territories/gratuity_active, roles: IS_AUTHENTICATED_ANONYMOUSLY, methods: [GET] }
+        - { path: ^/private-documents/, roles: IS_AUTHENTICATED_ANONYMOUSLY, methods: [GET] }
         - { path: ^/, roles: IS_AUTHENTICATED_FULLY }
 
 

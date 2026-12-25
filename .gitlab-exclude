@@ -17,6 +17,7 @@
 /api/translations_client/
 /api/var/log/
 /api/var/cache/
+/api/var/documents/
 + /api/public/upload/icons/address-any.svg
 + /api/public/upload/icons/address-personal.svg
 + /api/public/upload/icons/community.svg
