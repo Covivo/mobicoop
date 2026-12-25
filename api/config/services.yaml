@@ -1343,7 +1343,6 @@ services:
   App\Upload\Service\PrivateDocumentManager:
     arguments:
       $folder: "%private_documents_dir%"
-      $dataUri: "%env(string:DATA_URI)%"
       $secret: "%env(string:APP_SECRET)%"
 
   App\Controller\PrivateDocumentController:
