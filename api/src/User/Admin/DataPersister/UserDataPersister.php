@@ -23,6 +23,7 @@
 namespace App\User\Admin\DataPersister;
 
 use ApiPlatform\Core\DataPersister\ContextAwareDataPersisterInterface;
+use App\Auth\ServiceAdmin\AuthManager;
 use App\User\Admin\Service\UserManager;
 use App\User\Entity\User;
 use Symfony\Component\HttpFoundation\RequestStack;
@@ -34,11 +35,13 @@ final class UserDataPersister implements ContextAwareDataPersisterInterface
 {
     private $request;
     private $userManager;
+    private $authManager;
 
-    public function __construct(RequestStack $requestStack, UserManager $userManager)
+    public function __construct(RequestStack $requestStack, UserManager $userManager, AuthManager $authManager)
     {
         $this->request = $requestStack->getCurrentRequest();
         $this->userManager = $userManager;
+        $this->authManager = $authManager;
     }
 
     public function supports($data, array $context = []): bool
@@ -68,10 +71,15 @@ final class UserDataPersister implements ContextAwareDataPersisterInterface
     public function persist($data, array $context = [])
     {
         if (isset($context['collection_operation_name']) && 'ADMIN_post' == $context['collection_operation_name']) {
+            $this->authManager->checkGrantable($this->getRoleIds($data->getRolesTerritory()));
             $data = $this->userManager->addUser($data);
         } elseif (isset($context['item_operation_name']) && 'ADMIN_patch' == $context['item_operation_name']) {
             // for a patch operation, we update only some fields, we pass them to the method for further checkings
-            $data = $this->userManager->patchUser($data, json_decode($this->request->getContent(), true));
+            $fields = json_decode($this->request->getContent(), true);
+            if (isset($fields['rolesTerritory'])) {
+                $this->authManager->checkGrantable($this->getRoleIds($fields['rolesTerritory']), $this->getHeldRoleIds($data));
+            }
+            $data = $this->userManager->patchUser($data, $fields);
         }
 
         return $data;
@@ -82,5 +90,19 @@ final class UserDataPersister implements ContextAwareDataPersisterInterface
         if (isset($context['item_operation_name']) && 'ADMIN_delete' == $context['item_operation_name']) {
             return $this->userManager->deleteUser($data);
         }
+    }
+
+    private function getRoleIds(?array $rolesTerritory): array
+    {
+        return array_map(function ($roleTerritory) {
+            return $roleTerritory['role'] ?? null;
+        }, $rolesTerritory ?? []);
+    }
+
+    private function getHeldRoleIds(User $user): array
+    {
+        return array_map(function ($userAuthAssignment) {
+            return $userAuthAssignment->getAuthItem()->getId();
+        }, $user->getUserAuthAssignments());
     }
 }

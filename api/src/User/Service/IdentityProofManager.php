@@ -23,6 +23,7 @@
 
 namespace App\User\Service;
 
+use App\Upload\Service\UploadedFileChecker;
 use App\User\Entity\IdentityProof;
 use App\User\Entity\User;
 use App\User\Event\IdentityProofModeratedEvent;
@@ -41,6 +42,7 @@ class IdentityProofManager
     private $eventDispatcher;
     private $uploadPath;
     private $urlPath;
+    private $uploadedFileChecker;
 
     public function __construct(
         Security $security,
@@ -48,7 +50,8 @@ class IdentityProofManager
         EntityManagerInterface $entityManager,
         EventDispatcherInterface $eventDispatcher,
         string $uploadPath,
-        string $urlPath
+        string $urlPath,
+        UploadedFileChecker $uploadedFileChecker
     ) {
         $this->admin = $security->getUser();
         $this->identityProofRepository = $identityProofRepository;
@@ -56,6 +59,7 @@ class IdentityProofManager
         $this->eventDispatcher = $eventDispatcher;
         $this->uploadPath = $uploadPath;
         $this->urlPath = $urlPath;
+        $this->uploadedFileChecker = $uploadedFileChecker;
     }
 
     public function createIdentityProof(User $user, File $file): IdentityProof
@@ -63,6 +67,7 @@ class IdentityProofManager
         if ($this->userHasAcceptedProof($user)) {
             throw new \Exception('This user already has an accepted identity proof.');
         }
+        $this->uploadedFileChecker->check($file, UploadedFileChecker::PROFILE_DOCUMENT);
         $pendingProof = $this->getPendingProofForUser($user);
         if ($pendingProof) {
             $pendingProof->setStatus(IdentityProof::STATUS_CANCELED);

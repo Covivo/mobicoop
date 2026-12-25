@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Copyright (c) 2020, MOBICOOP. All rights reserved.
+ * Copyright (c) 2026, MOBICOOP. All rights reserved.
  * This project is dual licensed under AGPL and proprietary licence.
  ***************************
  *    This program is free software: you can redistribute it and/or modify
@@ -19,22 +19,20 @@
  ***************************
  *    Licence MOBICOOP described in the file
  *    LICENSE
- **************************/
+ */
 
-namespace App\User\Admin\Security;
+namespace App\Auth\Security;
 
 use App\Auth\Service\AuthManager;
-use Symfony\Component\Security\Core\Authorization\Voter\Voter;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
-use ApiPlatform\Core\Bridge\Doctrine\Orm\Paginator;
-use App\User\Admin\Resource\KibanaLogin;
+use Symfony\Component\Security\Core\Authorization\Voter\Voter;
 
-class KibanaLoginVoter extends Voter
+/**
+ * Reserves the reading and writing of role assignments to the users allowed to assign roles.
+ */
+class UserAuthAssignmentVoter extends Voter
 {
-    const ACCESS_ADMIN = 'access_admin';
-
-    private $security;
-    private $permissionManager;
+    public const AUTH_ITEM_ASSIGN = 'auth_item_assign';
 
     private $authManager;
 
@@ -45,33 +43,11 @@ class KibanaLoginVoter extends Voter
 
     protected function supports($attribute, $subject)
     {
-        // if the attribute isn't one we support, return false
-        if (!in_array($attribute, [
-            self::ACCESS_ADMIN
-            ])) {
-            return false;
-        }
-      
-        if (!in_array($attribute, [
-            self::ACCESS_ADMIN
-            ]) && !($subject instanceof Paginator) && !($subject instanceof KibanaLogin)) {
-            return false;
-        }
-        return true;
+        return self::AUTH_ITEM_ASSIGN === $attribute;
     }
 
     protected function voteOnAttribute($attribute, $subject, TokenInterface $token)
     {
-        switch ($attribute) {
-            case self::ACCESS_ADMIN:
-                return $this->canAccessAdmin();
-        }
-
-        throw new \LogicException('This code should not be reached!');
-    }
-
-    private function canAccessAdmin()
-    {
-        return $this->authManager->isAuthorized(self::ACCESS_ADMIN);
+        return $this->authManager->isAuthorized(self::AUTH_ITEM_ASSIGN);
     }
 }

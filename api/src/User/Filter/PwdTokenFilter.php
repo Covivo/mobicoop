@@ -34,8 +34,11 @@ final class PwdTokenFilter extends AbstractContextAwareFilter
             return;
         }
         
+        $tokenParameter = $queryNameGenerator->generateParameterName('pwdToken');
+
         $queryBuilder
-            ->andWhere('u.pwdToken = \'' .$value . '\'');
+            ->andWhere('u.pwdToken = :'.$tokenParameter)
+            ->setParameter($tokenParameter, is_string($value) ? $value : '');
     }
 
     // This function is only used to hook in documentation generators (supported by Swagger and Hydra)

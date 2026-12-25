@@ -43,11 +43,13 @@ use App\User\Entity\User;
  *      },
  *      collectionOperations={
  *          "get"={
+ *              "security"="is_granted('auth_item_assign',object)",
  *              "swagger_context" = {
  *                  "tags"={"Authentification"}
  *              }
  *          },
  *          "post"={
+ *              "security"="is_granted('auth_item_assign',object)",
  *              "swagger_context" = {
  *                  "tags"={"Authentification"}
  *              }
@@ -55,16 +57,19 @@ use App\User\Entity\User;
  *      },
  *      itemOperations={
  *          "get"={
+ *              "security"="is_granted('auth_item_assign',object)",
  *              "swagger_context" = {
  *                  "tags"={"Authentification"}
  *              }
  *          },
  *          "put"={
+ *              "security"="is_granted('auth_item_assign',object)",
  *              "swagger_context" = {
  *                  "tags"={"Authentification"}
  *              }
  *          },
  *          "delete"={
+ *              "security"="is_granted('auth_item_assign',object)",
  *              "swagger_context" = {
  *                  "tags"={"Authentification"}
  *              }
@@ -89,7 +94,7 @@ class UserAuthAssignment
      *
      * @ORM\ManyToOne(targetEntity="\App\User\Entity\User", inversedBy="userAuthAssignments")
      * @ORM\JoinColumn(nullable=false, onDelete="CASCADE")
-     * @Groups({"authRead","authWrite","write"})
+     * @Groups({"authRead","authWrite"})
      * @MaxDepth(1)
      */
     private $user;
@@ -99,7 +104,7 @@ class UserAuthAssignment
      *
      * @ORM\ManyToOne(targetEntity="\App\Auth\Entity\AuthItem")
      * @ORM\JoinColumn(nullable=false, onDelete="CASCADE")
-     * @Groups({"authRead","authWrite","write"})
+     * @Groups({"authRead","authWrite"})
      */
     private $authItem;
 
@@ -108,7 +113,7 @@ class UserAuthAssignment
      *
      * @ORM\ManyToOne(targetEntity="\App\Geography\Entity\Territory")
      * @ORM\JoinColumn(onDelete="CASCADE")
-     * @Groups({"authRead","authWrite","write"})
+     * @Groups({"authRead","authWrite"})
      */
     private $territory;
 
