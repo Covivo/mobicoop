@@ -72,7 +72,7 @@ class AnalyticManager
         $this->_authManager = $authManager;
 
         $request = $requestStack->getCurrentRequest();
-        $this->_paramType = $request->get('id');
+        $this->_paramType = $request->get('type');
         $this->_paramPeriodicity = $request->query->get('periodicity', null);
         $communityIdParam = $request->query->get('communityId', null);
         $this->_communityIdParam = is_null($communityIdParam) ? null : intval($communityIdParam);

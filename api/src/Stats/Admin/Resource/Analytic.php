@@ -47,7 +47,7 @@ use Symfony\Component\Serializer\Annotation\Groups;
  *          "ADMIN_get"={
  *              "method"="GET",
  *              "security"="is_granted('analytic_read',object)",
- *              "path"="/admin/analytics/{id}",
+ *              "path"="/admin/analytics/{type}",
  *              "swagger_context" = {
  *                  "tags"={"Administration"}
  *              }
