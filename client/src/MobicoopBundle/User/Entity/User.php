@@ -367,6 +367,11 @@ class User extends GamificationEntity implements ResourceInterface, UserInterfac
     private $phoneToken;
 
     /**
+     * @var null|bool whether a phone validation code was sent and is still expected
+     */
+    private $phoneValidationPending;
+
+    /**
      * @var null|\DateTimeInterface validation date of the phone number
      *
      * @Groups({"post","put"})
@@ -1295,6 +1300,18 @@ class User extends GamificationEntity implements ResourceInterface, UserInterfac
         return $this;
     }
 
+    public function isPhoneValidationPending(): ?bool
+    {
+        return $this->phoneValidationPending;
+    }
+
+    public function setPhoneValidationPending(?bool $phoneValidationPending): self
+    {
+        $this->phoneValidationPending = $phoneValidationPending;
+
+        return $this;
+    }
+
     public function getPhoneValidatedDate(): ?\DateTimeInterface
     {
         return $this->phoneValidatedDate;
@@ -1899,7 +1916,7 @@ class User extends GamificationEntity implements ResourceInterface, UserInterfac
             'phoneDisplay' => $this->getPhoneDisplay(),
             'drivingLicenceNumber' => $this->getDrivingLicenceNumber(),
             'phoneValidatedDate' => $this->getPhoneValidatedDate(),
-            'phoneToken' => $this->getPhoneToken(),
+            'phoneToken' => $this->isPhoneValidationPending() ? true : null,
             'unsubscribeMessage' => $this->getUnsubscribeMessage(),
             'communityId' => $this->getCommunityId(),
             'bankAccounts' => $this->getBankAccounts(),

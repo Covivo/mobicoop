@@ -836,7 +836,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, Equatab
      *
      * @ORM\Column(type="string", length=255, nullable=true)
      *
-     * @Groups({"readUser","write","passwordUpdate"})
+     * @ApiProperty(readable=false)
+     *
+     * @Groups({"write","passwordUpdate"})
      */
     private $password;
 
@@ -1073,7 +1075,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, Equatab
      *
      * @ORM\Column(type="string", length=255, nullable=true)
      *
-     * @Groups({"readUser","write","checkValidationToken"})
+     * @ApiProperty(readable=false)
+     *
+     * @Groups({"checkValidationToken"})
      */
     private $emailToken;
 
@@ -1091,7 +1095,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, Equatab
      *
      * @ORM\Column(type="datetime", length=255, nullable=true)
      *
-     * @Groups({"readUser","write"})
+     * @ApiProperty(readable=false, writable=false)
      */
     private $pwdTokenDate;
 
@@ -1100,7 +1104,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, Equatab
      *
      * @ORM\Column(type="string", length=255, nullable=true)
      *
-     * @Groups({"readUser","write","passwordUpdateRequest","passwordUpdate"})
+     * @ApiProperty(readable=false)
+     *
+     * @Groups({"passwordUpdate"})
      */
     private $pwdToken;
 
@@ -1109,7 +1115,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, Equatab
      *
      * @ORM\Column(type="string", length=255, nullable=true)
      *
-     * @Groups({"readUser","write","checkPhoneToken"})
+     * @ApiProperty(readable=false)
+     *
+     * @Groups({"checkPhoneToken"})
      */
     private $phoneToken;
 
@@ -1540,7 +1548,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, Equatab
      *
      * @ORM\Column(type="string", length=255, nullable=true)
      *
-     * @Groups({"readUser","write"})
+     * @ApiProperty(readable=false, writable=false)
      */
     private $unsubscribeToken;
 
@@ -1983,7 +1991,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, Equatab
      *
      * @ORM\Column(type="string", length=255, nullable=true)
      *
-     * @Groups({"aRead","aWrite","readUser","write"})
+     * @ApiProperty(readable=false, writable=false)
      */
     private $parentalConsentToken;
 
@@ -2198,9 +2206,12 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, Equatab
         return $this->password;
     }
 
+    /**
+     * An account never loses its password: the clients save a profile without it, since they cannot read it.
+     */
     public function setPassword(?string $password): self
     {
-        $this->password = $password;
+        $this->password = $password ?? $this->password;
 
         return $this;
     }
@@ -2490,6 +2501,16 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, Equatab
     public function getPhoneToken(): ?string
     {
         return $this->phoneToken;
+    }
+
+    /**
+     * Whether a validation code was sent and is still expected. The code itself is only known by the phone owner.
+     *
+     * @Groups({"readUser"})
+     */
+    public function isPhoneValidationPending(): bool
+    {
+        return null !== $this->phoneToken;
     }
 
     public function setPhoneToken(?string $phoneToken): self
