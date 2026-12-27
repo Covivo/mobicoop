@@ -44,11 +44,13 @@ use Symfony\Component\Serializer\Annotation\MaxDepth;
  *      },
  *      collectionOperations={
  *          "get"={
+ *              "security"="is_granted('reject',object)",
  *              "swagger_context" = {
  *                  "tags"={"Mass Communication"}
  *              }
  *          },
  *          "post"={
+ *              "security"="is_granted('reject',object)",
  *              "swagger_context" = {
  *                  "tags"={"Mass Communication"}
  *              }
@@ -56,16 +58,19 @@ use Symfony\Component\Serializer\Annotation\MaxDepth;
  *      },
  *      itemOperations={
  *          "get"={
+ *              "security"="is_granted('reject',object)",
  *              "swagger_context" = {
  *                  "tags"={"Mass Communication"}
  *              }
  *          },
  *          "put"={
+ *              "security"="is_granted('reject',object)",
  *              "swagger_context" = {
  *                  "tags"={"Mass Communication"}
  *              }
  *          },
  *          "delete"={
+ *              "security"="is_granted('reject',object)",
  *              "swagger_context" = {
  *                  "tags"={"Mass Communication"}
  *              }

@@ -40,11 +40,13 @@ use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
  *      },
  *      collectionOperations={
  *          "get"={
+ *              "security"="is_granted('reject',object)",
  *              "swagger_context" = {
  *                  "tags"={"Authentification"}
  *              }
  *          },
  *          "post"={
+ *              "security"="is_granted('reject',object)",
  *              "swagger_context" = {
  *                  "tags"={"Authentification"}
  *              }
@@ -52,16 +54,19 @@ use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
  *      },
  *      itemOperations={
  *          "get"={
+ *              "security"="is_granted('reject',object)",
  *              "swagger_context" = {
  *                  "tags"={"Authentification"}
  *              }
  *          },
  *          "put"={
+ *              "security"="is_granted('reject',object)",
  *              "swagger_context" = {
  *                  "tags"={"Authentification"}
  *              }
  *          },
  *          "delete"={
+ *              "security"="is_granted('reject',object)",
  *              "swagger_context" = {
  *                  "tags"={"Authentification"}
  *              }

@@ -54,11 +54,13 @@ use Symfony\Component\Validator\Constraints as Assert;
  *      },
  *      collectionOperations={
  *          "get"={
+ *              "security"="is_granted('reject',object)",
  *              "swagger_context" = {
  *                  "tags"={"Carpool"}
  *              }
  *          },
  *          "post"={
+ *              "security"="is_granted('reject',object)",
  *              "method"="POST",
  *              "path"="/asks",
  *              "controller"=AskPost::class,
@@ -69,16 +71,19 @@ use Symfony\Component\Validator\Constraints as Assert;
  *      },
  *      itemOperations={
  *          "get"={
+ *              "security"="is_granted('reject',object)",
  *              "swagger_context" = {
  *                  "tags"={"Carpool"}
  *              }
  *          },
  *          "delete"={
+ *              "security"="is_granted('reject',object)",
  *              "swagger_context" = {
  *                  "tags"={"Carpool"}
  *              }
  *          },
  *          "put"={
+ *              "security"="is_granted('reject',object)",
  *              "method"="PUT",
  *              "path"="/asks/{id}",
  *              "controller"=AskPut::class,
@@ -87,6 +92,7 @@ use Symfony\Component\Validator\Constraints as Assert;
  *              }
  *          },
  *          "payment_status"={
+ *              "security"="is_granted('reject',object)",
  *              "method"="GET",
  *              "path"="/asks/{id}/paymentStatus",
  *              "normalization_context"={"groups"={"readPaymentStatus"}},
@@ -95,6 +101,7 @@ use Symfony\Component\Validator\Constraints as Assert;
  *              }
  *          },
  *          "pending_payment"={
+ *              "security"="is_granted('ask_payment_read',object)",
  *              "method"="GET",
  *              "path"="/asks/{id}/pendingPayment",
  *              "normalization_context"={"groups"={"readPayment"}},

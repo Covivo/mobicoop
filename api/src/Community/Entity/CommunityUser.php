@@ -127,6 +127,7 @@ use Symfony\Component\Validator\Constraints as Assert;
  *      },
  *      itemOperations={
  *          "get"={
+ *              "security"="is_granted('reject',object)",
  *              "swagger_context" = {
  *                  "tags"={"Communities"}
  *              }
@@ -139,6 +140,7 @@ use Symfony\Component\Validator\Constraints as Assert;
  *              }
  *          },
  *          "delete"={
+ *              "security"="is_granted('reject',object)",
  *              "controller"=LeaveCommunityAction::class,
  *              "swagger_context" = {
  *                  "tags"={"Communities"}

@@ -23,10 +23,14 @@
 
 namespace App\Community\Admin\Controller;
 
+use App\Community\Admin\Security\CommunityVoter;
 use App\Community\Admin\Service\CommunitySecurityManager;
 use App\Community\Entity\CommunitySecurity;
+use App\Community\Repository\CommunityRepository;
 use Exception;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\Security\Core\Exception\AccessDeniedException;
+use Symfony\Component\Security\Core\Security;
 
 /**
  *  @author Maxime Bardot <maxime.bardot@mobicoop.org>
@@ -34,11 +38,17 @@ use Symfony\Component\HttpFoundation\Request;
 final class CreateCommunitySecurityAction
 {
     private $communitySecurityManager;
+    private $communityRepository;
+    private $security;
 
     public function __construct(
-        CommunitySecurityManager $communitySecurityManager
+        CommunitySecurityManager $communitySecurityManager,
+        CommunityRepository $communityRepository,
+        Security $security
     ) {
         $this->communitySecurityManager = $communitySecurityManager;
+        $this->communityRepository = $communityRepository;
+        $this->security = $security;
     }
 
     public function __invoke(Request $request): CommunitySecurity
@@ -48,6 +58,10 @@ final class CreateCommunitySecurityAction
         }
         if (!$request->get('communityId') || !is_numeric($request->get('communityId'))) {
             throw new Exception('communityId is mandatory');
+        }
+        $community = $this->communityRepository->find((int) $request->get('communityId'));
+        if (!$community || !$this->security->isGranted(CommunityVoter::ADMIN_COMMUNITY_UPDATE, $community)) {
+            throw new AccessDeniedException();
         }
 
         return $this->communitySecurityManager->createSecurity($request->files->get('file'), (int) $request->get('communityId'));

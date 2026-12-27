@@ -23,40 +23,40 @@
 
 namespace App\User\Controller;
 
-use App\TranslatorTrait;
-use Symfony\Component\HttpFoundation\Response;
-use App\User\Entity\User;
+use App\User\Repository\UserRepository;
 use App\User\Service\UserManager;
+use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
- * Controller class for UserUnsubscribeFromEmail
+ * Unsubscribes the owner of an unsubscribe token from the news. The token is the only proof of identity:
+ * the response must not reveal anything about the account.
  *
  * @author Maxime Bardot <maxime.bardot@mobicoop.org>
  */
 class UserUnsubscribeFromEmail
 {
-    use TranslatorTrait;
-
     private $userManager;
+    private $userRepository;
 
-    public function __construct(UserManager $userManager)
+    public function __construct(UserManager $userManager, UserRepository $userRepository)
     {
         $this->userManager = $userManager;
+        $this->userRepository = $userRepository;
     }
 
-    /**
-     * This method is invoked when
-     *
-     * @param $data
-     * @param string $data
-     * @return Response
-     */
-    public function __invoke(User $data)
+    public function __invoke(Request $request): Response
     {
-        if (is_null($data)) {
-            throw new \InvalidArgumentException($this->translator->trans("bad User id is provided"));
+        $token = json_decode($request->getContent(), true)['unsubscribeToken'] ?? null;
+        if (!is_string($token) || '' === trim($token) || !$user = $this->userRepository->findOneBy(['unsubscribeToken' => $token])) {
+            throw new NotFoundHttpException('Unknown unsubscribe token');
         }
-        $data = $this->userManager->unsubscribeFromEmail($data);
-        return $data;
+
+        return new JsonResponse(
+            ['unsubscribeMessage' => $this->userManager->unsubscribeFromEmail($user)->getUnsubscribeMessage()],
+            Response::HTTP_CREATED
+        );
     }
 }

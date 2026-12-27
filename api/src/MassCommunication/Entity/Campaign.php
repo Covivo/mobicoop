@@ -61,6 +61,7 @@ use Symfony\Component\Validator\Constraints as Assert;
  *              }
  *          },
  *          "post"={
+ *              "security"="is_granted('reject',object)",
  *              "swagger_context" = {
  *                  "tags"={"Mass Communication"}
  *              }
@@ -99,11 +100,13 @@ use Symfony\Component\Validator\Constraints as Assert;
  *      },
  *      itemOperations={
  *          "get"={
+ *              "security"="is_granted('reject',object)",
  *              "swagger_context" = {
  *                  "tags"={"Mass Communication"}
  *              }
  *          },
  *          "put"={
+ *              "security"="is_granted('reject',object)",
  *              "normalization_context"={"groups"={"update_campaign"}, "enable_max_depth"="true"},
  *              "denormalization_context"={"groups"={"update_campaign"}},
  *              "swagger_context" = {
@@ -111,11 +114,13 @@ use Symfony\Component\Validator\Constraints as Assert;
  *              }
  *          },
  *          "delete"={
+ *              "security"="is_granted('reject',object)",
  *              "swagger_context" = {
  *                  "tags"={"Mass Communication"}
  *              }
  *          },
  *          "send"={
+ *              "security"="is_granted('reject',object)",
  *              "method"="GET",
  *              "controller"=CampaignSend::class,
  *              "path"="/campaigns/send/{id}",
@@ -124,6 +129,7 @@ use Symfony\Component\Validator\Constraints as Assert;
  *              }
  *          },
  *          "send-test"={
+ *              "security"="is_granted('reject',object)",
  *              "method"="GET",
  *              "controller"=CampaignSendTest::class,
  *              "path"="/campaigns/send-test/{id}",

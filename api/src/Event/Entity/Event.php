@@ -363,8 +363,6 @@ class Event
      *
      * @Groups({"readEvent","write"})
      *
-     * @ApiSubresource(maxDepth=1)
-     *
      * @MaxDepth(1)
      */
     private $proposals;

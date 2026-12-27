@@ -31,6 +31,11 @@ use Symfony\Component\Serializer\Annotation\Groups;
  *                  "tags"={"Incentives"}
  *              }
  *          }
+ *      },
+ *      itemOperations={
+ *          "get"={
+ *              "security"="is_granted('reject',object)"
+ *          }
  *      }
  * )
  *

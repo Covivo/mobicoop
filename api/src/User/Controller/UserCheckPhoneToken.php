@@ -23,35 +23,43 @@
 
 namespace App\User\Controller;
 
-use App\TranslatorTrait;
-use Symfony\Component\HttpFoundation\Response;
 use App\User\Entity\User;
 use App\User\Service\UserManager;
+use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Security\Core\Exception\AccessDeniedException;
+use Symfony\Component\Security\Core\Security;
 
 /**
- * Controller class for UserCheckPhoneToken
+ * Validates the phone number of the connected user, with the code sent to this number.
  *
  * @author Maxime Bardot <maxime.bardot@mobicoop.org>
  */
 class UserCheckPhoneToken
 {
-    use TranslatorTrait;
-
     private $userManager;
+    private $security;
 
-    public function __construct(UserManager $userManager)
+    public function __construct(UserManager $userManager, Security $security)
     {
         $this->userManager = $userManager;
+        $this->security = $security;
     }
 
-    /**
-     * This method is invoked when
-     *
-     * @param $data
-     * @return Response
-     */
-    public function __invoke(User $data)
+    public function __invoke(User $data): Response
     {
-        return $this->userManager->checkPhoneToken($data);
+        $user = $this->security->getUser();
+        if (!$user instanceof User) {
+            throw new AccessDeniedException();
+        }
+
+        if (!$this->userManager->checkPhoneToken($user, $data->getTelephone(), $data->getPhoneToken())) {
+            return new JsonResponse();
+        }
+
+        return new JsonResponse([
+            'id' => $user->getId(),
+            'phoneValidatedDate' => $user->getPhoneValidatedDate()->format(\DateTime::ATOM),
+        ], Response::HTTP_CREATED);
     }
 }
