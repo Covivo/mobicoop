@@ -49,6 +49,7 @@ use App\Solidary\Entity\SolidaryMatching;
  *      },
  *      collectionOperations={
  *          "get"={
+ *              "security"="is_granted('reject',object)",
  *              "swagger_context" = {
  *                  "tags"={"Carpool"}
  *              }
@@ -56,6 +57,7 @@ use App\Solidary\Entity\SolidaryMatching;
  *      },
  *      itemOperations={
  *          "get"={
+ *              "security"="is_granted('reject',object)",
  *              "swagger_context" = {
  *                  "tags"={"Carpool"}
  *              }

@@ -36,6 +36,11 @@ use Symfony\Component\Serializer\Annotation\Groups;
  *              "enable_max_depth"=true
  *          },
  *      },
+ *      collectionOperations={
+ *          "get"={
+ *              "security"="is_granted('reject',object)"
+ *          }
+ *      },
  *      itemOperations={
  *          "get"={
  *              "method"="GET",

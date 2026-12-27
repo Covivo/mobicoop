@@ -169,28 +169,6 @@ class UserManager
     }
 
     /**
-     * Search user by unsubscribe token.
-     *
-     * @return null|User the user found or null if not found
-     */
-    public function findByUnsubscribeToken(string $token)
-    {
-        $response = $this->dataProvider->getCollection(['unsubscribeToken' => $token]);
-        if (200 == $response->getCode()) {
-            /** @var Hydra $user */
-            $user = $response->getValue();
-
-            if (0 == $user->getTotalItems()) {
-                return null;
-            }
-
-            return current($user->getMember());
-        }
-
-        return null;
-    }
-
-    /**
      * Search user by email.
      *
      * @return null|User the user found or null if not found
@@ -797,10 +775,11 @@ class UserManager
      */
     public function unsubscribeUserFromEmail(string $token)
     {
-        $user = $this->findByUnsubscribeToken($token);
-        $response = $this->dataProvider->putSpecial($user, null, 'unsubscribe_user');
+        $user = new User();
+        $user->setUnsubscribeToken($token);
+        $response = $this->dataProvider->postSpecial($user, ['unsubscribe'], 'unsubscribe');
 
-        return $response->getValue();
+        return 201 == $response->getCode() ? $response->getValue() : null;
     }
 
     /**

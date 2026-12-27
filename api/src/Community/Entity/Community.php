@@ -484,8 +484,6 @@ class Community
      * @ORM\ManyToMany(targetEntity="\App\Carpool\Entity\Proposal", mappedBy="communities")
      *
      * @MaxDepth(1)
-     *
-     * @ApiSubresource(maxDepth=1)
      */
     private $proposals;
 
@@ -499,8 +497,6 @@ class Community
      * @Groups({"readCommunityUser","write","results","existsCommunity"})
      *
      * @MaxDepth(1)
-     *
-     * @ApiSubresource(maxDepth=1)
      */
     private $communityUsers;
 
@@ -512,8 +508,6 @@ class Community
      * @Groups({"aRead","readCommunity","write","listCommunities"})
      *
      * @MaxDepth(1)
-     *
-     * @ApiSubresource(maxDepth=1)
      */
     private $communitySecurities;
 

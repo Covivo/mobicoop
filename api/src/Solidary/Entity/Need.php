@@ -52,6 +52,7 @@ use Doctrine\Common\Collections\ArrayCollection;
  *              }
  *          },
  *          "post"={
+ *              "security"="is_granted('reject',object)",
  *              "swagger_context" = {
  *                  "tags"={"Solidary"}
  *              }
@@ -64,11 +65,13 @@ use Doctrine\Common\Collections\ArrayCollection;
  *              }
  *          },
  *          "put"={
+ *              "security"="is_granted('reject',object)",
  *              "swagger_context" = {
  *                  "tags"={"Solidary"}
  *              }
  *          },
  *          "delete"={
+ *              "security"="is_granted('reject',object)",
  *              "swagger_context" = {
  *                  "tags"={"Solidary"}
  *              }

@@ -1553,29 +1553,34 @@ class UserManager
         return [];
     }
 
-    public function checkPhoneToken($data)
+    /**
+     * Validates the phone number of a user if the code is the one sent to this number. A code is used only once.
+     *
+     * @return bool true if the phone number is validated
+     */
+    public function checkPhoneToken(User $user, ?string $telephone, ?string $phoneToken): bool
     {
-        $userFound = $this->userRepository->findOneBy(['phoneToken' => $data->getPhoneToken(), 'telephone' => $data->getTelephone()]);
-        if (!is_null($userFound)) {
-            // User found by token match with the given Telephone. We update de validated date, persist, then return the user found
-            $userFound->setPhoneValidatedDate(new \DateTime());
-            $this->entityManager->persist($userFound);
-            $this->entityManager->flush();
-
-            // We dispatch the phone validated event
-            $event = new UserPhoneValidatedEvent($userFound);
-            $this->eventDispatcher->dispatch($event, UserPhoneValidatedEvent::NAME);
-
-            //  we dispatch the gamification event associated
-            $action = $this->actionRepository->findOneBy(['name' => 'user_phone_validation']);
-            $actionEvent = new ActionEvent($action, $userFound);
-            $this->eventDispatcher->dispatch($actionEvent, ActionEvent::NAME);
-
-            return $userFound;
+        if (empty($telephone) || empty($phoneToken) || empty($user->getPhoneToken())) {
+            return false;
+        }
+        if ($telephone !== $user->getTelephone() || !hash_equals($user->getPhoneToken(), $phoneToken)) {
+            return false;
         }
 
-        // No user found. We return nothing.
-        return new JsonResponse();
+        $user->setPhoneValidatedDate(new \DateTime());
+        $user->setPhoneToken(null);
+        $this->entityManager->persist($user);
+        $this->entityManager->flush();
+
+        $event = new UserPhoneValidatedEvent($user);
+        $this->eventDispatcher->dispatch($event, UserPhoneValidatedEvent::NAME);
+
+        //  we dispatch the gamification event associated
+        $action = $this->actionRepository->findOneBy(['name' => 'user_phone_validation']);
+        $actionEvent = new ActionEvent($action, $user);
+        $this->eventDispatcher->dispatch($actionEvent, ActionEvent::NAME);
+
+        return true;
     }
 
     public function unsubscribeFromEmail(User $user, $lang = 'fr_FR')

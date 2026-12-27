@@ -424,6 +424,13 @@ class User extends GamificationEntity implements ResourceInterface, UserInterfac
     private $unsubscribeMessage;
 
     /**
+     * @var null|string the token of the unsubscribe link
+     *
+     * @Groups({"unsubscribe"})
+     */
+    private $unsubscribeToken;
+
+    /**
      * @var null|bool used for community member list to know who is the referrer
      */
     private $isCommunityReferrer;
@@ -1372,6 +1379,18 @@ class User extends GamificationEntity implements ResourceInterface, UserInterfac
     public function setLanguage(?Language $language)
     {
         $this->language = $language;
+    }
+
+    public function getUnsubscribeToken(): ?string
+    {
+        return $this->unsubscribeToken;
+    }
+
+    public function setUnsubscribeToken(?string $unsubscribeToken): self
+    {
+        $this->unsubscribeToken = $unsubscribeToken;
+
+        return $this;
     }
 
     public function getUnsubscribeMessage(): ?string

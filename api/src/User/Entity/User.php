@@ -287,9 +287,17 @@ use Symfony\Component\Validator\Constraints as Assert;
  *          "checkPhoneToken"={
  *              "method"="POST",
  *              "denormalization_context"={"groups"={"checkPhoneToken"}},
- *              "normalization_context"={"groups"={"readUser"}},
  *              "path"="/users/checkPhoneToken",
  *              "controller"=UserCheckPhoneToken::class,
+ *              "swagger_context" = {
+ *                  "tags"={"Users"}
+ *              }
+ *          },
+ *          "unsubscribe"={
+ *              "method"="POST",
+ *              "path"="/users/unsubscribe",
+ *              "controller"=UserUnsubscribeFromEmail::class,
+ *              "defaults"={"_api_receive"=false},
  *              "swagger_context" = {
  *                  "tags"={"Users"}
  *              }
@@ -568,14 +576,6 @@ use Symfony\Component\Validator\Constraints as Assert;
  *              "controller"=UserUpdateSso::class,
  *              "security"="is_granted('user_update',object)",
  *              "normalization_context"={"groups"={"patchSso"}, "skip_null_values"=false},
- *              "swagger_context" = {
- *                  "tags"={"Users"}
- *              }
- *          },
- *          "unsubscribe_user"={
- *              "method"="PUT",
- *              "path"="/users/{id}/unsubscribe_user",
- *              "controller"=UserUnsubscribeFromEmail::class,
  *              "swagger_context" = {
  *                  "tags"={"Users"}
  *              }
@@ -1199,8 +1199,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, Equatab
      *
      * @MaxDepth(1)
      *
-     * @ApiSubresource
-     *
      * @Groups({"readUser","write"})
      */
     private $addresses;
@@ -1231,8 +1229,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, Equatab
      * @MaxDepth(1)
      *
      * @Groups({"proposals", "get"})
-     *
-     * @Apisubresource
      */
     private $proposals;
 
@@ -1242,8 +1238,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, Equatab
      * @ORM\OneToMany(targetEntity="\App\Carpool\Entity\Proposal", mappedBy="userDelegate")
      *
      * @MaxDepth(1)
-     *
-     * @Apisubresource
      */
     private $proposalsDelegate;
 
@@ -1337,8 +1331,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, Equatab
      * @Groups({"mass"})
      *
      * @MaxDepth(1)
-     *
-     * @ApiSubresource
      */
     private $masses;
 
@@ -1348,8 +1340,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, Equatab
      * @ORM\OneToMany(targetEntity="\App\Communication\Entity\Message", mappedBy="user", cascade={"persist"})
      *
      * @MaxDepth(1)
-     *
-     * @ApiSubresource
      */
     private $messages;
 

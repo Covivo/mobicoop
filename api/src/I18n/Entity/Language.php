@@ -50,6 +50,7 @@ use Symfony\Component\Serializer\Annotation\MaxDepth;
  *              }
  *          },
  *          "post"={
+ *              "security"="is_granted('reject',object)",
  *              "swagger_context" = {
  *                  "tags"={"I18n"}
  *              }
@@ -63,11 +64,13 @@ use Symfony\Component\Serializer\Annotation\MaxDepth;
  *              }
  *          },
  *          "put"={
+ *              "security"="is_granted('reject',object)",
  *              "swagger_context" = {
  *                  "tags"={"I18n"}
  *              }
  *          },
  *          "delete"={
+ *              "security"="is_granted('reject',object)",
  *              "swagger_context" = {
  *                  "tags"={"I18n"}
  *              }

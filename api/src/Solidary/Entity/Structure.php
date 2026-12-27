@@ -26,7 +26,6 @@ namespace App\Solidary\Entity;
 use ApiPlatform\Core\Annotation\ApiFilter;
 use ApiPlatform\Core\Annotation\ApiProperty;
 use ApiPlatform\Core\Annotation\ApiResource;
-use ApiPlatform\Core\Annotation\ApiSubresource;
 use ApiPlatform\Core\Bridge\Doctrine\Orm\Filter\OrderFilter;
 use ApiPlatform\Core\Bridge\Doctrine\Orm\Filter\SearchFilter;
 use App\Geography\Entity\Territory;
@@ -597,8 +596,6 @@ class Structure
      * @Groups({"aRead","readSolidary", "writeSolidary"})
      *
      * @MaxDepth(1)
-     *
-     * @ApiSubresource(maxDepth=1)
      */
     private $structureProofs;
 
