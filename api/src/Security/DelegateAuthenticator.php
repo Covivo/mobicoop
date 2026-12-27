@@ -92,6 +92,10 @@ class DelegateAuthenticator extends AbstractGuardAuthenticator
         if (!$userDelegate) {
             return null;
         }
+        // an account that can itself enter the others, such as a super administrator, cannot be entered
+        if ($this->authManager->isInnerAuthorized($userDelegate, 'login_delegate')) {
+            return null;
+        }
 
         // if a User is returned, checkCredentials() is called
         return $user;

@@ -1481,7 +1481,7 @@ class UserManager
     public function generatePhoneToken(User $user)
     {
         // Generate the token
-        $phoneToken = strval(mt_rand(1000, 9999));
+        $phoneToken = strval(random_int(1000, 9999));
         $user->setPhoneToken($phoneToken);
         // dispatch the event
         $event = new UserGeneratePhoneTokenAskedEvent($user);
@@ -1685,7 +1685,7 @@ class UserManager
             return $this->fakeFirstToken;
         }
 
-        return $this->sanitizeString(hash('sha256', $user->getEmail().rand().$time.rand().$user->getSalt()));
+        return $this->sanitizeString(hash('sha256', $user->getEmail().$time.bin2hex(random_bytes(32))));
     }
 
     /**
@@ -1693,7 +1693,7 @@ class UserManager
      */
     public function createShortToken(): string
     {
-        return strval(rand(100000, 999999));
+        return strval(random_int(100000, 999999));
     }
 
     /**
@@ -1727,7 +1727,7 @@ class UserManager
         $string = []; // remember to declare $string as an array
         $alphaLength = strlen($alphabet) - 1; // put the length -1 in cache
         for ($i = 0; $i < $length; ++$i) {
-            $n = rand(0, $alphaLength);
+            $n = random_int(0, $alphaLength);
             $string[] = $alphabet[$n];
         }
 
@@ -1798,7 +1798,7 @@ class UserManager
         $pass = []; // remember to declare $pass as an array
         $alphaLength = strlen($alphabet) - 1; // put the length -1 in cache
         for ($i = 0; $i < 10; ++$i) {
-            $n = rand(0, $alphaLength);
+            $n = random_int(0, $alphaLength);
             $pass[] = $alphabet[$n];
         }
 

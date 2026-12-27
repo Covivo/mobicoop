@@ -23,6 +23,7 @@
 
 namespace App\User\Service;
 
+use App\Security\AttemptLimiter;
 use App\User\Repository\UserRepository;
 use App\User\Ressource\UserUnderEighteen;
 use Doctrine\ORM\EntityManagerInterface;
@@ -37,12 +38,14 @@ class UserUnderEighteenManager
     private $userRepository;
     private $entityManager;
     private $defaultCarpoolTimezone;
+    private $attemptLimiter;
 
-    public function __construct(UserRepository $userRepository, EntityManagerInterface $entityManager, string $defaultCarpoolTimezone)
+    public function __construct(UserRepository $userRepository, EntityManagerInterface $entityManager, string $defaultCarpoolTimezone, AttemptLimiter $attemptLimiter)
     {
         $this->userRepository = $userRepository;
         $this->entityManager = $entityManager;
         $this->defaultCarpoolTimezone = $defaultCarpoolTimezone;
+        $this->attemptLimiter = $attemptLimiter;
     }
 
     public function getUserUnderEighteenByToken(string $token)
@@ -63,8 +66,14 @@ class UserUnderEighteenManager
 
     public function giveParentalConsent(UserUnderEighteen $userUnderEighteen)
     {
+        $uuid = (string) $userUnderEighteen->getUuid();
+        if ('' === $uuid || empty($userUnderEighteen->getToken()) || $this->attemptLimiter->isBlocked('consent', $uuid)) {
+            throw new \LogicException('User not found, the parental consent failed', 1);
+        }
         $user = $this->userRepository->findOneBy(['parentalConsentUuid' => $userUnderEighteen->getUuid(), 'parentalConsentToken' => $userUnderEighteen->getToken()]);
         if (is_null($user)) {
+            $this->attemptLimiter->fail('consent', $uuid);
+
             throw new \LogicException('User not found, the parental consent failed', 1);
         }
         $user->setParentalConsentDate(new \DateTime('now', new \DateTimeZone($this->defaultCarpoolTimezone)));

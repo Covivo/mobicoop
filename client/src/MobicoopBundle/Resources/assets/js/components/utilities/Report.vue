@@ -36,7 +36,7 @@
             {{ cardTitle }}
           </v-card-title>
           <v-card-text
-            v-html="cardContent"
+            v-html="$sanitizeHtml(cardContent)"
           />
           <v-card-text>
             <v-form

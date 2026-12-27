@@ -59,13 +59,13 @@
                 v-if="displayDescription && formatedDescription!=='' && formatedDescription!=='null'"
                 class="text-body-1"
                 md="6"
-                v-html="formatedDescription"
+                v-html="$sanitizeHtml(formatedDescription)"
               />
               <p
                 v-if="displayDescription && formatedFullDescription!=='' && formatedFullDescription!=='null'"
                 class="text-body-2"
                 md="6"
-                v-html="formatedFullDescription"
+                v-html="$sanitizeHtml(formatedFullDescription)"
               />
               <v-row>
                 <p class="text-body-2 pa-3">

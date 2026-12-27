@@ -36,12 +36,12 @@
     <p
       v-if="displayDescription"
       class="text-body-1 text-justify"
-      v-html="community.description"
+      v-html="$sanitizeHtml(community.description)"
     />
     <p
       v-if="displayDescription"
       class="text-body-2 text-justify"
-      v-html="community.fullDescription"
+      v-html="$sanitizeHtml(community.fullDescription)"
     />
   </div>
 </template>

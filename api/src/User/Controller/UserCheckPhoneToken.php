@@ -23,6 +23,7 @@
 
 namespace App\User\Controller;
 
+use App\Security\AttemptLimiter;
 use App\User\Entity\User;
 use App\User\Service\UserManager;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -39,11 +40,13 @@ class UserCheckPhoneToken
 {
     private $userManager;
     private $security;
+    private $attemptLimiter;
 
-    public function __construct(UserManager $userManager, Security $security)
+    public function __construct(UserManager $userManager, Security $security, AttemptLimiter $attemptLimiter)
     {
         $this->userManager = $userManager;
         $this->security = $security;
+        $this->attemptLimiter = $attemptLimiter;
     }
 
     public function __invoke(User $data): Response
@@ -53,9 +56,16 @@ class UserCheckPhoneToken
             throw new AccessDeniedException();
         }
 
-        if (!$this->userManager->checkPhoneToken($user, $data->getTelephone(), $data->getPhoneToken())) {
+        $subject = (string) $user->getId();
+        if ($this->attemptLimiter->isBlocked('phone', $subject)) {
             return new JsonResponse();
         }
+        if (!$this->userManager->checkPhoneToken($user, $data->getTelephone(), $data->getPhoneToken())) {
+            $this->attemptLimiter->fail('phone', $subject);
+
+            return new JsonResponse();
+        }
+        $this->attemptLimiter->reset('phone', $subject);
 
         return new JsonResponse([
             'id' => $user->getId(),

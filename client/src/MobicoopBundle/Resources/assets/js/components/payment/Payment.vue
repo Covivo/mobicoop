@@ -247,12 +247,12 @@
                         <p
                           class="ma-0 pa-0"
                           v-html="
-                            $t('regularInfo', {
+                            $sanitizeHtml($t('regularInfo', {
                               driver:
                                 currentItem.givenName +
                                 ' ' +
                                 currentItem.shortFamilyName
-                            })
+                            }))
                           "
                         />
                       </v-col>

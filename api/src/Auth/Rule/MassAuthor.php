@@ -35,10 +35,10 @@ class MassAuthor implements AuthRuleInterface
      */
     public function execute($requester, $item, $params)
     {
-        return true;
-        // if (!isset($params['id'])) {
-        //     return false;
-        // }
-        // return $params['id'] == $requester->getId();
+        if (!isset($params['mass'])) {
+            return false;
+        }
+
+        return $params['mass']->getUser()->getId() === $requester->getId();
     }
 }

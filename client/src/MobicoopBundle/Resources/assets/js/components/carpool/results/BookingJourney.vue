@@ -130,7 +130,7 @@
         dense
         text
         type="warning"
-        v-html="$t('bookingInfo', { carpooler: result.carpooler.givenName, operator: result.externalOperator })"
+        v-html="$sanitizeHtml($t('bookingInfo', { carpooler: result.carpooler.givenName, operator: result.externalOperator }))"
       />
       <!-- end Journey details and carpooler -->
       <!-- Action buttons -->

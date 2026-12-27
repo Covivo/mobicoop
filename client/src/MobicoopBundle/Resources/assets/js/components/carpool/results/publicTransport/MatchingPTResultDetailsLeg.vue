@@ -4,11 +4,11 @@
       <v-col cols="12">
         <div
           v-if="!last"
-          v-html="$t('walkFromToStop',{'departure':departure,'arrival':arrival})"
+          v-html="$sanitizeHtml($t('walkFromToStop',{'departure':departure,'arrival':arrival}))"
         />
         <div
           v-else
-          v-html="$t('walkFromToDestination',{'departure':departure,'arrival':arrival})"
+          v-html="$sanitizeHtml($t('walkFromToDestination',{'departure':departure,'arrival':arrival}))"
         />
         <div>{{ $t('estimatedDuration',{'duration':humanReadableDuration(ptLeg.duration)}) }}</div>
       </v-col>

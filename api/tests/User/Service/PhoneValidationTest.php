@@ -26,10 +26,12 @@ namespace App\User\Service;
 use App\Action\Entity\Action;
 use App\Action\Repository\ActionRepository;
 use App\App\Entity\App;
+use App\Security\AttemptLimiter;
 use App\User\Controller\UserCheckPhoneToken;
 use App\User\Entity\User;
 use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\Cache\Adapter\ArrayAdapter;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException;
 use Symfony\Component\Security\Core\Security;
@@ -41,6 +43,13 @@ use Symfony\Component\Security\Core\Security;
  */
 class PhoneValidationTest extends TestCase
 {
+    private $limiter;
+
+    protected function setUp(): void
+    {
+        $this->limiter = new AttemptLimiter(new ArrayAdapter());
+    }
+
     public function testTheCodeValidatesThePhoneOfTheConnectedUserOnce(): void
     {
         $user = $this->user('0600000000', '1234');
@@ -85,6 +94,17 @@ class PhoneValidationTest extends TestCase
         $this->check(new App(), '0600000000', '1234');
     }
 
+    public function testTheCodeCannotBeGuessed()
+    {
+        $user = $this->user('0600000000', '1234');
+        for ($i = 0; $i < AttemptLimiter::MAX_FAILURES; ++$i) {
+            $this->check($user, '0600000000', '0000');
+        }
+        $this->check($user, '0600000000', '1234');
+
+        $this->assertNull($user->getPhoneValidatedDate());
+    }
+
     private function user(string $telephone, ?string $code): User
     {
         $user = new User();
@@ -117,6 +137,6 @@ class PhoneValidationTest extends TestCase
         $data->setTelephone($telephone);
         $data->setPhoneToken($code);
 
-        return (new UserCheckPhoneToken($userManager, $security))($data);
+        return (new UserCheckPhoneToken($userManager, $security, $this->limiter))($data);
     }
 }

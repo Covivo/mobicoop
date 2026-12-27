@@ -1421,9 +1421,7 @@ class PaymentManager
      */
     public function handleHookPayIn(Hook $hook)
     {
-        if ($this->securityTokenActive && $this->securityToken !== $hook->getSecurityToken()) {
-            throw new PaymentException(PaymentException::INVALID_SECURITY_TOKEN);
-        }
+        $this->_checkSecurityToken($hook);
         $hook = $this->paymentProvider->handleHook($hook);
 
         $carpoolPayment = $this->carpoolPaymentRepository->findOneBy(['transactionId' => $hook->getRessourceId()]);
@@ -1448,6 +1446,13 @@ class PaymentManager
         $this->entityManager->flush();
     }
 
+    private function _checkSecurityToken(Hook $hook)
+    {
+        if ($this->securityTokenActive && ('' === $this->securityToken || !hash_equals($this->securityToken, (string) $hook->getSecurityToken()))) {
+            throw new PaymentException(PaymentException::INVALID_SECURITY_TOKEN);
+        }
+    }
+
     public function tryToFullfillPendingCarpoolPayments()
     {
         if (!$this->paymentActive || '' == $this->provider) {
@@ -1467,9 +1472,7 @@ class PaymentManager
      */
     public function handleHookValidation(Hook $hook)
     {
-        if ($this->securityTokenActive && $this->securityToken !== $hook->getSecurityToken()) {
-            throw new PaymentException(PaymentException::INVALID_SECURITY_TOKEN);
-        }
+        $this->_checkSecurityToken($hook);
 
         $paymentProfile = $this->paymentProfileRepository->findOneBy(['validationId' => $hook->getRessourceId()]);
         if (is_null($paymentProfile)) {

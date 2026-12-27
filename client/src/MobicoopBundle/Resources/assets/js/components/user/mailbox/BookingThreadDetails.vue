@@ -35,7 +35,7 @@
             :class="(item.origin==='own')?'own primary lighten-5':''"
           >
             <v-card-text
-              v-html="item.message"
+              v-html="$sanitizeHtml(item.message)"
             />
           </v-card>
           <p

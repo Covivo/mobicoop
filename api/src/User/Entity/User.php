@@ -816,7 +816,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, Equatab
     /**
      * @var null|string the email of the user
      *
-     * @Groups({"readUser", "write"})
+     * @Groups({"readUser"})
      */
     private $oldEmail;
 
@@ -915,7 +915,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, Equatab
     /**
      * @var null|string the telephone number of the user
      *
-     * @Groups({"readUser", "write"})
+     * @Groups({"readUser"})
      */
     private $oldTelephone;
 
@@ -940,7 +940,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, Equatab
     /**
      * @var null|string the old driving licence number of the user when it was updated
      *
-     * @Groups({"readUser", "write"})
+     * @Groups({"readUser"})
      */
     private $oldDrivingLicenceNumber;
 
@@ -1066,7 +1066,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, Equatab
      *
      * @ORM\Column(type="datetime", nullable=true)
      *
-     * @Groups({"readUser","write"})
+     * @Groups({"readUser"})
      */
     private $validatedDate;
 
@@ -1126,7 +1126,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, Equatab
      *
      * @ORM\Column(type="datetime", nullable=true)
      *
-     * @Groups({"readUser","write"})
+     * @Groups({"readUser"})
      */
     private $phoneValidatedDate;
 
@@ -1188,7 +1188,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, Equatab
      *
      * @ORM\Column(type="smallint", nullable=true)
      *
-     * @Groups({"aRead","readUser","results","write"})
+     * @Groups({"aRead","readUser","results"})
      */
     private $identityStatus;
 
@@ -1613,7 +1613,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, Equatab
     /**
      * @var null|array Get User Solidary Structures
      *
-     * @Groups({"readUser", "write"})
+     * @Groups({"readUser"})
      *
      * @MaxDepth(1)
      */
@@ -1642,7 +1642,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, Equatab
      *
      * @ORM\OneToMany(targetEntity="\App\Solidary\Entity\Operate", mappedBy="user", cascade={"persist"})
      *
-     * @Groups({"readUser", "write"})
+     * @Groups({"readUser"})
      *
      * @MaxDepth(1)
      */
@@ -1784,7 +1784,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, Equatab
     /**
      * @var null|Address The old user home address when update
      *
-     * @Groups({"readUser", "write"})
+     * @Groups({"readUser"})
      */
     private $oldHomeAddress;
 
@@ -1972,7 +1972,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, Equatab
      *
      * @ORM\Column(type="datetime", nullable=true)
      *
-     * @Groups({"aRead","aWrite","readUser","write"})
+     * @Groups({"aRead","aWrite","readUser"})
      */
     private $parentalConsentDate;
 
@@ -1990,7 +1990,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, Equatab
      *
      * @ORM\Column(type="string", length=255, nullable=true)
      *
-     * @Groups({"aRead","aWrite","readUser","write"})
+     * @Groups({"aRead","aWrite","readUser"})
      */
     private $parentalConsentUuid;
 

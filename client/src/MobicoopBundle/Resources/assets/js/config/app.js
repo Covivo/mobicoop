@@ -3,6 +3,7 @@
 import Vue from 'vue'
 import VueI18n from 'vue-i18n'
 import colorTheme from '@themes/theme.js'
+import sanitizeHtml from '@utils/sanitizeHtml'
 import {fr, en} from 'vuetify/es5/locale'
 import '@mdi/font/scss/materialdesignicons.scss'
 import {LMap, LTileLayer, LMarker, LCircleMarker, LCircle, LTooltip, LPopup, LIcon, LPolyline} from 'vue2-leaflet'
@@ -53,6 +54,8 @@ Vue.use(Vuetify, {
 })
 
 Vue.use(VueI18n)
+
+Vue.prototype.$sanitizeHtml = sanitizeHtml
 
 const i18n = new VueI18n({
   locale: 'fr', // set locale

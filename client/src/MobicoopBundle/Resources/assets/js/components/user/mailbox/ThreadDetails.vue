@@ -51,7 +51,7 @@
           >
             <v-card-text
               :class="(item.messageSystem === true) ? 'white--text' : ''"
-              v-html="item.text"
+              v-html="$sanitizeHtml(item.text)"
             />
           </v-card>
           <p

@@ -14,7 +14,7 @@
           top
         >
           <!--Use of span and v-html to handle multiple lines errors if needed-->
-          <span v-html="alert.message" />
+          <span v-html="$sanitizeHtml(alert.message)" />
           <v-btn
             color="white"
             text

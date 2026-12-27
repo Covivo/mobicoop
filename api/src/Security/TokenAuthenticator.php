@@ -29,8 +29,9 @@ class TokenAuthenticator extends AbstractGuardAuthenticator
     private $eventDispatcher;
     private $specialReturnMessage;
     private $passwordTokenValidity;
+    private $attemptLimiter;
 
-    public function __construct(EntityManagerInterface $em, JWTTokenManagerInterface $jwtTokenManagerInterface, RefreshTokenManagerInterface $refreshTokenManager, ParameterBagInterface $params, ActionRepository $actionRepository, EventDispatcherInterface $eventDispatcher, int $passwordTokenValidity)
+    public function __construct(EntityManagerInterface $em, JWTTokenManagerInterface $jwtTokenManagerInterface, RefreshTokenManagerInterface $refreshTokenManager, ParameterBagInterface $params, ActionRepository $actionRepository, EventDispatcherInterface $eventDispatcher, int $passwordTokenValidity, AttemptLimiter $attemptLimiter)
     {
         $this->em = $em;
         $this->jwtTokenManagerInterface = $jwtTokenManagerInterface;
@@ -40,6 +41,7 @@ class TokenAuthenticator extends AbstractGuardAuthenticator
         $this->eventDispatcher = $eventDispatcher;
         $this->specialReturnMessage = null;
         $this->passwordTokenValidity = $passwordTokenValidity;
+        $this->attemptLimiter = $attemptLimiter;
     }
 
     /**
@@ -85,11 +87,20 @@ class TokenAuthenticator extends AbstractGuardAuthenticator
             return null;
         }
         if (isset($credentials['emailToken'])) {
+            // a list would test several codes at once
+            if (!is_string($credentials['emailToken']) || !is_string($credentials['email'] ?? null)) {
+                return null;
+            }
+            if ($this->attemptLimiter->isBlocked('email', $credentials['email'])) {
+                return null;
+            }
             if (!$user = $this->em->getRepository(User::class)->findOneBy(['email' => $credentials['email'], 'emailToken' => $credentials['emailToken']])) {
                 $user = $this->em->getRepository(User::class)->findOneBy(['email' => $credentials['email']]);
                 if (!is_null($user) && !is_null($user->getValidatedDate())) {
                     $this->specialReturnMessage = new JsonResponse(['message' => 'User already validated']);
                 } else {
+                    $this->attemptLimiter->fail('email', $credentials['email']);
+
                     return null;
                 }
             }

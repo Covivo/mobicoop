@@ -299,7 +299,7 @@ class MassMigrateManager
         $pass = []; // remember to declare $pass as an array
         $alphaLength = strlen($alphabet) - 1; // put the length -1 in cache
         for ($i = 0; $i < 10; ++$i) {
-            $n = rand(0, $alphaLength);
+            $n = random_int(0, $alphaLength);
             $pass[] = $alphabet[$n];
         }
 

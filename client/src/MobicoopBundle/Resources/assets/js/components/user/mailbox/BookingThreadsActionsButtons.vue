@@ -25,7 +25,7 @@
             cols="10"
           >
             <p
-              v-html="$t('bookingAlert', {'carpooler':carpooler, 'platform': carpoolerOperator})"
+              v-html="$sanitizeHtml($t('bookingAlert', {'carpooler':carpooler, 'platform': carpoolerOperator}))"
             />
           </v-col>
         </v-row>

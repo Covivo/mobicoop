@@ -23,7 +23,7 @@
             </v-card>
           </v-col>
         </v-row>
-        <v-row><v-col><div v-html="review.content" /></v-col></v-row>
+        <v-row><v-col><div v-html="$sanitizeHtml(review.content)" /></v-col></v-row>
       </v-col>
     </v-row>
     <PopupPublicProfile
