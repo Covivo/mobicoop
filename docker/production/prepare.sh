@@ -13,6 +13,7 @@ done
 
 [ ! -d translations/email ] || ln -sfn ../../translations/email "$api/translations_client"
 [ ! -d templates/bundles/MobicoopBundle/email ] || ln -sfn ../../../templates/bundles/MobicoopBundle/email "$api/templates/email_client"
+[ ! -d templates/bundles/MobicoopBundle/communicationAlt ] || ln -sfn ../../../templates/bundles/MobicoopBundle/communicationAlt "$api/templates/communicationAlt_client"
 
 export APP_ENV=prod APP_DEBUG=0
 php bin/console assets:install public --no-interaction
