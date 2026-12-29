@@ -83,16 +83,24 @@ class UserAutoDeleter
 
     public function getNbMonthOfInactivity(User $user): int
     {
-        $diff = $user->getLastActivityDate()->diff(new \DateTime('now'));
+        $diff = $this->_getReferenceDate($user)->diff(new \DateTime('now'));
 
         return floor((int) $diff->format('%a') / self::NB_DAYS_IN_A_MONTH);
     }
 
     public function getAutoDeleteDate(User $user): \DateTime
     {
-        $lastActivityDate = clone $user->getLastActivityDate();
+        $lastActivityDate = clone $this->_getReferenceDate($user);
 
         return $lastActivityDate->modify('+ '.$this->_period.' month');
+    }
+
+    /**
+     * A user who never had any activity is inactive since the creation of the account.
+     */
+    private function _getReferenceDate(User $user): \DateTimeInterface
+    {
+        return $user->getLastActivityDate() ?? $user->getCreatedDate();
     }
 
     private function _deleteAccounts()
