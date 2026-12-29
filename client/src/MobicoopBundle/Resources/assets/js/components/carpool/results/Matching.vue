@@ -316,10 +316,10 @@
                 v-if="nbCarpoolPlatform == '-'"
                 class="text-h6"
                 v-html="
-                  $t('saveSearch.noAd', {
+                  $sanitizeHtml($t('saveSearch.noAd', {
                     cityA: displayOrigin,
                     cityB: displayDestination
-                  })
+                  }))
                 "
               />
               <p class="black--text">

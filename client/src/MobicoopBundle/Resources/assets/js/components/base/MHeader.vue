@@ -369,9 +369,9 @@
         </v-card-title>
         <v-card-text
           v-html="
-            $t('dialog.parentalConsent.content', {
+            $sanitizeHtml($t('dialog.parentalConsent.content', {
               legalGuardianEmail: user.legalGuardianEmail
-            })
+            }))
           "
         />
         <v-card-actions>

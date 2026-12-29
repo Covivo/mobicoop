@@ -19,7 +19,7 @@
     >
       <p
         class="font-weight-bold"
-        v-html="point.title"
+        v-html="$sanitizeHtml(point.title)"
       />
 
       <MMapRelayPointDescription
@@ -31,14 +31,14 @@
       v-if="point.popup"
       class="popup"
     >
-      <h3 v-html="point.popup.title" />
+      <h3 v-html="$sanitizeHtml(point.popup.title)" />
       <img
         v-if="point.popup.images && point.popup.images[0]"
         :src="point.popup.images[0]['versions']['square_100']"
         alt="avatar"
       >
       <p
-        v-html="point.popup.description"
+        v-html="$sanitizeHtml(point.popup.description)"
       />
       <p v-if="point.popup.date_begin && point.popup.date_end">
         {{ point.popup.date_begin }}<br> {{ point.popup.date_end }}

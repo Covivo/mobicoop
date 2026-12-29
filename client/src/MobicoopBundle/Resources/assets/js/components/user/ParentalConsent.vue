@@ -18,7 +18,7 @@
           align="center"
           cols="12"
         >
-          <p v-html="errorDisplay" />
+          <p v-html="$sanitizeHtml(errorDisplay)" />
         </v-col>
       </v-row>
       <v-row class="mt-n8 mb-n8 mr-n8">
@@ -92,7 +92,7 @@
       >
         <v-row v-if="showCheckbox1">
           <v-col>
-            <p v-html="textCheckbox1" />
+            <p v-html="$sanitizeHtml(textCheckbox1)" />
             <v-checkbox
               v-model="checkbox1"
               :label="$t('checkboxes.label')"
@@ -102,7 +102,7 @@
         </v-row>
         <v-row v-if="showCheckbox2">
           <v-col>
-            <p v-html="textCheckbox2" />
+            <p v-html="$sanitizeHtml(textCheckbox2)" />
             <v-checkbox
               v-model="checkbox2"
               :label="$t('checkboxes.label')"
@@ -111,7 +111,7 @@
         </v-row>
         <v-row v-if="showCheckbox3">
           <v-col>
-            <p v-html="textCheckbox3" />
+            <p v-html="$sanitizeHtml(textCheckbox3)" />
             <v-checkbox
               v-model="checkbox3"
               :label="$t('checkboxes.label')"
@@ -120,7 +120,7 @@
         </v-row>
         <v-row v-if="showCheckbox4">
           <v-col>
-            <p v-html="textCheckbox4" />
+            <p v-html="$sanitizeHtml(textCheckbox4)" />
             <v-checkbox
               v-model="checkbox4"
               :label="$t('checkboxes.label')"
@@ -157,7 +157,7 @@
         >
           {{ dialog.title }}
         </v-card-title>
-        <v-card-text v-html="dialog.content" />
+        <v-card-text v-html="$sanitizeHtml(dialog.content)" />
         <v-card-actions>
           <v-spacer />
           <v-btn

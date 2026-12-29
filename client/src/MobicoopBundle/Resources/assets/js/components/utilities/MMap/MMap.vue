@@ -94,7 +94,7 @@
                   <div>
                     {{ selectedRelayPoint.misc.description }}
                   </div>
-                  <div v-html="selectedRelayPoint.misc.fullDescription" />
+                  <div v-html="$sanitizeHtml(selectedRelayPoint.misc.fullDescription)" />
                 </v-col>
               </v-row>
               <v-row justify="start">
@@ -322,12 +322,12 @@
           @click="clickOnPolyline"
         >
           <l-tooltip v-if="way.title !==undefined && way.title!==''">
-            <p v-html="way.title" />
+            <p v-html="$sanitizeHtml(way.title)" />
           </l-tooltip>
           <l-popup
             v-if="way.desc !==undefined && way.desc!==''"
           >
-            <p v-html="way.desc" />
+            <p v-html="$sanitizeHtml(way.desc)" />
           </l-popup>
         </l-polyline>
       </l-map>

@@ -71,6 +71,11 @@ class MangoPayProvider implements PaymentProviderInterface
     public const ITEM_WALLET_TRANSACTIONS = 'wallets/{walletId}/transactions';
     public const TRANSACTIONS_TYPES = '[TRANSFER,PAYIN,PAYOUT]';
     public const TRASACTION_STATUS_SUCCEEDED = 'SUCCEEDED';
+    public const TRANSACTION_STATUS_FAILED = 'FAILED';
+
+    public const KYC_VALIDATED = 'VALIDATED';
+    public const KYC_REFUSED = 'REFUSED';
+    public const KYC_OUT_OF_DATE = 'OUT_OF_DATE';
 
     public const ITEM_KYC_CREATE_DOC = 'users/{userId}/KYC/documents/';
     public const ITEM_KYC_CREATE_PAGE = 'users/{userId}/KYC/documents/{KYCDocId}/pages';
@@ -750,22 +755,42 @@ class MangoPayProvider implements PaymentProviderInterface
      *
      * @return Hook with status and transaction id
      */
+    /**
+     * The notification only says that something changed: its status is read from MangoPay, as anybody can call the hook.
+     */
     public function handleHook(Hook $hook): Hook
     {
         switch ($hook->getEventType()) {
             case MangoPayHook::PAYIN_SUCCEEDED:
-            case MangoPayHook::VALIDATION_SUCCEEDED:
-                $hook->setStatus(Hook::STATUS_SUCCESS);
-
-                break;
-
-            case MangoPayHook::VALIDATION_OUTDATED:
-                $hook->setStatus(Hook::STATUS_OUTDATED_RESSOURCE);
+            case MangoPayHook::PAYIN_FAILED:
+                $status = $this->getPayInStatus($hook->getRessourceId());
 
                 break;
 
             default:
+                $status = $this->getKycDocument($hook->getRessourceId())['Status'] ?? null;
+        }
+
+        switch ($status) {
+            case self::TRASACTION_STATUS_SUCCEEDED:
+            case self::KYC_VALIDATED:
+                $hook->setStatus(Hook::STATUS_SUCCESS);
+
+                break;
+
+            case self::KYC_OUT_OF_DATE:
+                $hook->setStatus(Hook::STATUS_OUTDATED_RESSOURCE);
+
+                break;
+
+            case self::TRANSACTION_STATUS_FAILED:
+            case self::KYC_REFUSED:
                 $hook->setStatus(Hook::STATUS_FAILED);
+
+                break;
+
+            default:
+                throw new PaymentException(PaymentException::MISSING_PARAMETER);
         }
 
         return $hook;
@@ -978,7 +1003,7 @@ class MangoPayProvider implements PaymentProviderInterface
     public function getKycDocument(string $kycDocumentId)
     {
         $this->_auth();
-        $dataProvider = new DataProvider($this->serverUrl.'kyc/documents/'.$kycDocumentId.'/');
+        $dataProvider = new DataProvider($this->serverUrl.'kyc/documents/'.rawurlencode($kycDocumentId).'/');
         $headers = [
             'Authorization' => $this->authChain,
         ];
@@ -994,6 +1019,19 @@ class MangoPayProvider implements PaymentProviderInterface
         } else {
             throw new PaymentException(PaymentException::ERROR_DOC);
         }
+    }
+
+    protected function getPayInStatus(string $payInId): ?string
+    {
+        $this->_auth();
+        $dataProvider = new DataProvider($this->serverUrl.'payins/'.rawurlencode($payInId));
+        $response = $dataProvider->getCollection(null, ['Authorization' => $this->authChain]);
+
+        if (200 != $response->getCode()) {
+            throw new PaymentException(PaymentException::CARPOOL_PAYMENT_NOT_FOUND);
+        }
+
+        return json_decode($response->getValue(), true)['Status'] ?? null;
     }
 
     public function getLastMonthWalletTransactions(string $walletId)

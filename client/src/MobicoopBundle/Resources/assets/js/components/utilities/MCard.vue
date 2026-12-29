@@ -12,7 +12,7 @@
       <v-col :style="'height:'+heightTitle+';'">
         <v-card-title
           :class="optionnalTitleClasses"
-          v-html="cardTitle"
+          v-html="$sanitizeHtml(cardTitle)"
         />
       </v-col>
     </v-row>

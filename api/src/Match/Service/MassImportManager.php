@@ -819,6 +819,9 @@ class MassImportManager
                 throw new MassException('Zip file can contain only a single file');
             }
             $filename = $zipArchive->getNameIndex(0);
+            if (!is_string($filename) || !preg_match('/^[^.\/\\\\][^\/\\\\]*\.(csv|xml)$/i', $filename)) {
+                throw new MassException('The extracted file name is not accepted');
+            }
             if ($zipArchive->extractTo('.'.$this->params['temp'], $filename)) {
                 $mimeType = mime_content_type('.'.$this->params['temp'].$filename);
                 if (self::MIMETYPE_PLAIN == $mimeType) {
@@ -841,6 +844,8 @@ class MassImportManager
                         //     return $this->getDataFromJson('.' . $this->params['temp'] . $filename, true);
                         //     break;
                     default:
+                        unlink('.'.$this->params['temp'].$filename);
+
                         throw new MassException('The extracted file type is not accepted');
 
                         break;

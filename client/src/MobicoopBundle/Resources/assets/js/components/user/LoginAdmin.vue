@@ -59,7 +59,7 @@
               required
             >
               <template v-slot:label>
-                <div v-html="$t('checkbox.text', {user: userEmail})" />
+                <div v-html="$sanitizeHtml($t('checkbox.text', {user: userEmail}))" />
               </template>
             </v-checkbox>
             <v-btn
